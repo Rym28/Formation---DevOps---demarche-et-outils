@@ -8,6 +8,7 @@
 <div class="admonition note" markdown>
 <p class="admonition-title"><strong>Prérequis et modalités</strong></p>
 
+* **Objectif de la formation :** 3 · connaître les composants d'une usine logicielle (l'usine que vous utiliserez pendant toute la formation).
 * **Outils :** un navigateur. Rien ne s'installe sur votre poste.
 * **Fournis par le formateur :** votre accès **AWS Academy Learner Lab**, puis votre identifiant et votre mot de passe **GitLab**, sur l'**usine** qu'il a préparée pour toute la session (GitLab, registre d'images, GitLab Runner). Vous ne créez pas l'usine : vous n'avez à vous que `bootstrap`, puis les serveurs que vous créerez depuis lui.
 * Le libellé en gras au-dessus de chaque bloc indique le terminal : **AWS CloudShell** (le terminal de la console AWS) ou **Terminal `bootstrap`** (ouvert depuis CloudShell avec `ssh bootstrap`). Il précise aussi le **dossier** où vous placer : c'est celui qu'affiche l'invite (par exemple `ubuntu@bootstrap:~/padel365/infra$`) ; un nouveau terminal s'ouvre dans `~`.
@@ -21,7 +22,7 @@
 Padel365 (un frontend React servi par Nginx, une API Java, une base PostgreSQL) gère les joueurs, les matchs et le classement de clubs de padel. Elle marche, mais chaque mise en production est une aventure : développeurs et exploitants ne travaillent ni avec les mêmes outils, ni sur les mêmes environnements. Pendant deux jours, vous allez construire sa chaîne DevOps, du commit à la supervision. Il faut d'abord un environnement identique pour tous, quel que soit le poste : même un PC d'entreprise verrouillé n'a besoin que d'un navigateur.
 
 ```text
-Votre navigateur -> AWS CloudShell -> ssh bootstrap -> vos serveurs EC2 (créés aux Ateliers 01 et 05)
+Votre navigateur -> AWS CloudShell -> ssh bootstrap -> vos serveurs EC2 (créés aux Ateliers 03 et 05)
                                            |
                                            +--> usine partagée du formateur (HTTPS) : GitLab + registre d'images + GitLab Runner
 ```
@@ -274,7 +275,7 @@ Vous pouvez donc faire les ateliers **dans n'importe quel ordre**, ou en reprend
 * L'**usine partagée** du formateur (GitLab, registre d'images, GitLab Runner) sert à toute la session ; Git et Docker s'y authentifient par **jeton d'accès**, jamais par mot de passe dans un fichier.
 * Les ressources AWS coûtent tant qu'elles tournent : **`ssh bootstrap arret`** chaque soir.
 
-L'environnement est prêt, votre jeton aussi. Avant de toucher aux outils, l'**Activité 1** regarde où Padel365 perd son temps ; l'Atelier 01 crée vos premiers serveurs dans le cloud.
+L'environnement est prêt, votre jeton aussi. Avant de toucher aux outils, l'**Activité 1** regarde où Padel365 perd son temps ; l'Atelier 01 donne à chaque développeur le même environnement.
 
 ---
 
@@ -287,4 +288,4 @@ L'environnement est prêt, votre jeton aussi. Avant de toucher aux outils, l'**A
 
 ---
 
-👉 Rendez-vous à l'[Atelier 01 : Créer des serveurs dans le cloud avec Terraform](01-cloud-terraform.md).
+👉 Rendez-vous à l'[Atelier 01, partie 1 : Un poste de développement avec Vagrant](01-1-vagrant.md).

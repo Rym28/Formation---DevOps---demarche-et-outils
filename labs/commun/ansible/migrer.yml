@@ -1,14 +1,19 @@
 # Fait évoluer la base de données avec Liquibase
-#   ansible-playbook migrer.yml -e cible=recette                                  applique ce qui manque
-#   ansible-playbook migrer.yml -e cible=recette -e commande=update-sql             montre le SQL, sans rien exécuter
-#   ansible-playbook migrer.yml -e cible=recette -e commande=history                ce qui a été appliqué
-#   ansible-playbook migrer.yml -e cible=recette -e "commande='rollback-count 1'"   annule la dernière évolution
+#   ansible-playbook migrer.yml -e cible=recette -e commande=apercu       montre le SQL, sans rien exécuter
+#   ansible-playbook migrer.yml -e cible=recette -e commande=appliquer    applique ce qui manque
+#   ansible-playbook migrer.yml -e cible=recette -e commande=historique   ce qui a été appliqué
+#   ansible-playbook migrer.yml -e cible=recette -e commande=annuler      annule la dernière évolution
 - name: Faire évoluer la base de Padel365
   hosts: "{{ cible }}"
   become: true
   vars:
     dossier: /opt/padel365
-    commande: update
+    commande: appliquer
+    liquibase_commandes:           # nos mots, et la commande Liquibase correspondante
+      apercu: update-sql
+      appliquer: update
+      historique: history
+      annuler: rollback-count 1
 
   tasks:
     - name: Journal des évolutions (changelog)
@@ -19,7 +24,7 @@
 
     - name: Liquibase
       ansible.builtin.command:
-        cmd: docker compose --progress quiet run --rm -T liquibase {{ commande }}
+        cmd: docker compose --progress quiet run --rm -T liquibase {{ liquibase_commandes[commande] }}
         chdir: "{{ dossier }}"
       register: liquibase
       changed_when: "'Running Changeset' in (liquibase.stdout + liquibase.stderr) or 'Rolling Back' in (liquibase.stdout + liquibase.stderr)"

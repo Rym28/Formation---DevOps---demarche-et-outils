@@ -1,4 +1,4 @@
-# Atelier 02, partie 1 : Un poste de développement avec Vagrant
+# Atelier 01, partie 1 : Un poste de développement avec Vagrant
 
 ### Objectifs Pédagogiques :
 * **Décrire** un environnement de développement dans un fichier, le `Vagrantfile`.
@@ -9,8 +9,8 @@
 <div class="admonition note" markdown>
 <p class="admonition-title"><strong>Prérequis et modalités</strong></p>
 
-* **Environnement :** celui de l'[Atelier 00](../../00-Preparer-Environnement/README.md). Vagrant et Docker sont installés sur `bootstrap`.
-* Cet atelier ne dépend pas des précédents.
+* **Objectif de la formation :** 6 · standardiser les livrables (chapitre 4, la virtualisation des environnements).
+* **Environnement :** celui de l'[Atelier 00](00-preparer-environnement.md). Vagrant et Docker sont installés sur `bootstrap`.
 * Le libellé en gras au-dessus de chaque bloc indique le terminal et le **dossier** où vous placer.
 
 </div>
@@ -51,9 +51,7 @@ ssh bootstrap
 
 ```bash
 # Prépare l'atelier dans un dossier neuf
-atelier 02-1
-# Se place dans le dossier du projet
-cd vagrant
+atelier 01-1
 # Les trois fichiers : Dockerfile, socle.sh, Vagrantfile
 ls
 ```
@@ -74,7 +72,7 @@ ls
 
 **À faire :** lisez le script de configuration, puis ouvrez le `Vagrantfile` et remplacez le `???` numéroté ①.
 
-**Terminal `bootstrap`, dossier `~/atelier-02-1/vagrant`**
+**Terminal `bootstrap`, dossier `~/atelier-01-1`**
 
 ```bash
 # Ce que la machine recevra à sa création
@@ -92,9 +90,9 @@ micro Vagrantfile
 
 ### Étape 2 : Créer la machine et y entrer
 
-**À faire :** créez la machine, en chronométrant.
+**À faire :** créez la machine. `time` affiche la durée à la fin.
 
-**Terminal `bootstrap`, dossier `~/atelier-02-1/vagrant`**
+**Terminal `bootstrap`, dossier `~/atelier-01-1`**
 
 ```bash
 # Construit la machine de base à partir du Dockerfile (une fois pour toutes)
@@ -107,7 +105,7 @@ Résultat attendu : `Socle prêt : git version …, psql (PostgreSQL) 16…`, pu
 
 **À faire :** entrez dans la machine, créez un fichier dans le dossier partagé, puis ressortez.
 
-**Terminal `bootstrap`, dossier `~/atelier-02-1/vagrant`**
+**Terminal `bootstrap`, dossier `~/atelier-01-1`**
 
 ```bash
 # Ouvre un terminal dans la machine de développement
@@ -152,7 +150,7 @@ exit
 
 **À faire :** détruisez la machine, recréez-la, puis cherchez vos deux fichiers.
 
-**Terminal `bootstrap`, dossier `~/atelier-02-1/vagrant`**
+**Terminal `bootstrap`, dossier `~/atelier-01-1`**
 
 ```bash
 # Supprime la machine et tout ce qu'elle contient (-f : sans confirmation)
@@ -177,7 +175,7 @@ Hugo veut essayer une nouvelle version d'un outil **sans risquer** sa machine de
 
 **À faire :** dans le `Vagrantfile`, à la place du commentaire ②, ajoutez une machine `essai` sur le modèle de `dev`, puis créez-la.
 
-**Terminal `bootstrap`, dossier `~/atelier-02-1/vagrant`**
+**Terminal `bootstrap`, dossier `~/atelier-01-1`**
 
 ```bash
 # Ajoutez le bloc de la machine « essai »
@@ -203,7 +201,7 @@ Résultat attendu : `dev` et `essai` à l'état `running`.
 
 **À faire :** comparez le coût de ces machines, puis supprimez-les.
 
-**Terminal `bootstrap`, dossier `~/atelier-02-1/vagrant`**
+**Terminal `bootstrap`, dossier `~/atelier-01-1`**
 
 ```bash
 # Mémoire et processeur utilisés par chaque machine
@@ -216,12 +214,12 @@ vagrant destroy -f
 
 ## Exercice 3 : Quand utiliser quoi ?
 
-**À faire :** complétez ce tableau en binôme avec vos mesures (Atelier 01 et exercices précédents), puis répondez à la question.
+**À faire :** complétez ce tableau en binôme avec ce que vous venez de mesurer et de voir dans le cours, puis répondez à la question.
 
 | | VM du cloud (EC2) | Machine Vagrant | Conteneur Docker |
 | :--- | :--- | :--- | :--- |
-| Temps de création mesuré | … | … | quelques secondes (partie 2) |
-| Décrite par | `main.tf` | `Vagrantfile` | `Dockerfile`, `compose.yaml` |
+| Temps de création | une à deux minutes (Atelier 03) | … | quelques secondes (partie 2) |
+| Décrite par | un fichier Terraform, `main.tf` | `Vagrantfile` | `Dockerfile`, `compose.yaml` |
 | Système d'exploitation | complet, dédié | complet (une VM, avec VirtualBox) | noyau partagé avec l'hôte |
 | Où elle tourne | chez AWS, facturée à l'heure | sur le poste du développeur | partout, du poste à la production |
 | Usage typique | … | … | … |
@@ -271,4 +269,4 @@ La partie 2 lance Padel365 **au complet** (base, API, frontend) avec Docker Comp
 
 ---
 
-👉 Rendez-vous à l'[Atelier 02, partie 2 : Tout l'environnement avec Docker Compose](../2-Docker-Compose/README.md).
+👉 Rendez-vous à l'[Atelier 01, partie 2 : Tout l'environnement avec Docker Compose](01-2-docker-compose.md).

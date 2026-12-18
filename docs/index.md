@@ -21,9 +21,9 @@ L'équipe : **Léa** développe, **Hugo** exploite, **Nora** arrive lundi. Aujou
 
 ```mermaid
 flowchart TB
-    subgraph J1["Jour 1 : un livrable standard"]
+    subgraph J1["Jour 1 : un livrable standard, des serveurs en code"]
         direction LR
-        A1["Activité 1<br/>Où part le temps ?"] --> L1["01 · Cloud<br/>Terraform"] --> L2["02 · Environnements<br/>Vagrant, Docker"] --> L3["03 · Usine<br/>GitLab CI, Trivy"]
+        A1["Activité 1<br/>Où part le temps ?"] --> L1["01 · Environnements<br/>Vagrant, Docker"] --> L2["02 · Usine<br/>GitLab CI, Trivy"] --> L3["03 · Cloud<br/>Terraform"]
     end
     subgraph J2["Jour 2 : une livraison sans stress"]
         direction LR
@@ -42,8 +42,8 @@ Le groupe réunit des métiers différents : c'est un atout. Tout le monde fait 
 
 | Vous êtes plutôt… | Regardez surtout | Si vous avez de l'avance ou un doute |
 | :--- | :--- | :--- |
-| **Développement** | les étapes à écrire soi-même, l'Atelier 03 (pipeline) | les parties facultatives, les bonus |
-| **Architecture** | les comparaisons, les limites de chaque outil, le fil sécurité | l'Atelier 02, partie 3, et les questions ouvertes |
+| **Développement** | les étapes à écrire soi-même, l'Atelier 02 (pipeline) | les parties facultatives, les bonus |
+| **Architecture** | les comparaisons, les limites de chaque outil, le fil sécurité | l'Atelier 01, partie 3, et les questions ouvertes |
 | **Pilotage, décision** | les encadrés **« Côté décision »** (délai, coût, risque) et les activités | les réponses repliées : ouvrez-les sans attendre, l'important est de comprendre ce qui se joue |
 
 Un mot inconnu ? Le [glossaire](glossaire.md) les explique en une phrase.

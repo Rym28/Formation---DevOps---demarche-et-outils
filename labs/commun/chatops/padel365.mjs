@@ -16,7 +16,7 @@ const JOURNAL = 'journal.txt'
 let enCours = null // un seul déploiement à la fois
 
 // Qui peut déployer en production ? Tout le monde peut déployer en recette.
-const AUTORISES_PRODUCTION = (process.env.AUTORISES_PRODUCTION || '').split(',').filter(Boolean)
+const AUTORISES_PRODUCTION = ['hugo']
 
 // L'adresse d'un environnement vient de l'inventaire Ansible : une seule source de vérité
 function adresse (environnement) {
@@ -56,7 +56,8 @@ export default robot => {
   })
 
   robot.respond(/etat$/i, async res => {
-    for (const e of ['recette', 'production']) await res.send(`${e} : ${await version(e)}`)
+    await res.send(`recette : ${await version('recette')}`)
+    await res.send(`production : ${await version('production')}`)
   })
 
   // [\w.-]+ n'accepte que lettres, chiffres, point et tiret : rien d'autre n'atteint la commande

@@ -3,8 +3,8 @@
 #
 #   atelier 04      prépare l'Atelier 04, quel que soit le point de départ
 #
-# Ateliers 01, 02-2, 02-3, 03, 04 : le dépôt ~/padel365, sur la branche de départ de l'atelier.
-# Ateliers 02-1, 05, 06, 07 : un dossier de travail (~/atelier-05), avec les fichiers de départ.
+# Ateliers 01-3, 02, 03, 04 : le dépôt ~/padel365, sur la branche de départ de l'atelier.
+# Ateliers 01-1, 01-2, 05, 06, 07 : un dossier de travail (~/atelier-05), avec les fichiers de départ.
 # La commande crée aussi ce que l'atelier suppose déjà là : serveurs EC2, socle, Padel365 déployée.
 # Relancée, elle met de côté l'essai précédent et repart de zéro.
 # C'est une fonction (et non un script) : elle change de dossier et définit des variables.
@@ -13,45 +13,50 @@
 atelier() {
   local n="${1:-}" labs=~/formation/labs d
   case "$n" in
-    1|01) n=01 ;; 2|02|2-1|02-1) n=02-1 ;; 2-2|02-2) n=02-2 ;; 2-3|02-3) n=02-3 ;; 3|03) n=03 ;; 3bis|03bis|03-bis) n=03-bis ;;
+    1|01|1-1|01-1) n=01-1 ;; 1-2|01-2) n=01-2 ;; 1-3|01-3) n=01-3 ;; 2|02) n=02 ;; 2bis|02bis|02-bis) n=02-bis ;; 3|03) n=03 ;;
     4|04) n=04 ;; 5|05) n=05 ;; 6|06) n=06 ;; 7|07) n=07 ;;
-    *) echo "Usage : atelier <numéro>   (01, 02-1, 02-2, 02-3, 03, 03-bis, 04, 05, 06, 07)"; return 1 ;;
+    *) echo "Usage : atelier <numéro>   (01-1, 01-2, 01-3, 02, 02-bis, 03, 04, 05, 06, 07)"; return 1 ;;
   esac
   git -C ~/formation pull -q --ff-only 2>/dev/null && . "$labs/00-Preparer-Environnement/scripts/atelier.bash"
   echo "==> Atelier $n : préparation"
 
-  # Ateliers repris de MG918 : ils travaillent dans ~/padel365, sur une branche de départ
+  # Ces ateliers travaillent dans ~/padel365, sur une branche de départ
   case "$n" in
-    03)   _atelier_padel365 main || return 1 ;;
-    03-bis) _atelier_git; return ;;
-    01)   _atelier_padel365 pratique-iac-depart || return 1; _atelier_terraform || return 1 ;;
-    02-2) _atelier_port_8080; _atelier_padel365 pratique-3.1-depart || return 1; _atelier_compose ;;
-    02-3) _atelier_padel365 pratique-3.1-depart || return 1 ;;
-    04)   # Machines de l'Atelier 01 présentes et dépôt encore sur sa branche : on garde tout tel quel
+    01-3) _atelier_padel365 pratique-3.1-depart || return 1 ;;
+    02)   _atelier_padel365 main || return 1
+          cp "$labs"/02-Usine-*/depart/gitlab-ci.yml .gitlab-ci.yml && echo "    Pipeline à compléter : .gitlab-ci.yml" ;;
+    02-bis) _atelier_git; return ;;
+    03)   _atelier_padel365 pratique-iac-depart || return 1; _atelier_terraform || return 1; _atelier_personnel terraform
+          _atelier_simplifier; cd terraform || return 1 ;;
+    04)   # Machines de l'Atelier 03 présentes et dépôt encore sur sa branche : on garde tout tel quel
           if _atelier_machines_existent && case "$(git -C ~/padel365 branch --show-current)" in pratique-iac-depart|pratique-ansible-depart) true ;; *) false ;; esac; then
-            cd ~/padel365 || return 1; echo "    Machines de l'Atelier 01 trouvées : dépôt laissé tel quel."
+            cd ~/padel365 || return 1; echo "    Machines de l'Atelier 03 trouvées : dépôt laissé tel quel."
           else _atelier_padel365 pratique-ansible-depart || return 1; fi
-          _atelier_machines || return 1 ;;
+          _atelier_machines || return 1; cd ansible || return 1 ;;
   esac
-  case "$n" in 01|02-2|02-3|03|04) echo "==> Prêt pour l'Atelier $n (dossier : $(pwd))"; return 0 ;; esac
+  case "$n" in 01-3|02|03|04) echo "==> Prêt pour l'Atelier $n (dossier : $(pwd))"; return 0 ;; esac
 
   # Ateliers propres à MG708 : un dossier de travail neuf, l'essai précédent est gardé
   d=~/atelier-$n
   if [ -e "$d" ]; then
     local vieux; vieux="$d-essai-$(date +%d-%Hh%Mm%S)"
-    if [ "$n" = 02-1 ]; then (cd "$d/vagrant" 2>/dev/null && vagrant destroy -f >/dev/null 2>&1); fi
+    if [ "$n" = 01-1 ]; then (cd "$d" 2>/dev/null && vagrant destroy -f >/dev/null 2>&1); fi
     if [ "$n" = 06 ]; then docker compose -p elk down -v --remove-orphans >/dev/null 2>&1; fi
     cd ~ && mv "$d" "$vieux" && echo "    Essai précédent mis de côté : $vieux"
   fi
   mkdir -p "$d" && cd "$d" || return 1
   case "$n" in
-    02-1) cp -r "$labs"/02-*/1-Vagrant/depart/. . ;;
+    01-1) cp -r "$labs"/01-*/1-Vagrant/depart/vagrant/. . ;;
+    01-2) _atelier_port_8080; cp -r "$labs"/01-*/2-Docker-Compose/depart/. . ; _atelier_compose ;;
     05) _atelier_ansible; cp -r "$labs"/05-*/depart/. . ; rm -f secrets.yml ~/.secrets-padel365.yml
         _atelier_serveurs || return 1; _atelier_socle || return 1; _atelier_vider ;;
     06) _atelier_port_8080; _atelier_ansible; cp -r "$labs"/06-*/depart/. .
-        _atelier_serveurs || return 1; _atelier_socle || return 1; _atelier_deployee || return 1; _atelier_kibana ;;
-    07) _atelier_ansible; cp -r "$labs"/07-*/depart/. .
-        _atelier_serveurs || return 1; _atelier_socle || return 1; _atelier_deployee || return 1 ;;
+        _atelier_serveurs || return 1; _atelier_socle || return 1; _atelier_deployee || return 1; _atelier_kibana
+        (docker compose pull --quiet >/dev/null 2>&1 &); echo "    Images d'ELK : téléchargement lancé en arrière-plan." ;;
+    07) _atelier_ansible; cp -r "$labs"/07-*/depart/. . ; chmod +x robot
+        _atelier_serveurs || return 1; _atelier_socle || return 1; _atelier_deployee || return 1
+        npm install --silent --no-fund --no-audit >/dev/null 2>&1 || { echo "Installation du robot impossible : relancez la commande."; return 1; }
+        echo "    Robot installé." ;;
   esac
   echo "==> Prêt pour l'Atelier $n (dossier : $(pwd))"
 }
@@ -69,7 +74,7 @@ _atelier_padel365() {
   cd ~/padel365 || return 1
   git fetch -q origin --prune || { echo "git fetch impossible : vérifiez votre jeton."; return 1; }
   # Modifications en cours rangées, jamais perdues (git stash list). Jamais les fichiers locaux de
-  # Terraform : sans l'état (*.tfstate), Terraform perd la trace des machines de l'Atelier 01.
+  # Terraform : sans l'état (*.tfstate), Terraform perd la trace des machines de l'Atelier 03.
   local garder=(':(exclude,glob)**/*.tfstate' ':(exclude,glob)**/*.tfstate.*' ':(exclude,glob)**/*.tfplan' \
                 ':(exclude,glob)**/.terraform/**' ':(exclude,glob)**/.terraform.lock.hcl')
   if [ -n "$(git status --porcelain -- . "${garder[@]}")" ]; then
@@ -80,7 +85,7 @@ _atelier_padel365() {
   echo "    Branche : $branche"
 }
 
-# Kibana (Atelier 06) et Padel365 (Atelier 02-2) utilisent tous deux le port 8080 de bootstrap
+# Kibana (Atelier 06) et Padel365 (Atelier 01-2) utilisent tous deux le port 8080 de bootstrap
 _atelier_port_8080() {
   docker compose -p elk stop >/dev/null 2>&1
   docker compose -p padel365 stop >/dev/null 2>&1
@@ -99,7 +104,7 @@ _atelier_ansible() {
   return 0
 }
 
-# Les deux serveurs EC2 (Atelier 02), créés s'ils manquent
+# Les deux serveurs EC2 (recette et production), créés s'ils manquent
 _atelier_serveurs() {
   echo "    Serveurs EC2 : vérification (2 minutes s'il faut les créer)."
   serveurs creer || return 1
@@ -162,23 +167,33 @@ _atelier_kibana() {
   echo "    (à relire avec : cat ~/atelier-06/kibana.txt)"
 }
 
-# --- Repris des ateliers Terraform, Ansible et Compose de la formation MG918 -------------------
-
-# Atelier 02-2 : repartir de zéro et ouvrir Padel365 au navigateur
+# Atelier 01-2 : un essai précédent est effacé, puis l'adresse du navigateur est affichée
 _atelier_compose() {
-  git checkout -q origin/main -- api/Dockerfile api/.dockerignore && echo "    Dockerfile de l'API repris de main (partie 3 non requise)."
-  # Ce qu'un essai précédent a pu laisser : application Compose, conteneurs, réseau et volume créés à la main
-  DB_PASSWORD=x docker compose down -v --remove-orphans >/dev/null 2>&1
-  docker rm -f db api essai >/dev/null 2>&1
-  docker network rm padel-net >/dev/null 2>&1
-  docker volume rm pgdata notes >/dev/null 2>&1
-  echo "    Conteneurs, réseau et volumes d'un essai précédent supprimés."
-  # Adresse du frontend (le port 8080 de bootstrap est ouvert dès sa création, par launch-bootstrap.sh)
-  export ADRESSE_WEB="http://$(curl -s https://checkip.amazonaws.com):8080"
-  echo "    Adresse de Padel365 pour votre navigateur (exercice 4) : $ADRESSE_WEB"
+  # Le registre et un mot de passe tiré au hasard, lus par compose.yaml
+  printf 'REGISTRE=%s\nDB_PASSWORD=%s\n' "$REGISTRE" "$(openssl rand -hex 8)" > .env
+  DB_PASSWORD=x docker compose -p padel365 down -v --remove-orphans >/dev/null 2>&1
+  docker rm -f accueil >/dev/null 2>&1
+  # Le port 8080 de bootstrap est ouvert dès sa création, par launch-bootstrap.sh
+  echo "    Adresse pour votre navigateur : http://$(curl -s -m 5 https://checkip.amazonaws.com):8080"
 }
 
-# Ateliers 01 et 04 : une paire de clés « padel365-dev » laissée chez AWS par un essai dont l'état
+# Atelier 03 : les trous les plus techniques sont remplis d'avance, il en reste six
+_atelier_simplifier() {
+  sed -i 's/= ???  # un nombre/= number/; s/= ???  # un texte/= string/; s/= "???" # la taille t3.small/= "t3.small"/' terraform/variables.tf
+  sed -i -E 's/^(  ami +=) \?\?\? +/\1 data.aws_ami.ubuntu.id /; s/^(  key_name +=) \?\?\? +/\1 aws_key_pair.formation.key_name /' terraform/main.tf
+  sed -i 's/\[\*\]\.???/[*].public_ip/' terraform/outputs.tf
+}
+
+# Ateliers 03 et 04 : la clé SSH des machines et les deux valeurs personnelles de Terraform, lues
+# automatiquement dans personnel.auto.tfvars. Ce fichier reste sur bootstrap (exclu de Git).
+_atelier_personnel() {
+  local dossier="$1" exclus=~/padel365/.git/info/exclude
+  [ -f ~/.ssh/padel365 ] || ssh-keygen -q -t ed25519 -f ~/.ssh/padel365 -N "" -C "padel365"
+  grep -qx personnel.auto.tfvars "$exclus" 2>/dev/null || echo personnel.auto.tfvars >> "$exclus"
+  printf 'cle_ssh_publique = "%s"\ncidr_admin       = "%s/32"\n' "$(cat ~/.ssh/padel365.pub)" "$(curl -s -m 5 https://checkip.amazonaws.com)" > "$dossier/personnel.auto.tfvars"
+}
+
+# Ateliers 03 et 04 : une paire de clés « padel365-dev » laissée chez AWS par un essai dont l'état
 # Terraform est perdu bloquerait la création (InvalidKeyPair.Duplicate). On la retire seulement si
 # Terraform ne la connaît pas et qu'aucune machine ne l'utilise.
 _atelier_cle_orpheline() {
@@ -190,19 +205,18 @@ _atelier_cle_orpheline() {
   aws ec2 delete-key-pair --region us-east-1 --key-name "$cle" >/dev/null && echo "    Paire de clés $cle d'un essai précédent retirée d'AWS."
 }
 
-# Atelier 01 : un essai précédent a laissé des machines ? On propose de les supprimer pour repartir de zéro
+# Atelier 03 : un essai précédent a laissé des machines ? On propose de les supprimer pour repartir de zéro
 # (sinon le plan de l'exercice 3 afficherait « No changes » au lieu de « 9 to add »).
 _atelier_terraform() {
   _atelier_machines_existent || { _atelier_cle_orpheline; return 0; }
   local r
   read -rp "    Des machines d'un essai précédent existent. Les supprimer pour repartir de zéro ? (o/N) " r
   case "$r" in o|O|oui) ;; *) echo "    Machines gardées."; return 0 ;; esac
-  export TF_VAR_cle_ssh_publique="$(cat ~/.ssh/padel365.pub 2>/dev/null)"
-  export TF_VAR_cidr_admin="$(curl -s https://checkip.amazonaws.com)/32"
   # Vos fichiers viennent d'être rangés (git stash) : on détruit avec le code complet de la solution
   # (branche pratique-ansible-depart) et votre état Terraform, sans toucher à vos fichiers.
   local w; w=$(mktemp -d)
   git archive origin/pratique-ansible-depart terraform | tar -x -C "$w" || return 1
+  _atelier_personnel "$w/terraform"
   cp terraform/.terraform.lock.hcl "$w/terraform/" 2>/dev/null
   echo "    Suppression des machines (2 minutes)."
   if TF_DATA_DIR="$HOME/padel365/terraform/.terraform" terraform -chdir="$w/terraform" destroy -auto-approve -input=false \
@@ -213,30 +227,32 @@ _atelier_terraform() {
   fi
 }
 
-# Atelier 04 : les machines de l'Atelier 01 existent-elles (état Terraform avec des adresses) ?
+# Atelier 04 : les machines de l'Atelier 03 existent-elles (état Terraform avec des adresses) ?
 _atelier_machines_existent() {
   [ -f ~/padel365/terraform/terraform.tfstate ] && terraform -chdir=$HOME/padel365/terraform output ips 2>/dev/null | grep -q '[0-9]\.'
 }
 
-# Atelier 04 : valeurs personnelles de Terraform (exercices 4 et 5), puis machines créées si besoin
+# Atelier 04 : valeurs personnelles de Terraform, puis machines créées si besoin
 _atelier_machines() {
-  [ -f ~/.ssh/padel365 ] || ssh-keygen -q -t ed25519 -f ~/.ssh/padel365 -N "" -C "padel365"
-  export TF_VAR_cle_ssh_publique="$(cat ~/.ssh/padel365.pub)"
-  export TF_VAR_cidr_admin="$(curl -s https://checkip.amazonaws.com)/32"
+  _atelier_personnel terraform
   if _atelier_machines_existent; then
     # Après une nuit d'arrêt, AWS a donné de nouvelles adresses publiques : l'état est mis à jour
     terraform -chdir=terraform apply -refresh-only -auto-approve -input=false -var-file=formation.tfvars >/dev/null 2>&1 \
       || echo "    Adresses non actualisées : si une machine ne répond pas, voyez l'indice UNREACHABLE."
-    terraform -chdir=terraform output ips; return 0
+    _atelier_adresses; return 0
   fi
-  echo "    Atelier 01 non fait : création des deux machines avec la solution Terraform (2 minutes)."
+  echo "    Atelier 03 non fait : création des deux machines avec la solution Terraform (2 minutes)."
   terraform -chdir=terraform init -input=false >/dev/null || return 1
   _atelier_cle_orpheline
   terraform -chdir=terraform apply -auto-approve -input=false -var-file=formation.tfvars >/dev/null || return 1
-  terraform -chdir=terraform output ips
+  _atelier_adresses
+}
+_atelier_adresses() {
+  echo "    Adresses de vos machines :"
+  terraform -chdir=terraform output -json ips | jq -r '.[]' | sed 's/^/      /'
 }
 
-# Atelier 03 bis : repartir de zéro. L'ancien dossier ~/padel365 est mis de côté (rien n'est perdu)
+# Atelier 02 bis : repartir de zéro. L'ancien dossier ~/padel365 est mis de côté (rien n'est perdu)
 # et vos deux branches de l'essai précédent sont supprimées de GitLab.
 _atelier_git() {
   local p d w
@@ -251,5 +267,5 @@ _atelier_git() {
     d=~/padel365-essai-$(date +%Hh%M); mv ~/padel365 "$d" && echo "    Ancien dossier mis de côté : $d"
   fi
   cd ~ || return 1
-  echo "==> Prêt pour l'Atelier 03 bis : reprenez à l'étape 2 (le clone)."
+  echo "==> Prêt pour l'Atelier 02 bis : reprenez à l'étape 2 (le clone)."
 }

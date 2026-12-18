@@ -9,6 +9,7 @@
 <div class="admonition note" markdown>
 <p class="admonition-title"><strong>Prérequis et modalités</strong></p>
 
+* **Objectif de la formation :** 2 · mesurer les enjeux ; 5 · identifier les étapes de mise en œuvre et les risques (chapitre 7, le monitoring applicatif).
 * **Environnement :** celui de l'[Atelier 00](00-preparer-environnement.md).
 * **[Atelier 05](05-deploiement-liquibase.md) :** pas obligatoire. La commande `atelier 06` crée les serveurs et déploie Padel365 si besoin (elle demande alors votre identifiant et votre jeton GitLab).
 * Le libellé en gras au-dessus de chaque bloc indique le terminal et le **dossier** où vous placer.
@@ -53,11 +54,9 @@ ssh bootstrap
 ```bash
 # Prépare les serveurs, Padel365 et les fichiers ELK ; affiche vos accès à Kibana
 atelier 06
-# Télécharge les images d'ELK en arrière-plan, pour gagner du temps
-docker compose -f elk/compose.yaml pull --quiet &
 ```
 
-Notez l'adresse, l'identifiant et le mot de passe de Kibana (à relire avec `cat kibana.txt`). Le téléchargement continue pendant l'exercice 1.
+**Notez** l'adresse, l'identifiant et le mot de passe de Kibana. Pour les relire : `cat kibana.txt`.
 
 ---
 
@@ -89,8 +88,6 @@ Voici une ligne écrite par Nginx, le frontend de Padel365 :
 ```bash
 # Remplacez les trois ???
 micro elk/logstash/padel365.conf
-# Aucune ligne affichée : il ne reste aucun ???
-grep -n "???" elk/logstash/padel365.conf
 ```
 
 <details class="tip" markdown>
@@ -113,18 +110,18 @@ grep -n "???" elk/logstash/padel365.conf
 
 ```bash
 # Démarre les quatre conteneurs et attend qu'ils soient prêts (une à deux minutes)
-docker compose -f elk/compose.yaml up -d --wait
+docker compose up -d --wait
 # Installe l'agent de collecte sur la recette et la production
 ansible-playbook collecte.yml
 # Envoie des visiteurs sur les deux environnements
-trafic $(adresse recette) 40
-trafic $(adresse production) 40
+trafic recette 40
+trafic production 40
 ```
 
 <details class="tip" markdown>
 <summary><strong>Indice : un conteneur ne démarre pas</strong></summary>
 
-* **`logstash`** redémarre en boucle : une erreur dans `padel365.conf`. `docker compose -f elk/compose.yaml logs --tail 20 logstash` donne la ligne ; corrigez, puis `docker compose -f elk/compose.yaml restart logstash`.
+* **`logstash`** redémarre en boucle : une erreur dans `padel365.conf`. `docker compose logs --tail 20 logstash` donne la ligne ; corrigez, puis `docker compose restart logstash`.
 * **`port is already allocated`** sur 8080 : une autre application l'occupe. Relancez `atelier 06`, qui libère le port.
 
 </details>
@@ -163,8 +160,8 @@ Kibana vous prévient que « vos données ne sont pas sécurisées » : il a rai
 # La même version, mais trois requêtes sur dix échouent
 ansible-playbook deployer.yml -e cible=production -e version=1.4.0 -e taux_erreurs=0.3
 # Du trafic sur les deux environnements
-trafic $(adresse production) 200
-trafic $(adresse recette) 200
+trafic production 200
+trafic recette 200
 ```
 
 **À faire :** dans Discover, menez l'enquête. Votre seule source : Kibana.
@@ -195,7 +192,7 @@ trafic $(adresse recette) 200
 # Redéploie sans les erreurs simulées
 ansible-playbook deployer.yml -e cible=production -e version=1.4.0
 # De nouveaux visiteurs
-trafic $(adresse production) 100
+trafic production 100
 ```
 
 ---
@@ -210,7 +207,7 @@ trafic $(adresse production) 100
 
 </div>
 
-**À faire :** en binôme, complétez le plan de monitoring de Padel365. La première ligne est un exemple.
+**À faire :** en binôme, choisissez **deux** lignes du plan et complétez-les. La première ligne est un exemple.
 
 | Ce que l'on surveille | Seuil d'alerte | Qui est prévenu, comment | Première action |
 | :--- | :--- | :--- | :--- |
@@ -259,7 +256,7 @@ trafic $(adresse production) 100
 
 ```bash
 # Arrête ELK ; vos journaux sont conservés dans son volume
-docker compose -f elk/compose.yaml stop
+docker compose stop
 ```
 
 ---
@@ -282,7 +279,7 @@ L'équipe voit, comprend et répare. Il reste à partager tout cela : c'est le r
 - [ ] La vue de données `padel365-*` montre des journaux des **deux** environnements.
 - [ ] Vous avez trouvé, sans ouvrir un serveur, l'environnement et les pages touchés par l'incident.
 - [ ] Après la réparation, plus aucune nouvelle erreur n'apparaît.
-- [ ] Votre plan de monitoring a un seuil et une première action sur chaque ligne.
+- [ ] Votre plan de monitoring a un seuil, une personne à prévenir et une première action sur deux lignes.
 
 ---
 

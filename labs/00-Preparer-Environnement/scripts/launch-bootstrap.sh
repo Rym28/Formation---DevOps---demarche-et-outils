@@ -203,7 +203,7 @@ if [ "$ACTION" = "destroy" ]; then
 fi
 
 # Ports ouverts dès la création (et ajoutés à un bootstrap déjà lancé) : 22 pour SSH,
-# 80 et 8080 pour le navigateur (Padel365 à l'Atelier 02, Kibana à l'Atelier 06).
+# 80 et 8080 pour le navigateur (Padel365 à l'Atelier 01, Kibana à l'Atelier 06).
 # 5044 (journaux envoyés à Logstash, Atelier 06) : réseau privé du VPC seulement, jamais Internet.
 # Le stagiaire n'a rien à ouvrir lui-même ; « déjà ouvert » est ignoré.
 open_ports() {

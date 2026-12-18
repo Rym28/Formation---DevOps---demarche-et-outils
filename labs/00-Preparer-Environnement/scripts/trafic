@@ -1,9 +1,15 @@
 #!/bin/bash
-# trafic <adresse> [nombre] : envoie des requêtes à Padel365, comme le feraient des visiteurs
-# Exemple : trafic 172.31.10.20 100
+# trafic <recette|production> [nombre] : envoie des requêtes à Padel365, comme le feraient des visiteurs
+# Exemple : trafic recette 100
 set -euo pipefail
 [ $# -ge 1 ] || { sed -n '2,3p' "$(readlink -f "$0")" | sed 's/^# //'; exit 1; }
 A="${1#http://}"; N="${2:-100}"
+case "$A" in
+  recette|production) # l'adresse est lue dans l'inventaire du dossier courant
+    [ -f inventaire ] || { echo "Placez-vous dans le dossier de l'atelier (cd ~/atelier-06)."; exit 1; }
+    A="$(awk -v n="padel365-$A" '$1 == n { sub("ansible_host=", "", $2); print $2 }' inventaire)" ;;
+esac
+[ -n "$A" ] || { echo "Serveur introuvable dans l'inventaire."; exit 1; }
 CHEMINS=(/ /api/classement /api/classement /api/joueurs /api/matchs /api/version /page-inconnue /api/tournois)
 for ((i = 0; i < N; i++)); do
   curl -s -m 5 -o /dev/null -w '%{http_code}\n' "http://$A${CHEMINS[i % ${#CHEMINS[@]}]}" || true

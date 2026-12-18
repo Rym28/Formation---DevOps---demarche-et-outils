@@ -17,15 +17,15 @@ Tout le contenu de la formation est publié sur le site :
 | # | Atelier | Outils |
 | :---: | :--- | :--- |
 | 00 | Préparer l'environnement | AWS CloudShell, GitLab |
-| 01 | Créer des serveurs dans le cloud | Terraform |
-| 02 | Virtualiser les environnements | Vagrant, Docker Compose |
-| 03 | L'usine logicielle : tester, construire, analyser | GitLab CI, Trivy |
+| 01 | Virtualiser les environnements | Vagrant, Docker Compose |
+| 02 | L'usine logicielle : tester, construire, analyser | GitLab CI, Trivy |
+| 03 | Créer des serveurs dans le cloud | Terraform |
 | 04 | Préparer les serveurs | Ansible |
 | 05 | Déployer l'application et sa base | Ansible, Liquibase |
 | 06 | Comprendre un incident | ELK |
 | 07 | Déployer depuis la messagerie | Hubot |
 
-Facultatifs : 02, partie 3 (construire les images Docker) et 03 bis (remise à niveau Git).
+Facultatifs : 01, partie 3 (construire les images Docker) et 02 bis (remise à niveau Git).
 
 ## Contenu du dépôt
 

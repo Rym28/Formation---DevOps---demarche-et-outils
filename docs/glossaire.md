@@ -54,11 +54,11 @@ Une phrase par mot, sans jargon. Utile pendant les ateliers, et après, en réun
 
 | Outil | À quoi il sert ici | Atelier |
 | :--- | :--- | :---: |
-| **Terraform** | créer des serveurs chez AWS | 01 |
-| **Vagrant** | créer un poste de développement identique pour tous | 02 |
-| **Docker, Docker Compose** | lancer Padel365 complète en une commande | 02 |
-| **GitLab CI** | tester, construire, publier à chaque modification | 03 |
-| **Trivy** | chercher les failles connues dans une image | 03 |
+| **Terraform** | créer des serveurs chez AWS | 03 |
+| **Vagrant** | créer un poste de développement identique pour tous | 01 |
+| **Docker, Docker Compose** | lancer Padel365 complète en une commande | 01 |
+| **GitLab CI** | tester, construire, publier à chaque modification | 02 |
+| **Trivy** | chercher les failles connues dans une image | 02 |
 | **Ansible** | configurer les serveurs et déployer | 04, 05 |
 | **Liquibase** | faire évoluer la base de données | 05 |
 | **Elasticsearch, Logstash, Kibana (ELK)** | stocker, transformer et montrer les journaux | 06 |

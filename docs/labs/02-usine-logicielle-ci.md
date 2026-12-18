@@ -1,4 +1,4 @@
-# Atelier 03 : L'usine logicielle teste, construit et analyse (GitLab CI)
+# Atelier 02 : L'usine logicielle teste, construit et analyse (GitLab CI)
 
 ### Objectifs Pédagogiques :
 * **Comparer** deux définitions de pipeline (GitLab CI et Jenkins) et en **dégager** les concepts communs : déclencheur, étapes, exécuteur, secrets, artefacts.
@@ -12,11 +12,12 @@
 <div class="admonition note" markdown>
 <p class="admonition-title"><strong>Prérequis et modalités</strong></p>
 
+* **Objectif de la formation :** 3 · connaître les composants d'une usine logicielle ; 6 · standardiser les livrables (chapitre 2, l'industrialisation des déploiements).
 * **Environnement :** celui de l'[Atelier 00](00-preparer-environnement.md), et l'usine du formateur : GitLab, son registre et un **GitLab Runner** partagé qui exécute les pipelines de toute la salle.
 * **Créé à l'Atelier 00 :** votre jeton d'accès GitLab.
 * **Branche de départ :** `main`. Vous créez votre branche `ci/<prenom>` : `main` est protégée, personne n'y pousse directement.
 * **Patience :** le runner est partagé ; si la salle pousse en même temps, votre pipeline peut attendre son tour (`pending`) une à deux minutes.
-* Le libellé en gras au-dessus de chaque bloc indique le terminal : **AWS CloudShell** ou **Terminal `bootstrap`**. Il précise aussi le **dossier** où vous placer : c'est celui qu'affiche l'invite (par exemple `ubuntu@bootstrap:~/padel365/infra$`) ; un nouveau terminal s'ouvre dans `~`.
+* Le libellé en gras au-dessus de chaque bloc indique le terminal : **AWS CloudShell** ou **Terminal `bootstrap`**.
 
 </div>
 
@@ -24,7 +25,7 @@
 
 ## Contexte Métier
 
-À l'Atelier 02, Padel365 se lance en une commande, à partir d'images déjà prêtes. Mais qui construit ces images ? Rappelez-vous l'Activité 1 : l'attente la plus longue se trouve entre « le code est prêt » et « la version est testable ». Aujourd'hui, Léa, sur son poste, quand elle y pense, parfois sans lancer les tests. Personne ne sait de quel commit vient l'image qui tourne.
+À l'Atelier 01, Padel365 se lance en une commande, à partir d'images déjà prêtes. Mais qui construit ces images ? Rappelez-vous l'Activité 1 : l'attente la plus longue se trouve entre « le code est prêt » et « la version est testable ». Aujourd'hui, Léa, sur son poste, quand elle y pense, parfois sans lancer les tests. Personne ne sait de quel commit vient l'image qui tourne.
 
 L'équipe veut que **chaque commit** soit testé, puis transformé en une image **unique**, rangée dans le registre sous le nom de son commit. L'image devient l'artefact idéal : construite une fois, promue telle quelle de la recette à la production.
 
@@ -55,7 +56,7 @@ git push ──► GitLab ──► pipeline ──► runner ── tests (Mave
 | Partager | `git push` | envoie la branche à GitLab, qui lance le pipeline |
 | Proposer | Merge Request, dans GitLab | demande une relecture avant d'entrer dans `main` |
 
-Toutes les commandes sont données dans l'atelier. Vous découvrez Git et voulez pratiquer ? L'[Atelier 03 bis](03-bis-git-remise-a-niveau.md), facultatif, reprend tout depuis le début.
+Toutes les commandes sont données dans l'atelier. Vous découvrez Git et voulez pratiquer ? L'[Atelier 02 bis](02-bis-git-remise-a-niveau.md), facultatif, reprend tout depuis le début.
 
 </div>
 
@@ -76,7 +77,7 @@ ssh bootstrap
 
 ```bash
 # Prépare le terminal pour cet atelier (Padel365 à jour, sur main)
-atelier 03
+atelier 02
 # Crée votre branche de travail (ou la recrée, si vous recommencez) et s'y place
 git switch -C ci/<prenom>
 # Votre nom dans les commits
@@ -86,15 +87,14 @@ git config user.email "<prenom>@padel365.local"
 ```
 
 <details class="info" markdown>
-<summary><strong>Que fait la commande <code>atelier 03</code> ?</strong></summary>
+<summary><strong>Que fait la commande <code>atelier 02</code> ?</strong></summary>
 
 Elle rend l'atelier **indépendant des précédents** : vous pouvez le commencer même si vous n'avez pas fait les autres.
 
 1. Elle met à jour le dépôt de la formation et clone Padel365 dans `~/padel365` s'il n'y est pas encore (Git demande alors votre identifiant GitLab, puis votre **jeton** comme mot de passe).
 2. Elle range vos modifications en cours sans les perdre (`git stash list` pour les retrouver).
 3. Elle place le dépôt sur la branche de départ `main`, à jour.
-
-Elle vous laisse dans `~/padel365`. Pour repartir de zéro, relancez-la.
+4. Elle y dépose `.gitlab-ci.yml`, le pipeline à compléter à l'exercice 2.
 
 </details>
 
@@ -170,7 +170,7 @@ image-api:                               # ÉTAPE 2 : l'image
 | Identifiants du registre | rangés dans Jenkins, lus par `withCredentials` | fournis par GitLab : `$CI_REGISTRY_USER`, `$CI_REGISTRY_PASSWORD` |
 | Tag de l'image | `TAG`, tiré de `GIT_COMMIT` | `$CI_COMMIT_SHORT_SHA` |
 
-Le vrai `Jenkinsfile` du dépôt contient d'autres étapes (qualité, scan, signature, déploiement). Pour les voir, si vous êtes curieux : `grep -n "stage('" Jenkinsfile`. Vous ajouterez le **scan** à votre pipeline GitLab à l'exercice 4.
+Le vrai `Jenkinsfile` du dépôt contient d'autres étapes (qualité, scan, signature, déploiement). Vous pouvez l'ouvrir dans GitLab. Vous ajouterez le **scan** à votre pipeline GitLab à l'exercice 4.
 
 <div class="admonition question" markdown>
 <p class="admonition-title"><strong>À vous de répondre</strong></p>
@@ -195,12 +195,19 @@ Le vrai `Jenkinsfile` du dépôt contient d'autres étapes (qualité, scan, sign
 
 ### Étape 1 : Compléter `.gitlab-ci.yml`
 
-**À faire :** créez `.gitlab-ci.yml` à la racine du dépôt (`micro .gitlab-ci.yml`), collez-y le squelette ci-dessous, puis remplacez les **6** `???`, numérotés de ① à ⑥ en fin de ligne.
+**À faire :** le fichier `.gitlab-ci.yml` est déjà dans le dossier. Ouvrez-le et remplacez les `???`, numérotés de ① à ⑥.
+
+**Terminal `bootstrap`, dossier `~/padel365`**
+
+```bash
+# Remplacez les ??? (Ctrl+S pour enregistrer, Ctrl+Q pour quitter)
+micro .gitlab-ci.yml
+```
 
 <div class="admonition tip" markdown>
 <p class="admonition-title"><strong>Toutes les réponses sont déjà sous vos yeux</strong></p>
 
-Ce fichier est l'extrait GitLab de l'**exercice 1**, avec quelques lignes de plus, déjà écrites (cache, rapport de tests). Gardez l'exercice 1 ouvert à côté : chaque `???` s'y trouve.
+Ce fichier est l'extrait GitLab de l'**exercice 1**, avec quelques lignes de plus, déjà écrites (cache, rapport de tests). Gardez l'exercice 1 ouvert à côté : chaque `???` s'y trouve. Voici le fichier à compléter :
 
 </div>
 
@@ -247,12 +254,7 @@ image-api:
 | ⑤ | le stage de l'image | `stage:` du job `image-api` |
 | ⑥ | nom de l'image `:` tag du commit, **4 fois le même texte** (2 dans `build`, 2 dans `push`) | la ligne `docker push` ; ici le nom de l'image est rangé dans `$IMAGE_API` |
 
-Pour finir, vérifiez qu'il ne reste aucun `???` (aucune ligne affichée = terminé) :
-
-```bash
-# Affiche les lignes qui contiennent encore ???
-grep -n "???" .gitlab-ci.yml
-```
+Dans `micro`, `Ctrl+F` puis `???` montre ceux qui restent.
 
 <details class="tip" markdown>
 <summary><strong>Indice : ⑥, le nom complet de l'image</strong></summary>
@@ -279,19 +281,17 @@ Le fichier complet est en [annexe, à la fin de l'atelier](#annexe-gitlab-ci-com
 
 ### Étape 2 : Pousser et suivre le pipeline
 
-**À faire :** vérifiez la syntaxe YAML, validez, puis poussez votre branche.
+**À faire :** enregistrez votre travail dans Git, puis envoyez votre branche à GitLab.
 
 **Terminal `bootstrap`, dossier `~/padel365`**
 
 ```bash
-# Vérifie que le fichier est du YAML valide (aucune sortie = valide)
-python3 -c "import yaml,sys; yaml.safe_load(open('.gitlab-ci.yml'))"
 # Ajoute le pipeline au prochain commit
 git add .gitlab-ci.yml
 # Enregistre le commit
 git commit -m "ci: tester l'API et publier son image"
-# Pousse votre branche : GitLab déclenche le pipeline (-f : remplace celle d'un essai précédent)
-git push -f -u origin ci/<prenom>
+# Envoie votre branche : GitLab déclenche le pipeline
+git push -u origin ci/<prenom>
 ```
 
 **À faire :** dans GitLab, ouvrez votre pipeline, puis le journal du job `image-api`. Suivez les repères rouges des captures.
@@ -323,7 +323,8 @@ git push -f -u origin ci/<prenom>
 <details class="tip" markdown>
 <summary><strong>Indice : le pipeline échoue ou n'apparaît pas</strong></summary>
 
-* **Aucun pipeline** : le fichier ne s'appelle pas exactement `.gitlab-ci.yml`, ou n'est pas à la racine. `git show --stat HEAD`.
+* **Aucun pipeline** : le fichier ne s'appelle pas exactement `.gitlab-ci.yml`, ou n'est pas à la racine.
+* **`rejected` au moment du `git push`** : votre branche existe déjà, d'un essai précédent. Remplacez-la : `git push -f -u origin ci/<prenom>`.
 * **`yaml invalid`** dans GitLab : une indentation est fausse ; **Build** → **Pipeline editor** montre la ligne en cause.
 * **`tests` échoue** sur `Unknown lifecycle phase` : la phase Maven est mal écrite.
 * **`image-api` : `invalid reference format`** : le nom d'image est incomplet (`$IMAGE_API:` sans tag, ou espace en trop).
@@ -352,31 +353,7 @@ git push -f -u origin ci/<prenom>
 
 </div>
 
-**À faire :** retrouvez votre image dans le registre, téléchargez-la sur `bootstrap` et lisez l'étiquette posée par la CI.
-
-**Terminal `bootstrap`, dossier `~/padel365`**
-
-```bash
-# SHA court de votre dernier commit (8 caractères, comme GitLab)
-git rev-parse --short=8 HEAD
-# Le range dans la variable TAG (remplacez <sha> par la valeur affichée)
-TAG=<sha>
-# Connexion au registre : identifiant GitLab et jeton (rien n'est demandé si c'est déjà fait)
-docker login $REGISTRE
-# Télécharge l'image construite par la CI
-docker pull $REGISTRE/padel365/padel365/api:$TAG
-# L'étiquette OCI posée par la CI : le commit complet
-docker inspect $REGISTRE/padel365/padel365/api:$TAG | grep revision
-# Le commit complet, côté Git
-git rev-parse HEAD
-```
-
-<details class="tip" markdown>
-<summary><strong>Indice : <code>manifest unknown</code></strong></summary>
-
-GitLab tronque `CI_COMMIT_SHORT_SHA` à 8 caractères. Vérifiez le tag exact dans **Deploy** → **Container Registry** → `api`.
-
-</details>
+**À faire :** dans GitLab, retrouvez votre image, puis remontez jusqu'au code qui l'a produite.
 
 **Retrouver l'image dans le registre** :
 
@@ -389,11 +366,13 @@ GitLab tronque `CI_COMMIT_SHORT_SHA` à 8 caractères. Vérifiez le tag exact da
 | 3 | Votre **tag** : le SHA court de votre commit (ici `bfaca882`), à côté des versions publiées à la main (`1.4.0`, `1.4.1`). |
 | 4 | Quand l'image a été publiée, et le début de son **digest** : le même que dans le journal du job. |
 
+**Remonter au code** : copiez votre tag, puis ouvrez **Code** → **Commits** et choisissez votre branche `ci/<prenom>`. Le commit qui porte ce numéro est là : cliquez dessus pour voir **qui** a changé **quoi**, et le pipeline qui l'a vérifié.
+
 <div class="admonition question" markdown>
 <p class="admonition-title"><strong>À vous de répondre</strong></p>
 
-1. Les deux commits affichés sont-ils identiques ? En cas d'incident en production, comment remonteriez-vous de l'image au code ?
-2. Dans **Deploy** → **Container Registry** → `api`, combien de tags voyez-vous ? Que se passerait-il si personne n'en supprimait jamais ?
+1. Le tag de l'image et le numéro du commit sont-ils identiques ? En cas d'incident en production, comment remonteriez-vous de l'image au code ?
+2. Combien de tags voyez-vous dans le dépôt `api` ? Que se passerait-il si personne n'en supprimait jamais ?
 
 </div>
 
@@ -410,7 +389,7 @@ GitLab tronque `CI_COMMIT_SHORT_SHA` à 8 caractères. Vérifiez le tag exact da
 
 </div>
 
-**À faire :** ajoutez un stage `scan` et un job `scan-api` qui analyse l'image avec **Trivy**, puis poussez. Le job est expliqué ligne à ligne dans la diapositive « GitLab CI, pas à pas · la sécurité ».
+**À faire :** ajoutez un stage `scan` et un job `scan-api` qui analyse l'image avec **Trivy**, puis poussez.
 
 **Terminal `bootstrap`, dossier `~/padel365`**
 
@@ -440,10 +419,6 @@ scan-api:
 ```
 
 ```bash
-# Vérifie : la liste des stages, puis le nouveau job
-grep -n "^stages\|scan" .gitlab-ci.yml
-# Vérifie que le fichier est toujours du YAML valide (aucune sortie = valide)
-python3 -c "import yaml,sys; yaml.safe_load(open('.gitlab-ci.yml'))"
 # Valide et pousse : un nouveau pipeline démarre, avec trois stages
 git commit -am "ci: analyser l'image avec Trivy"
 git push
@@ -460,8 +435,8 @@ git push
 <details class="tip" markdown>
 <summary><strong>Indice : le job ou le pipeline échoue</strong></summary>
 
-* **`yaml invalid`** ou **erreur de `python3`** : le bloc a été collé avec une indentation différente, ou pas tout à la fin du fichier. Rouvrez `micro .gitlab-ci.yml` : `scan-api:` doit commencer tout à gauche, comme `image-api:`, et chaque ligne du bloc garder ses espaces. Comparez avec l'[annexe](#annexe-gitlab-ci-complet) ; en cas de doute, copiez l'annexe telle quelle.
-* **Pas de colonne `scan`** : la ligne `stages:` n'a pas été modifiée. `grep -n "^stages" .gitlab-ci.yml` doit afficher `[test, image, scan]` ; sinon, rouvrez `micro .gitlab-ci.yml` et corrigez-la (étape 1).
+* **`yaml invalid`** dans GitLab : le bloc a été collé avec une indentation différente, ou pas tout à la fin du fichier. Rouvrez `micro .gitlab-ci.yml` : `scan-api:` doit commencer tout à gauche, comme `image-api:`, et chaque ligne du bloc garder ses espaces. Comparez avec l'[annexe](#annexe-gitlab-ci-complet) ; en cas de doute, copiez l'annexe telle quelle.
+* **Pas de colonne `scan`** : la ligne `stages:` n'a pas été modifiée. Elle doit être `stages: [test, image, scan]` ; corrigez-la dans `micro .gitlab-ci.yml`.
 * **`UNAUTHORIZED`** dans le journal : les deux lignes `TRIVY_USERNAME` et `TRIVY_PASSWORD` manquent ou sont mal écrites.
 
 </details>
@@ -492,8 +467,6 @@ git push
 ```bash
 # Le test « victoire en deux sets » (ligne 15) : remplacez Equipe.A par Equipe.B, puis Ctrl+S et Ctrl+Q ; il échouera
 micro api/src/test/java/fr/padel365/match/ScoreTest.java
-# Montre la modification
-git diff --stat
 # Valide la régression
 git commit -am "test: régression volontaire"
 # Pousse la régression sur GitLab
@@ -587,7 +560,7 @@ Ne cherchez pas à fusionner : `main` est partagée par toute la salle, et seuls
 * La **sécurité** est une étape du pipeline : chaque image est analysée (Trivy) ; on décide quelles failles préviennent et lesquelles bloquent.
 * Le pipeline devient un **contrat** entre équipes : le produit écrit le pipeline et le Dockerfile, la plateforme fournit les runners, le registre et ses règles.
 
-Le livrable est maintenant standard : testé, analysé, unique, traçable. Fin du jour 1 : vous savez créer des serveurs, un environnement complet et un livrable. Demain, on les réunit : préparer les serveurs sans rien taper dessus (Atelier 04), puis y déployer ce livrable (Atelier 05).
+Le livrable est maintenant standard : testé, analysé, unique, traçable. Il lui faut maintenant des serveurs : l'Atelier 03 les crée dans le cloud, en code.
 
 ---
 
@@ -595,14 +568,14 @@ Le livrable est maintenant standard : testé, analysé, unique, traçable. Fin d
 
 - [ ] Vous savez dire, pour Jenkins et pour GitLab CI, dans quel ordre passent les étapes et d'où viennent les identifiants du registre.
 - [ ] Le premier pipeline de `ci/<prenom>` est vert, avec ses tests dans l'onglet **Tests**.
-- [ ] L'image `api:<SHA court>` est dans le Container Registry, et son étiquette `org.opencontainers.image.revision` est égale à `git rev-parse HEAD`.
+- [ ] L'image `api:<SHA court>` est dans le Container Registry, et vous avez retrouvé le commit qui porte le même numéro.
 - [ ] Le pipeline a trois stages, `test`, `image` et `scan`, et vous savez lire le tableau de Trivy dans le journal de `scan-api`.
 - [ ] Le pipeline de la régression est rouge sur `tests`, sans exécution de `image-api` ni de `scan-api` ; celui du `revert` est de nouveau vert.
 - [ ] Votre Merge Request est ouverte, et vous avez commenté celle de votre binôme.
 
 ---
 
-👉 Rendez-vous à l'[Atelier 04 : Préparer les serveurs avec Ansible](04-provisioning-ansible.md).
+👉 Rendez-vous à l'[Atelier 03 : Créer des serveurs dans le cloud avec Terraform](03-cloud-terraform.md).
 
 ---
 

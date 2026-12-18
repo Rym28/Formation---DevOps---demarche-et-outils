@@ -9,6 +9,7 @@
 <div class="admonition note" markdown>
 <p class="admonition-title"><strong>Prérequis et modalités</strong></p>
 
+* **Objectif de la formation :** 5 · identifier les étapes de mise en œuvre et les risques ; 6 · standardiser les livrables (chapitre 6, l'automatisation des déploiements applicatifs).
 * **Environnement :** celui de l'[Atelier 00](../00-Preparer-Environnement/README.md), et l'usine du formateur pour les images de Padel365.
 * **[Atelier 04](../04-Provisioning-Ansible/README.md) :** pas obligatoire. La commande `atelier 05` crée vos deux serveurs, `padel365-recette` et `padel365-production`, et leur applique le socle s'il manque.
 * **Créé à l'Atelier 00 :** votre jeton d'accès GitLab.
@@ -54,12 +55,11 @@ ssh bootstrap
 ```bash
 # Crée les deux serveurs et leur socle s'ils manquent, puis prépare les fichiers
 atelier 05
-# Vos deux serveurs, et l'inventaire qui les décrit pour Ansible
+# Vos deux serveurs et leur adresse dans le navigateur
 serveurs liste
-cat inventaire
 ```
 
-Résultat attendu : deux serveurs `running`, chacun dans son groupe (`recette` ou `production`) de l'inventaire.
+Résultat attendu : deux serveurs `running`. **Notez les deux adresses** de la dernière colonne : elles servent dans tout l'atelier.
 
 <details class="info" markdown>
 <summary><strong>Les fichiers du dossier <code>~/atelier-05</code></strong></summary>
@@ -141,8 +141,6 @@ Résultat attendu : `cat` affiche `$ANSIBLE_VAULT;1.1;AES256`, puis des chiffres
 ```bash
 # Remplacez les trois ???
 micro deployer.yml
-# Aucune ligne affichée : il ne reste aucun ???
-grep -n "???" deployer.yml
 ```
 
 <details class="tip" markdown>
@@ -174,13 +172,11 @@ Trois chiffres : propriétaire, groupe, autres. Lecture vaut 4, écriture vaut 2
 ansible-playbook deployer.yml -e cible=recette -e version=1.4.0
 # La même commande, une deuxième fois
 ansible-playbook deployer.yml -e cible=recette -e version=1.4.0
-# La version que l'application annonce elle-même
-curl http://$(adresse recette)/api/version
 ```
 
 Résultat attendu : `Padel365 1.4.0 tourne en recette.`, puis `changed=0` au deuxième passage.
 
-**À faire :** ouvrez Padel365 dans votre navigateur ; `serveurs liste` donne l'adresse de la recette.
+**À faire :** ouvrez l'adresse de la recette dans votre navigateur. Ajoutez `/api/version` à la fin de l'adresse : l'application annonce elle-même sa version, `1.4.0`.
 
 <details class="tip" markdown>
 <summary><strong>Indice : le playbook échoue</strong></summary>
@@ -217,24 +213,28 @@ Résultat attendu : `Padel365 1.4.0 tourne en recette.`, puis `changed=0` au deu
 
 Padel365 prépare la réservation de terrains. La table `terrains` est déjà décrite dans le changelog. Les joueurs demandent maintenant si un terrain est **couvert**.
 
-**À faire :** ajoutez à la fin de `liquibase/changelog.sql` une deuxième évolution : une colonne `couvert`, vrai ou faux, qui vaut `false` par défaut. Inspirez-vous de la première ; n'oubliez pas la ligne `--rollback`.
+**À faire :** ouvrez `liquibase/changelog.sql` et lisez la première évolution. Puis collez la deuxième à la fin du fichier, en remplaçant les deux `???` : le nom de la **table**, et le nom de la **colonne** à ajouter.
 
 **Terminal `bootstrap`, dossier `~/atelier-05`**
 
 ```bash
-# Ajoutez la deuxième évolution à la fin du fichier
+# Ajoutez la deuxième évolution à la fin du fichier (Ctrl+Fin pour y aller)
 micro liquibase/changelog.sql
 ```
-
-<details class="success" markdown>
-<summary><strong>Réponse : la deuxième évolution</strong></summary>
 
 ```sql
 --changeset padel365:2-terrain-couvert
 --comment Les joueurs veulent savoir s'ils joueront sous la pluie
-ALTER TABLE terrains ADD COLUMN couvert BOOLEAN NOT NULL DEFAULT false;
+ALTER TABLE ??? ADD COLUMN ??? BOOLEAN NOT NULL DEFAULT false;
 --rollback ALTER TABLE terrains DROP COLUMN couvert;
 ```
+
+La dernière ligne, `--rollback`, dit comment **annuler** cette évolution.
+
+<details class="success" markdown>
+<summary><strong>Réponse : les deux <code>???</code></strong></summary>
+
+`ALTER TABLE terrains ADD COLUMN couvert BOOLEAN NOT NULL DEFAULT false;`
 
 </details>
 
@@ -246,11 +246,11 @@ ALTER TABLE terrains ADD COLUMN couvert BOOLEAN NOT NULL DEFAULT false;
 
 ```bash
 # Montre le SQL qui serait exécuté : c'est la version à faire relire
-ansible-playbook migrer.yml -e cible=recette -e commande=update-sql
+ansible-playbook migrer.yml -e cible=recette -e commande=apercu
 # Applique les évolutions manquantes
-ansible-playbook migrer.yml -e cible=recette
+ansible-playbook migrer.yml -e cible=recette -e commande=appliquer
 # Ce que la base a déjà reçu, et quand
-ansible-playbook migrer.yml -e cible=recette -e commande=history
+ansible-playbook migrer.yml -e cible=recette -e commande=historique
 ```
 
 Résultat attendu : `Run: 2` après l'application, puis deux lignes dans l'historique.
@@ -263,9 +263,9 @@ Résultat attendu : `Run: 2` après l'application, puis deux lignes dans l'histo
 
 ```bash
 # Annule la dernière évolution, avec le SQL de sa ligne --rollback
-ansible-playbook migrer.yml -e cible=recette -e "commande='rollback-count 1'"
+ansible-playbook migrer.yml -e cible=recette -e commande=annuler
 # Applique ce qui manque : une seule évolution cette fois
-ansible-playbook migrer.yml -e cible=recette
+ansible-playbook migrer.yml -e cible=recette -e commande=appliquer
 ```
 
 <div class="admonition question" markdown>
@@ -296,10 +296,10 @@ ansible-playbook migrer.yml -e cible=recette
 # La version en service aujourd'hui en production
 ansible-playbook deployer.yml -e cible=production -e version=1.4.0
 # La base d'abord : l'ancienne version de l'application ignore la nouvelle table, rien ne casse
-ansible-playbook migrer.yml -e cible=production
+ansible-playbook migrer.yml -e cible=production -e commande=appliquer
 # La nouvelle version ensuite
 ansible-playbook deployer.yml -e cible=production -e version=1.4.1
-# Retour en arrière, chronométré (ligne real)
+# Retour en arrière ; « time » affiche la durée (ligne real)
 time ansible-playbook deployer.yml -e cible=production -e version=1.4.0
 ```
 

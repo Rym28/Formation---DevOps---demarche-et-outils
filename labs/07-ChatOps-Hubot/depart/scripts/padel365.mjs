@@ -16,7 +16,8 @@ const JOURNAL = 'journal.txt'
 let enCours = null // un seul déploiement à la fois
 
 // Qui peut déployer en production ? Tout le monde peut déployer en recette.
-const AUTORISES_PRODUCTION = (process.env.AUTORISES_PRODUCTION || '').split(',').filter(Boolean)
+// ② Exercice 3 : écrivez ici le prénom de la personne autorisée
+const AUTORISES_PRODUCTION = ['???']
 
 // L'adresse d'un environnement vient de l'inventaire Ansible : une seule source de vérité
 function adresse (environnement) {
@@ -55,7 +56,11 @@ export default robot => {
     await res.send(`${environnement} : ${await version(environnement)}`)
   })
 
-  // ① Exercice 2 : ajoutez ici la commande « etat »
+  // ① Exercice 2 : complétez la commande « etat »
+  robot.respond(/etat$/i, async res => {
+    await res.send(`recette : ${await version('recette')}`)
+    await res.send(`production : ${await version('???')}`)
+  })
 
   // [\w.-]+ n'accepte que lettres, chiffres, point et tiret : rien d'autre n'atteint la commande
   robot.respond(/deploie ([\w.-]+) en (recette|production)$/i, async res => {
@@ -64,8 +69,8 @@ export default robot => {
     const qui = res.message.user.name
     const quoi = `deploie ${demandee} en ${environnement}`
 
-    // ② Exercice 3 : remplacez false par la règle d'autorisation
-    if (false) {
+    // ③ Exercice 3 : quel environnement est réservé aux personnes autorisées ?
+    if (environnement === '???' && !AUTORISES_PRODUCTION.includes(qui)) {
       tracer(qui, quoi, 'refusé')
       return res.send(`Désolé ${qui}, vous n'êtes pas autorisé à déployer en production.`)
     }

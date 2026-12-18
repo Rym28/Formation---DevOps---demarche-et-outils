@@ -2,13 +2,14 @@
 
 ### Objectifs Pédagogiques :
 * **Lancer** un robot Hubot et lui parler comme à un collègue.
-* **Écrire** une commande du robot, branchée sur l'application.
+* **Compléter** une commande du robot, branchée sur l'application.
 * **Décider** qui a le droit de déployer en production, et l'écrire dans le code.
 * **Lire** le journal : qui a demandé quoi, quand, avec quel résultat.
 
 <div class="admonition note" markdown>
 <p class="admonition-title"><strong>Prérequis et modalités</strong></p>
 
+* **Objectif de la formation :** 1 · comprendre les principes et les bénéfices de DevOps ; 5 · identifier les risques (chapitre 8, la collaboration entre les équipes).
 * **Environnement :** celui de l'[Atelier 00](00-preparer-environnement.md).
 * **[Atelier 05](05-deploiement-liquibase.md) :** pas obligatoire. La commande `atelier 07` crée les serveurs et déploie Padel365 si besoin (elle demande alors votre identifiant et votre jeton GitLab).
 * Ici, la « messagerie » est votre terminal : le robot répond dans la même fenêtre. En entreprise, seul l'**adaptateur** change (Slack, Microsoft Teams, Mattermost…) ; les commandes restent les mêmes.
@@ -47,8 +48,6 @@ ssh bootstrap
 ```bash
 # Prépare les serveurs, Padel365 et les fichiers du robot
 atelier 07
-# Installe Hubot, dans la version écrite dans package.json
-npm install
 ```
 
 ---
@@ -67,10 +66,8 @@ npm install
 **Terminal `bootstrap`, dossier `~/atelier-07`**
 
 ```bash
-# Votre nom dans la messagerie
-export HUBOT_SHELL_USER_NAME=<prenom>
-# Démarre le robot (pour en sortir : tapez exit)
-npm start -s
+# Démarre le robot ; vous lui parlez sous votre prénom (pour sortir : tapez exit)
+./robot <prenom>
 ```
 
 **Robot** (l'invite affiche `padelbot>`)
@@ -86,47 +83,41 @@ Résultat attendu : `recette : 1.4.1`, `production : 1.4.0`.
 
 ---
 
-## Exercice 2 : Écrire une commande
+## Exercice 2 : Compléter une commande
 
 <div class="admonition abstract" markdown>
 <p class="admonition-title"><strong>Ce que vous allez comprendre</strong></p>
 
-* Une commande tient en trois lignes : la phrase à reconnaître, l'action, la réponse.
+* Une commande du robot, c'est une phrase à reconnaître, une action et une réponse.
 
 </div>
 
 Léa veut l'état des deux environnements en une seule question.
 
-**À faire :** dans `scripts/padel365.mjs`, à la place du commentaire ①, ajoutez la commande `etat`. Inspirez-vous de la commande `version`, juste au-dessus.
+**À faire :** dans `scripts/padel365.mjs`, trouvez la commande `etat`, marquée ①. Elle donne la version de la recette ; complétez la deuxième ligne pour qu'elle donne aussi celle de la production.
 
 **Terminal `bootstrap`, dossier `~/atelier-07`**
 
 ```bash
-# Ajoutez la commande à la place du commentaire ①
+# Complétez la commande ① (Ctrl+F pour chercher « etat »)
 micro scripts/padel365.mjs
-# Vérifie la syntaxe (aucune sortie = valide)
-node --check scripts/padel365.mjs
-# Relance le robot, puis essayez : padelbot etat
-npm start -s
+# Démarre le robot, puis essayez : padelbot etat
+./robot <prenom>
 ```
-
-<details class="tip" markdown>
-<summary><strong>Indice : par où commencer ?</strong></summary>
-
-`robot.respond(/etat$/i, async res => { … })` reconnaît la phrase. À l'intérieur, une boucle `for` passe sur `'recette'` et `'production'` ; `await version(e)` donne la version, `await res.send(…)` envoie la réponse.
-
-</details>
 
 <details class="success" markdown>
 <summary><strong>Réponse : ①</strong></summary>
 
 ```javascript
-  robot.respond(/etat$/i, async res => {
-    for (const e of ['recette', 'production']) await res.send(`${e} : ${await version(e)}`)
+  robot.respond(/etat$/i, async res => {                                // la phrase à reconnaître
+    await res.send(`recette : ${await version('recette')}`)             // l'action, puis la réponse
+    await res.send(`production : ${await version('production')}`)
   })
 ```
 
 </details>
+
+Résultat attendu : `recette : 1.4.1`, puis `production : 1.4.0`.
 
 ---
 
@@ -139,21 +130,22 @@ npm start -s
 
 </div>
 
-La règle de l'équipe : **tout le monde** déploie en recette ; **seules** les personnes de la liste `AUTORISES_PRODUCTION` déploient en production.
+La règle de l'équipe : **tout le monde** déploie en recette ; **seul Hugo** déploie en production.
 
-**À faire :** à l'endroit marqué ②, remplacez `false` par la condition qui **refuse** la demande.
+**À faire :** écrivez cette règle dans le code, aux endroits marqués ② et ③.
+
+| N° | Ce qu'il faut écrire |
+| :---: | :--- |
+| ② | le prénom de la personne autorisée, en minuscules |
+| ③ | l'environnement réservé aux personnes autorisées |
 
 **Terminal `bootstrap`, dossier `~/atelier-07`**
 
 ```bash
-# Remplacez false par la règle d'autorisation
+# Remplacez les deux ???, à l'intérieur des apostrophes
 micro scripts/padel365.mjs
-# Vérifie la syntaxe
-node --check scripts/padel365.mjs
-# Seul hugo peut déployer en production
-export AUTORISES_PRODUCTION=hugo
-# Relance le robot, toujours sous votre nom
-npm start -s
+# Démarre le robot, toujours sous votre prénom
+./robot <prenom>
 ```
 
 **Robot**
@@ -168,31 +160,21 @@ exit
 
 Attendez la réponse du robot entre deux déploiements : il n'en accepte qu'un à la fois.
 
-<details class="tip" markdown>
-<summary><strong>Indice : la condition</strong></summary>
-
-On refuse si l'environnement est la production **et** (`&&`) si la personne n'est **pas** (`!`) dans la liste : `AUTORISES_PRODUCTION.includes(qui)`.
-
-</details>
-
 <details class="success" markdown>
-<summary><strong>Réponse : ②</strong></summary>
+<summary><strong>Réponse : ② et ③</strong></summary>
 
-```javascript
-    if (environnement === 'production' && !AUTORISES_PRODUCTION.includes(qui)) {
-```
+* ② `const AUTORISES_PRODUCTION = ['hugo']`
+* ③ `if (environnement === 'production' && !AUTORISES_PRODUCTION.includes(qui)) {` : on refuse si c'est la production **et** si la personne n'est **pas** dans la liste.
 
 </details>
 
-**À faire :** devenez Hugo, et livrez la production.
+**À faire :** devenez Hugo, et livrez la production : `padelbot deploie 1.4.1 en production`, puis `padelbot journal`.
 
 **Terminal `bootstrap`, dossier `~/atelier-07`**
 
 ```bash
-# Change de nom dans la messagerie
-export HUBOT_SHELL_USER_NAME=hugo
-# Relance le robot, puis : padelbot deploie 1.4.1 en production, et padelbot journal
-npm start -s
+# Démarre le robot sous le nom de Hugo
+./robot hugo
 ```
 
 <div class="admonition question" markdown>

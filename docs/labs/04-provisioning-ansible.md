@@ -1,7 +1,7 @@
 # Atelier 04 : Préparer les serveurs avec Ansible
 
 ### Objectifs Pédagogiques :
-* **Relier** Terraform et Ansible : l'inventaire s'écrit à partir de la sortie `ips`.
+* **Écrire** l'inventaire : la liste des serveurs à configurer.
 * **Mesurer** le coût d'une installation à la main, avant de la confier à Ansible.
 * **Réutiliser** le même playbook sur une nouvelle machine, sans rien réécrire.
 * **Compléter** un playbook Ansible, l'**appliquer** et **prouver l'idempotence** : une seconde exécution ne change rien.
@@ -10,8 +10,9 @@
 <div class="admonition note" markdown>
 <p class="admonition-title"><strong>Prérequis et modalités</strong></p>
 
-* **[Atelier 01](01-cloud-terraform.md) :** pas obligatoire. Vos deux machines `padel365-dev-1` et `padel365-dev-2` sont celles de l'Atelier 01 ; si elles n'existent pas, `atelier 04` les crée (étape 0).
-* **Branche :** celle de l'Atelier 01 (`pratique-iac-depart`), ou `pratique-ansible-depart` si vous commencez ici. Le dossier `ansible/` est à compléter ici.
+* **Objectif de la formation :** 4 · connaître les outils de gestion de configuration (chapitre 5, l'automatisation du provisioning).
+* **[Atelier 03](03-cloud-terraform.md) :** pas obligatoire. Vos deux machines `padel365-dev-1` et `padel365-dev-2` sont celles de l'Atelier 03 ; si elles n'existent pas, `atelier 04` les crée (étape 0).
+* **Branche :** celle de l'Atelier 03 (`pratique-iac-depart`), ou `pratique-ansible-depart` si vous commencez ici. Le dossier `ansible/` est à compléter ici.
 * **Coût :** l'exercice 4 ajoute une troisième machine ; le dernier exercice détruit toutes les machines : ne le sautez pas.
 * Le libellé en gras au-dessus de chaque bloc indique le terminal et le **dossier** où vous placer.
 
@@ -53,7 +54,7 @@ Un playbook est un fichier YAML (l'indentation compte : deux espaces par niveau)
 
 ## Étape 0 : Préparer le terminal `bootstrap`
 
-**À faire :** ouvrez `bootstrap`, puis préparez l'atelier. Si vos machines de l'Atelier 01 existent, elles sont conservées ; sinon, la commande les crée pour vous.
+**À faire :** ouvrez `bootstrap`, puis préparez l'atelier. Si vos machines de l'Atelier 03 existent, elles sont conservées ; sinon, la commande les crée pour vous.
 
 **AWS CloudShell, dossier `~`**
 
@@ -65,11 +66,11 @@ ssh bootstrap
 **Terminal `bootstrap`, dossier `~`**
 
 ```bash
-# Prépare le terminal pour cet atelier (machines de l'Atelier 01 créées si besoin : 2 minutes)
+# Prépare l'atelier et se place dans le dossier ~/padel365/ansible
 atelier 04
 ```
 
-Résultat attendu : les adresses IP de vos deux machines, puis `Prêt pour l'Atelier 04`.
+Résultat attendu : les adresses IP de vos deux machines, puis `Prêt pour l'Atelier 04`. **Notez les deux adresses.**
 
 <details class="info" markdown>
 <summary><strong>Que fait la commande <code>atelier 04</code> ?</strong></summary>
@@ -78,75 +79,45 @@ Elle rend l'atelier **indépendant des précédents** : vous pouvez le commencer
 
 1. Elle met à jour le dépôt de la formation et clone Padel365 dans `~/padel365` s'il n'y est pas encore (Git demande alors votre identifiant GitLab, puis votre **jeton** comme mot de passe).
 2. Elle range vos modifications en cours sans les perdre (`git stash list` pour les retrouver).
-3. Si vos machines de l'Atelier 01 existent et que le dépôt est encore sur sa branche, elle ne touche à rien. Sinon, elle place le dépôt sur la branche `pratique-ansible-depart` : Terraform déjà complet, `ansible/` à compléter.
-4. Elle donne à Terraform vos valeurs personnelles (`TF_VAR_…` : clé `~/.ssh/padel365`, adresse de `bootstrap`) et, si les machines n'existent pas, lance `terraform apply` : vos deux machines existent.
-
-Elle vous laisse dans `~/padel365`. Pour repartir de zéro, relancez-la.
+3. Si vos machines de l'Atelier 03 existent et que le dépôt est encore sur sa branche, elle ne touche à rien. Sinon, elle place le dépôt sur la branche `pratique-ansible-depart` : Terraform déjà complet, `ansible/` à compléter.
+4. Si les machines n'existent pas, elle les crée avec Terraform. Puis elle affiche leurs adresses.
 
 </details>
 
 ---
 
-## Exercice 1 : L'inventaire, depuis la sortie Terraform
+## Exercice 1 : L'inventaire, la liste des serveurs
 
 <div class="admonition abstract" markdown>
 <p class="admonition-title"><strong>Ce que vous allez comprendre</strong></p>
 
-* Terraform **crée**, Ansible **configure** : les deux outils se passent la main par la sortie `ips`.
+* Terraform **crée**, Ansible **configure** : Ansible a seulement besoin des adresses des machines.
 * L'**inventaire** est la liste des machines sur lesquelles Ansible agit, rangées en **groupes**.
 
 </div>
 
-**À faire :** lisez l'exemple d'inventaire et la configuration d'Ansible, puis écrivez le vrai fichier `inventaire` : le groupe `[nodes]`, puis les adresses données par Terraform, une par ligne.
-
-**Terminal `bootstrap`, dossier `~`**
-
-```bash
-# Dossier Ansible
-cd ~/padel365/ansible
-# Un exemple d'inventaire (un groupe entre crochets, une adresse par ligne), puis les réglages d'Ansible
-cat inventaire.example ansible.cfg
-# Les adresses de vos machines (-chdir=../terraform : lance Terraform dans ce dossier, sans quitter ansible/)
-terraform -chdir=../terraform output ips
-# Part de l'exemple
-cp inventaire.example inventaire
-# Remplacez les deux adresses d'exemple par les vôtres, sans guillemets ni virgules (Ctrl+S, Ctrl+Q)
-micro inventaire
-# Vérifie le résultat : [nodes], puis une adresse par ligne
-cat inventaire
-```
-
-**À faire :** indiquez à Ansible la clé **privée** à utiliser, puis testez la connexion à toutes les machines du groupe.
+**À faire :** créez le fichier `inventaire` à partir de l'exemple, remplacez les deux adresses par les vôtres, puis testez la connexion.
 
 **Terminal `bootstrap`, dossier `~/padel365/ansible`**
 
 ```bash
-# Clé privée utilisée par Ansible pour se connecter (celle de l'Atelier 01, sans .pub)
-export ANSIBLE_PRIVATE_KEY_FILE=~/.ssh/padel365
-# Le module ping sur toutes les machines du groupe
+# Part de l'exemple
+cp inventaire.example inventaire
+# Remplacez les deux adresses d'exemple par les vôtres, une par ligne (Ctrl+S, Ctrl+Q)
+micro inventaire
+# Teste la connexion à toutes les machines du groupe « nodes »
 ansible nodes -m ping
 ```
 
 Résultat attendu : `SUCCESS` et `ping: pong` pour chacune des deux machines.
-
-Chaque machine répond par le même bloc ; lisez-en un seul (vos adresses sont différentes) :
-
-```text
-44.204.212.96 | SUCCESS =>
-    ansible_facts:
-        discovered_interpreter_python: /usr/bin/python3
-    changed: false
-    ping: pong
-```
-
-En résumé : Ansible s'est connecté en SSH à la machine `44.204.212.96` (`SUCCESS`) ; il y a trouvé Python (`/usr/bin/python3`), dont il a besoin pour exécuter ses modules ; le module `ping` a répondu `pong` sans rien modifier (`changed: false`). La machine est prête à recevoir le playbook.
 
 ![Sortie de ansible nodes -m ping : SUCCESS et ping: pong pour les deux machines](img/atelier02-ansible-ping.png)
 
 <details class="tip" markdown>
 <summary><strong>Indice : UNREACHABLE</strong></summary>
 
-Les machines finissent de démarrer (attendez une minute) ; la variable `ANSIBLE_PRIVATE_KEY_FILE` n'est pas définie (nouveau terminal ?) ; ou les adresses ont changé après un redémarrage du Learner Lab (indice de l'étape 4, exercice 3 de l'Atelier 01, puis régénérez l'inventaire).
+* Les machines finissent de démarrer : attendez une minute, puis recommencez.
+* Une adresse est mal recopiée. Relancez `atelier 04` pour les afficher de nouveau ; elle ne change rien à vos fichiers.
 
 </details>
 
@@ -158,13 +129,11 @@ Les machines finissent de démarrer (attendez une minute) ; la variable `ANSIBLE
 
 ### Étape 1 : Installer trois paquets, à la main
 
-**À faire :** connectez-vous à votre **première** machine, installez les trois paquets de base, puis revenez sur `bootstrap`.
+**À faire :** connectez-vous à votre **première** machine, installez trois paquets, puis revenez sur `bootstrap`.
 
 **Terminal `bootstrap`, dossier `~/padel365/ansible`**
 
 ```bash
-# L'adresse de votre première machine : la première ligne sous [nodes]
-cat inventaire
 # Vous voilà sur la machine (remplacez <ip1> ; à la question « Are you sure… », répondez yes)
 ssh -i ~/.ssh/padel365 ubuntu@<ip1>
 ```
@@ -172,12 +141,10 @@ ssh -i ~/.ssh/padel365 ubuntu@<ip1>
 **Terminal `padel365-dev-1`** (l'invite affiche `ubuntu@ip-…`)
 
 ```bash
-# time : chronomètre la commande qui suit (à la fin, ligne real = durée)
-# sudo : en administrateur ; apt-get update : télécharge la liste à jour des paquets Ubuntu
-time sudo apt-get update
-# install -y : installe sans demander de confirmation, trois paquets :
-#   curl (tester un site web), chrony (garder l'heure exacte), fail2ban (bloquer les attaques par mot de passe)
-time sudo apt-get install -y curl chrony fail2ban
+# Télécharge la liste à jour des paquets Ubuntu
+sudo apt-get update
+# Installe trois paquets : un client web, l'horloge exacte, un blocage des attaques par mot de passe
+sudo apt-get install -y curl chrony fail2ban
 # Retour sur bootstrap
 exit
 ```
@@ -205,9 +172,8 @@ Vous avez fait la première ligne. Voici ce qu'il resterait à taper, **sur chaq
 <div class="admonition question" markdown>
 <p class="admonition-title"><strong>À vous de répondre</strong></p>
 
-1. Combien de temps ont pris vos deux commandes ?
-2. Combien de commandes pour le socle sur **2** machines ? Sur **30** ?
-3. Dans six mois, une machine se comporte différemment des autres. Comment savoir ce qui a été tapé dessus ?
+1. Combien de commandes pour le socle sur **2** machines ? Sur **30** ?
+2. Dans six mois, une machine se comporte différemment des autres. Comment savoir ce qui a été tapé dessus ?
 
 </div>
 
@@ -302,31 +268,18 @@ cp ~/.ssh/padel365.pub cles/<prenom>.pub
 
 ### Étape 2 : Appliquer, deux fois
 
-**À faire :** complétez les deux commandes, puis lancez-les dans l'ordre. Lancez la seconde **deux fois** de suite.
+**À faire :** vérifiez le playbook, puis appliquez-le **deux fois** de suite.
 
 **Terminal `bootstrap`, dossier `~/padel365/ansible`**
 
 ```bash
-# 1. Vérifie que le playbook est bien écrit, sans se connecter aux machines
-ansible-playbook ??? --???
-# 2. Applique le playbook sur les machines du groupe (deux fois de suite)
-ansible-playbook ???
-```
-
-| `???` | Indice |
-| :--- | :--- |
-| le fichier (commandes 1 et 2) | le playbook que vous venez de compléter : `ls *.yml` |
-| l'option (commande 1) | l'option qui vérifie seulement l'écriture du fichier : cherchez-la avec `ansible-playbook --help \| grep syntax` |
-
-<details class="tip" markdown>
-<summary><strong>Réponse : les deux commandes</strong></summary>
-
-```bash
+# Vérifie que le playbook est bien écrit, sans se connecter aux machines
 ansible-playbook socle.yml --syntax-check
+# Applique le playbook sur les deux machines
+ansible-playbook socle.yml
+# Recommence, sans rien changer
 ansible-playbook socle.yml
 ```
-
-</details>
 
 <details class="tip" markdown>
 <summary><strong>Indice : une erreur de verrou apt</strong></summary>
@@ -340,7 +293,7 @@ Au premier démarrage, Ubuntu installe ses mises à jour en tâche de fond. Le p
 
 1. Que valent `ok`, `changed` et `failed` dans le récapitulatif (`PLAY RECAP`) de la **première** exécution ? Et de la **seconde** ?
 2. Le gestionnaire « Redémarrer SSH » s'est-il exécuté la seconde fois ? Pourquoi ?
-3. Connectez-vous avec **votre** compte : `ssh -i ~/.ssh/padel365 <prenom>@<une IP de l'inventaire> docker --version`. Qui a créé ce compte, et qui a installé Docker sur cette machine ?
+3. Connectez-vous avec **votre** compte : `ssh -i ~/.ssh/padel365 <prenom>@<ip1>`, puis tapez `docker --version` et `exit`. Qui a créé ce compte et installé Docker ?
 
 </div>
 
@@ -348,13 +301,6 @@ Au premier démarrage, Ubuntu installe ses mises à jour en tâche de fond. Le p
 <summary><strong>Résultat attendu</strong></summary>
 
 Première application : plusieurs tâches `changed` (en jaune). Seconde : tout est `ok` (en vert) et `changed=0`.
-
-</details>
-
-<details class="tip" markdown>
-<summary><strong>Pour aller plus loin (facultatif) : prévoir avant d'agir</strong></summary>
-
-Dans `socle.yml`, ajoutez le paquet `tree` à la liste des paquets de base : `[curl, chrony, fail2ban, tree]`. Puis demandez à Ansible ce qui **changerait**, sans rien installer : `ansible-playbook socle.yml --check --diff`. Rien n'est installé : Ansible annonce seulement que `tree` serait ajouté (`changed=1`). Retirez ensuite `tree` de la liste.
 
 </details>
 
@@ -366,23 +312,25 @@ Dans `socle.yml`, ajoutez le paquet `tree` à la liste des paquets de base : `[c
 
 ### Étape 1 : Ajouter une troisième machine (Terraform)
 
-**À faire :** créez une troisième machine, en remplaçant le nombre de machines le temps de cette commande. Dans un nouveau terminal, relancez d'abord `atelier 04` : elle redonne à Terraform vos valeurs personnelles, sans rien changer d'autre.
+**À faire :** demandez 3 machines au lieu de 2, puis appliquez.
 
 **Terminal `bootstrap`, dossier `~/padel365/ansible`**
 
 ```bash
-# Dossier Terraform, là où se trouve l'état
+# Se place dans le dossier Terraform
 cd ~/padel365/terraform
-# Une machine de plus : seule padel365-dev-3 est créée (répondez yes)
-terraform apply -var-file=formation.tfvars -var nb_nodes=3
+# Remplacez nb_nodes = 2 par nb_nodes = 3 (Ctrl+S, Ctrl+Q)
+micro formation.tfvars
+# Crée la machine manquante, et elle seule (répondez yes)
+terraform apply -var-file=formation.tfvars
 ```
 
-Résultat attendu : `Apply complete! Resources: 1 added, 0 changed, 0 destroyed.`
+Résultat attendu : `Resources: 1 added, 0 changed, 0 destroyed.`, puis les trois adresses. **Notez la troisième.**
 
 <details class="tip" markdown>
 <summary><strong>Indice : <code>UnauthorizedOperation</code> ou <code>InvalidInstanceID.NotFound</code> juste après la création</strong></summary>
 
-AWS n'a pas encore fini d'enregistrer la machine, mais elle existe : `terraform state list` la montre. Retirez la marque « abîmée » avec `terraform untaint 'aws_instance.node[2]'`, puis relancez la commande `apply` : `No changes`, ou seulement la sortie `ips` à mettre à jour.
+AWS n'a pas encore fini d'enregistrer la machine. Attendez une minute, puis relancez la même commande `terraform apply`.
 
 </details>
 
@@ -393,13 +341,10 @@ AWS n'a pas encore fini d'enregistrer la machine, mais elle existe : `terraform 
 **Terminal `bootstrap`, dossier `~/padel365/terraform`**
 
 ```bash
-# Dossier Ansible
+# Revient dans le dossier Ansible
 cd ~/padel365/ansible
-# Les 3 adresses
-terraform -chdir=../terraform output ips
 # Ajoutez la troisième adresse en dernière ligne (Ctrl+S, Ctrl+Q)
 micro inventaire
-cat inventaire
 # Le même playbook, sans rien modifier
 ansible-playbook socle.yml
 ```
@@ -431,30 +376,18 @@ Les deux anciennes machines : `changed=0`. La nouvelle : plusieurs tâches `chan
 
 ## Exercice 5 : Détruire l'environnement
 
-**À faire :** supprimez tout l'environnement créé à l'Atelier 01, puis prouvez que l'état est vide. La destruction demande les mêmes variables que le plan : dans un nouveau terminal, relancez d'abord `atelier 04`.
+**À faire :** supprimez toutes les machines et leur réseau, en une commande.
 
 **Terminal `bootstrap`, dossier `~/padel365/ansible`**
 
 ```bash
-# Revient dans le dossier Terraform, là où se trouve l'état
+# Revient dans le dossier Terraform
 cd ~/padel365/terraform
-# Détruit tout ce que l'état connaît (répondez yes)
+# Supprime tout ce que Terraform a créé (répondez yes)
 terraform destroy -var-file=formation.tfvars
-# Liste les ressources connues de l'état : plus rien
-terraform state list
 ```
 
-Terraform affiche la liste de ce qu'il va supprimer, puis demande une confirmation : seule la réponse `yes` est acceptée.
-
-```text
-Do you really want to destroy all resources?
-  Terraform will destroy all your managed infrastructure, as shown above.
-  There is no undo. Only 'yes' will be accepted to confirm.
-
-  Enter a value: yes
-```
-
-Résultat attendu : `Destroy complete! Resources: 10 destroyed.` (les 9 ressources de l'Atelier 01, plus la troisième machine), puis aucune ligne pour `terraform state list`.
+Résultat attendu : `Destroy complete! Resources: 10 destroyed.` : les 9 ressources de départ, plus la troisième machine.
 
 <div class="admonition question" markdown>
 <p class="admonition-title"><strong>À vous de répondre</strong></p>
@@ -462,13 +395,6 @@ Résultat attendu : `Destroy complete! Resources: 10 destroyed.` (les 9 ressourc
 1. Comment Terraform sait-il quoi détruire, sans toucher à `bootstrap` qui est dans le même compte AWS ?
 
 </div>
-
-<details class="tip" markdown>
-<summary><strong>Pour aller plus loin : un autre environnement, le même code</strong></summary>
-
-`terraform/recette.tfvars` décrit un autre environnement avec le même code. Comparez : `diff formation.tfvars recette.tfvars`. Seules les **valeurs** changent.
-
-</details>
 
 ---
 
@@ -489,10 +415,10 @@ Résultat attendu : `Destroy complete! Resources: 10 destroyed.` (les 9 ressourc
 
 ## À retenir
 
-* Terraform **crée** (Atelier 01), Ansible **configure** : la sortie `ips` de l'un devient l'inventaire de l'autre.
+* Terraform **crée** (Atelier 03), Ansible **configure** : les adresses de l'un deviennent l'inventaire de l'autre.
 * Ansible, c'est l'installation **écrite une fois** : la même commande configure 2, 3 ou 100 machines à l'identique, et ne refait que ce qui manque.
 * Un playbook décrit un **état voulu** : relancé, il ne change rien (`changed=0`) ; un *handler* ne s'exécute que si une tâche a changé quelque chose.
-* `terraform destroy` supprime tout ce que l'état connaît, et rien d'autre.
+* `terraform destroy` supprime tout ce que Terraform a créé, et rien d'autre.
 
 Les serveurs se recréent et se configurent en quelques minutes. Mais Padel365, elle, se déploie encore à la main, et sa base de données évolue par des scripts envoyés par courriel. L'Atelier 05 automatise les **deux**.
 
@@ -504,7 +430,7 @@ Les serveurs se recréent et se configurent en quelques minutes. Mais Padel365, 
 - [ ] La seconde exécution d'`ansible-playbook socle.yml` affichait `changed=0` pour les deux machines.
 - [ ] Vous vous êtes connecté avec votre compte, créé par Ansible, et `docker --version` répondait.
 - [ ] Après l'ajout d'une troisième machine, le même playbook affichait `changed=0` pour les deux anciennes et configurait la nouvelle.
-- [ ] `terraform state list` n'affiche plus rien après `terraform destroy`.
+- [ ] `terraform destroy` a affiché `10 destroyed`.
 
 ---
 

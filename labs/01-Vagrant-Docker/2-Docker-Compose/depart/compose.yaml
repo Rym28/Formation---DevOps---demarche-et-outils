@@ -1,0 +1,36 @@
+# Padel365 au complet, en une commande : docker compose up -d --wait
+# Les mots de passe et l'adresse du registre viennent du fichier .env
+name: padel365
+
+services:
+  db:                                        # la base de données
+    image: postgres:17-alpine
+    environment:
+      POSTGRES_DB: padel365
+      POSTGRES_PASSWORD: ${DB_PASSWORD}      # lu dans .env
+    volumes:
+      - ???:/var/lib/postgresql/data         # ① le volume qui garde les données
+    healthcheck:                             # « la base est-elle prête ? »
+      test: ["CMD-SHELL", "pg_isready -U postgres -d padel365"]
+      interval: 5s
+      retries: 10
+
+  api:                                       # l'API
+    image: ${REGISTRE}/padel365/padel365/api:1.4.0
+    depends_on:
+      db: { condition: service_healthy }     # démarre quand la base est prête
+    environment:
+      SPRING_DATASOURCE_URL: jdbc:postgresql://???:5432/padel365   # ② le nom du service de la base
+      SPRING_DATASOURCE_USERNAME: postgres
+      SPRING_DATASOURCE_PASSWORD: ${DB_PASSWORD}
+
+  web:                                       # le site
+    image: ${REGISTRE}/padel365/padel365/web:1.4.0
+    depends_on: [api]
+    environment:
+      API_URL: http://api:8080
+    ports:
+      - "???:8080"                           # ③ la porte ouverte au navigateur
+
+volumes:
+  pgdata:                                    # l'espace de stockage géré par Docker

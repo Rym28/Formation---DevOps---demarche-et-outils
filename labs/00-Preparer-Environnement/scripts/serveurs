@@ -23,7 +23,7 @@ ids() { # états séparés par des virgules
   aws_ec2 describe-instances --filters "Name=tag:Projet,Values=padel365" "Name=instance-state-name,Values=$1" \
     --query 'Reservations[].Instances[].InstanceId'
 }
-ids_dev() { # les machines de l'Atelier 01, créées par Terraform (étiquette « projet », en minuscules)
+ids_dev() { # les machines de l'Atelier 03, créées par Terraform (étiquette « projet », en minuscules)
   aws_ec2 describe-instances --filters "Name=tag:projet,Values=padel365" "Name=tag:gere_par,Values=terraform" "Name=instance-state-name,Values=$1" \
     --query 'Reservations[].Instances[].InstanceId'
 }
@@ -100,7 +100,7 @@ attendre_ssh() {
 }
 demarrer() {
   local i; i="$(ids_dev stopped)"
-  [ -z "$i" ] || { aws_ec2 start-instances --instance-ids $i >/dev/null; echo "Machines de l'Atelier 01 redémarrées."; }
+  [ -z "$i" ] || { aws_ec2 start-instances --instance-ids $i >/dev/null; echo "Machines de l'Atelier 03 redémarrées."; }
   i="$(ids stopping)"
   [ -z "$i" ] || aws ec2 wait instance-stopped --instance-ids $i
   i="$(ids stopped)"
@@ -134,12 +134,12 @@ case "${1:-}" in
     echo "Serveurs Padel365 arrêtés." ;;
   supprimer)
     if [ "${2:-}" != -y ]; then read -rp "Supprimer les serveurs Padel365 et leurs données ? (o/N) " r; [ "$r" = o ] || exit 0; fi
-    # Machines de l'Atelier 01 encore là : Terraform les supprime avec leur réseau
+    # Machines de l'Atelier 03 encore là : Terraform les supprime avec leur réseau
     if [ -n "$(ids_dev pending,running,stopping,stopped)" ] && [ -f ~/padel365/terraform/terraform.tfstate ]; then
       w="$(mktemp -d)"; git -C ~/padel365 archive origin/pratique-ansible-depart terraform | tar -x -C "$w"
       TF_VAR_cle_ssh_publique="$(cat "$FICHIER_CLE.pub")" TF_VAR_cidr_admin=127.0.0.1/32 TF_DATA_DIR="$HOME/padel365/terraform/.terraform" \
         terraform -chdir="$w/terraform" destroy -auto-approve -input=false -var-file=formation.tfvars -state="$HOME/padel365/terraform/terraform.tfstate" >/dev/null
-      rm -rf "$w"; echo "Machines de l'Atelier 01 supprimées."
+      rm -rf "$w"; echo "Machines de l'Atelier 03 supprimées."
     fi
     i="$(ids pending,running,stopping,stopped)"
     if [ -n "$i" ]; then aws_ec2 terminate-instances --instance-ids $i >/dev/null; aws ec2 wait instance-terminated --instance-ids $i; fi

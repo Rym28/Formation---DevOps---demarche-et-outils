@@ -1,0 +1,31 @@
+# Pipeline Padel365 : tester l'API, puis construire et publier son image
+stages: [???, ???]                    # ① les deux stages, dans l'ordre
+
+variables:
+  IMAGE_API: $CI_REGISTRY_IMAGE/api   # le nom de l'image dans le registre du projet
+  # Le registre GitLab refuse les attestations ajoutées par défaut par Docker récent
+  BUILDX_NO_DEFAULT_ATTESTATIONS: "1"
+
+tests:
+  stage: ???                          # ② le stage de ce job
+  image: ???                          # ③ l'image qui contient Maven et Java 21
+  variables:
+    MAVEN_OPTS: "-Dmaven.repo.local=$CI_PROJECT_DIR/.m2"
+  cache:                              # les bibliothèques Maven gardées d'un pipeline à l'autre
+    key: maven
+    paths: [.m2/]
+  script:
+    - cd api
+    - mvn -B -q ???                   # ④ la phase Maven qui compile et lance les tests
+  artifacts:                          # le rapport des tests, affiché dans GitLab
+    when: always
+    reports:
+      junit: api/target/surefire-reports/TEST-*.xml
+
+image-api:
+  stage: ???                          # ⑤ le stage de ce job
+  image: docker:27-cli
+  script:
+    - echo "$CI_REGISTRY_PASSWORD" | docker login -u "$CI_REGISTRY_USER" --password-stdin "$CI_REGISTRY"
+    - docker build --label org.opencontainers.image.revision=$CI_COMMIT_SHA -t ???:??? api/   # ⑥
+    - docker push ???:???             # ⑥ le même nom complet que dans build

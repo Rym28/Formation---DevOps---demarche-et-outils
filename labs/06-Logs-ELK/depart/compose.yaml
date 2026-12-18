@@ -23,7 +23,7 @@ services:
     environment:
       LS_JAVA_OPTS: -Xms512m -Xmx512m
       XPACK_MONITORING_ENABLED: "false"
-    volumes: [./logstash/padel365.conf:/usr/share/logstash/pipeline/logstash.conf:ro]
+    volumes: [./elk/logstash/padel365.conf:/usr/share/logstash/pipeline/logstash.conf:ro]
     ports: ["5044:5044"]                  # les Filebeat des serveurs arrivent ici
 
   kibana:
@@ -47,8 +47,8 @@ services:
     depends_on:
       kibana: { condition: service_healthy }
     volumes:
-      - ./acces/nginx.conf:/etc/nginx/conf.d/default.conf:ro
-      - ./acces/mots-de-passe:/etc/nginx/mots-de-passe:ro
+      - ./elk/acces/nginx.conf:/etc/nginx/conf.d/default.conf:ro
+      - ./elk/acces/mots-de-passe:/etc/nginx/mots-de-passe:ro
     ports: ["8080:8080"]
 
 volumes:

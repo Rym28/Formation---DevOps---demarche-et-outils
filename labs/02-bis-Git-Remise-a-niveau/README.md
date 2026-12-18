@@ -1,4 +1,4 @@
-# Atelier 03 bis (facultatif) : Remise à niveau Git
+# Atelier 02 bis (facultatif) : Remise à niveau Git
 
 ### Objectifs Pédagogiques :
 * **Cloner** le dépôt du projet fil rouge Padel365 et **explorer** son historique, ses branches et son arborescence.
@@ -9,6 +9,7 @@
 <div class="admonition note" markdown>
 <p class="admonition-title"><strong>Prérequis et modalités</strong></p>
 
+* **Objectif de la formation :** 3 · connaître les composants d'une usine logicielle (chapitre 2, remise à niveau facultative).
 * **Environnement :** celui de l'[Atelier 00](../00-Preparer-Environnement/README.md). **Créé à l'Atelier 00 :** votre jeton d'accès GitLab. Les commandes se tapent dans le **Terminal `bootstrap`** (ouvert depuis AWS CloudShell avec `ssh bootstrap`), où Git est installé ; GitLab s'ouvre dans votre navigateur. Rien ne s'installe sur votre poste.
 * **Fournis par le formateur :** votre identifiant GitLab, le nom de votre **relecteur** (il relira votre Merge Request) et celui de la personne dont vous relirez la Merge Request. À deux, c'est la même personne ; à trois, les relectures tournent (A relit B, B relit C, C relit A) et, si le serveur utilise un certificat interne, le fichier de ce certificat.
 * Les adresses de l'usine (`$GITLAB_URL`, `$REGISTRE`) ont été enregistrées à l'[Atelier 00](../00-Preparer-Environnement/README.md) ; si `echo $GITLAB_URL` n'affiche rien, fermez puis rouvrez le terminal `bootstrap`.
@@ -37,7 +38,7 @@ Votre mission : livrer ce point d'entrée en respectant le nouveau workflow.
 * Les encadrés **« Résultat attendu »** montrent ce que votre terminal doit afficher : ouvrez-les **après** avoir lancé les commandes et répondu aux questions, pour vérifier.
 * **C'est vous qui écrivez.** Un tableau vous dit ce qu'il faut obtenir ; les encadrés **« Indice »** vous aident par paliers. Toutes les commandes sont données, dans le texte ou dans un encadré replié.
 * Remplacez partout `<prenom>` par votre prénom en minuscules, sans accent (exemple : `lea`).
-* Pour recommencer l'atelier à tout moment : `atelier 03-bis`, puis reprenez à l'étape 2. Votre ancien dossier est mis de côté, rien n'est perdu.
+* Pour recommencer l'atelier à tout moment : `atelier 02-bis`, puis reprenez à l'étape 2. Votre ancien dossier est mis de côté, rien n'est perdu.
 * Les captures suivent **Léa**, qui travaille à deux avec **Hugo** (ils se relisent mutuellement), sur un serveur de démonstration en HTTP (`http://gitlab.local`). Vos numéros de commit et l'adresse de votre serveur seront différents.
 * Dans les captures de GitLab, la Merge Request vise encore `pratique-2.1-depart` : chez vous, elle vise **votre** branche `integration-<prenom>`.
 
@@ -126,7 +127,7 @@ cd padel365
 <details class="tip" markdown>
 <summary><strong>Le clone échoue : <code>destination path 'padel365' already exists</code></strong></summary>
 
-Le dossier existe déjà (essai précédent ou autre atelier). Lancez `atelier 03-bis` : il le met de côté, sans rien supprimer. Puis relancez le bloc de clone.
+Le dossier existe déjà (essai précédent ou autre atelier). Lancez `atelier 02-bis` : il le met de côté, sans rien supprimer. Puis relancez le bloc de clone.
 
 </details>
 
@@ -260,7 +261,7 @@ C'est l'**étiquette de l'application** : elle dit quelle version tourne et de q
 {"application":"padel365-api","version":"1.4.0","commit":"ae664ed"}
 ```
 
-En cas d'incident, une requête suffit pour retrouver le code exact en service. Après une livraison, elle prouve que la nouvelle version est bien déployée : vous vous en servirez aux Ateliers 02, 05, 06 et 07.
+En cas d'incident, une requête suffit pour retrouver le code exact en service. Après une livraison, elle prouve que la nouvelle version est bien déployée : vous vous en servirez aux Ateliers 01, 05, 06 et 07.
 
 </div>
 
@@ -294,7 +295,7 @@ Une branche `integration-<prenom>` existe déjà sur GitLab, laissée par un ess
 
 ```bash
 # Met l'ancien dossier de côté et supprime vos branches de l'essai précédent sur GitLab
-atelier 03-bis
+atelier 02-bis
 ```
 
 </details>
@@ -693,7 +694,7 @@ git log --oneline -3
 <div class="admonition info" markdown>
 <p class="admonition-title"><strong>Git et intégration continue</strong></p>
 
-À l'Atelier 03, chaque `git push` sur une branche déclenchera automatiquement un **pipeline GitLab CI** (tests, puis image Docker taguée par le commit). Son résultat s'affichera dans la MR : le reviewer ne relira plus que du code qui compile et dont les tests passent. Sur un vrai projet, la branche principale est **protégée** : personne ne peut y pousser directement, et la fusion exige une approbation et un pipeline vert.
+À l'Atelier 02, chaque `git push` sur une branche déclenchera automatiquement un **pipeline GitLab CI** (tests, puis image Docker taguée par le commit). Son résultat s'affichera dans la MR : le reviewer ne relira plus que du code qui compile et dont les tests passent. Sur un vrai projet, la branche principale est **protégée** : personne ne peut y pousser directement, et la fusion exige une approbation et un pipeline vert.
 
 </div>
 
@@ -711,9 +712,9 @@ git log --oneline -3
 * Un `git clone` rapatrie tout l'historique ; `origin/…` désigne l'état d'une branche sur le serveur lors du dernier échange.
 * Une évolution = une **branche de fonctionnalité** courte, des commits au message explicite (`type(périmètre): description`).
 * La **Merge Request** est le lieu de la revue ; un nouveau push la met à jour, on n'en recrée pas une.
-* La branche principale est **protégée** : personne n'y pousse directement, la fusion exige une revue (et un pipeline vert, Atelier 03). Ici, `integration-<prenom>` joue ce rôle : votre code n'y entre que par la MR fusionnée par votre relecteur.
+* La branche principale est **protégée** : personne n'y pousse directement, la fusion exige une revue (et un pipeline vert, Atelier 02). Ici, `integration-<prenom>` joue ce rôle : votre code n'y entre que par la MR fusionnée par votre relecteur.
 
-Votre code passe désormais par une branche, une Merge Request et une revue : tout ce qu'il faut pour suivre l'Atelier 03.
+Votre code passe désormais par une branche, une Merge Request et une revue : tout ce qu'il faut pour suivre l'Atelier 02.
 
 ---
 
@@ -736,4 +737,4 @@ Votre code passe désormais par une branche, une Merge Request et une revue : to
 
 ---
 
-👉 Rendez-vous à l'[Atelier 03 : L'usine logicielle teste, construit et analyse](../03-Usine-Logicielle-CI/README.md).
+👉 Rendez-vous à l'[Atelier 02 : L'usine logicielle teste, construit et analyse](../02-Usine-Logicielle-CI/README.md).

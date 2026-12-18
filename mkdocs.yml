@@ -83,12 +83,12 @@ nav:
       - Vue d'Ensemble: labs/index.md
       - "Atelier 00 : Préparer l'environnement": labs/00-preparer-environnement.md
       - "Jour 1":
-          - "Atelier 01 : Terraform": labs/01-cloud-terraform.md
-          - "Atelier 02, partie 1 : Vagrant": labs/02-1-vagrant.md
-          - "Atelier 02, partie 2 : Docker Compose": labs/02-2-docker-compose.md
-          - "Atelier 02, partie 3 : Images Docker (facultative)": labs/02-3-images-docker.md
-          - "Atelier 03 : Usine logicielle": labs/03-usine-logicielle-ci.md
-          - "Atelier 03 bis : Git (facultatif)": labs/03-bis-git-remise-a-niveau.md
+          - "Atelier 01, partie 1 : Vagrant": labs/01-1-vagrant.md
+          - "Atelier 01, partie 2 : Docker Compose": labs/01-2-docker-compose.md
+          - "Atelier 01, partie 3 : Images Docker (facultative)": labs/01-3-images-docker.md
+          - "Atelier 02 : Usine logicielle": labs/02-usine-logicielle-ci.md
+          - "Atelier 02 bis : Git (facultatif)": labs/02-bis-git-remise-a-niveau.md
+          - "Atelier 03 : Terraform": labs/03-cloud-terraform.md
       - "Jour 2":
           - "Atelier 04 : Ansible": labs/04-provisioning-ansible.md
           - "Atelier 05 : Déployer, Liquibase": labs/05-deploiement-liquibase.md

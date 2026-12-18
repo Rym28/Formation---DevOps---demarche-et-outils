@@ -1,4 +1,4 @@
-# Atelier 02, partie 3 (facultative) : Construire les images de Padel365
+# Atelier 01, partie 3 (facultative) : Construire les images de Padel365
 
 ### Objectifs Pédagogiques :
 * **Décrire** la chaîne d'exécution de Docker (client, démon `dockerd`, `containerd`, `runc`) en l'observant sur une machine réelle.
@@ -9,7 +9,8 @@
 <div class="admonition note" markdown>
 <p class="admonition-title"><strong>Prérequis et modalités</strong></p>
 
-* **Environnement :** celui de l'[Atelier 00](../../00-Preparer-Environnement/README.md). Docker est installé sur `bootstrap`.
+* **Objectif de la formation :** 6 · standardiser les livrables (chapitres 4 et 5, virtualisation et Dockerfile).
+* **Environnement :** celui de l'[Atelier 00](00-preparer-environnement.md). Docker est installé sur `bootstrap`.
 * **Créé à l'Atelier 00 :** votre jeton d'accès GitLab (portées `read_registry` et `write_registry` comprises).
 * **Branche de départ :** `pratique-3.1-depart` : l'API n'y a pas encore de Dockerfile.
 * **Accès Internet :** la construction télécharge les bibliothèques Java (Maven) : comptez quelques minutes la première fois.
@@ -21,7 +22,7 @@
 
 ## Contexte Métier
 
-L'infrastructure se recrée depuis le code (Atelier 01). Mais l'application, elle, s'installe encore à la main : Java 21 chez Léa, Java 17 sur le serveur de recette, et un bug que personne ne reproduit. Chaque nouvel environnement demande deux heures d'installation.
+À la partie 2, vous avez utilisé des images déjà prêtes. Aujourd'hui, l'application s'installe encore à la main : Java 21 chez Léa, Java 17 sur le serveur de recette, et un bug que personne ne reproduit. Chaque nouvel environnement demande deux heures d'installation.
 
 L'équipe décide de livrer Padel365 sous forme d'**images** : un modèle en lecture seule qui contient le code, ses dépendances et son environnement d'exécution. La même image servira du poste du développeur à la production.
 
@@ -56,7 +57,7 @@ ssh bootstrap
 
 ```bash
 # Prépare le terminal pour cet atelier (Padel365 à jour, sur la branche de départ)
-atelier 02-3
+atelier 01-3
 # Liste le dossier de l'API (fichiers cachés compris)
 ls -a api
 ```
@@ -64,7 +65,7 @@ ls -a api
 Le dossier `api` ne contient que `Dockerfile.simple`, `pom.xml` et `src` : le Dockerfile multi-stage reste à écrire.
 
 <details class="info" markdown>
-<summary><strong>Que fait la commande <code>atelier 02-3</code> ?</strong></summary>
+<summary><strong>Que fait la commande <code>atelier 01-3</code> ?</strong></summary>
 
 Elle rend l'atelier **indépendant des précédents** : vous pouvez le commencer même si vous n'avez pas fait les autres.
 
@@ -463,4 +464,4 @@ L'API est maintenant une image : le même livrable, du poste de développement �
 
 ---
 
-👉 Rendez-vous à l'[Atelier 03 : L'usine logicielle teste, construit et analyse](../../03-Usine-Logicielle-CI/README.md).
+👉 Rendez-vous à l'[Atelier 02 : L'usine logicielle teste, construit et analyse](02-usine-logicielle-ci.md).
