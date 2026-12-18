@@ -1,0 +1,1874 @@
+
+<!doctype html>
+<html lang="fr" class="no-js">
+  <head>
+    
+      <meta charset="utf-8">
+      <meta name="viewport" content="width=device-width,initial-scale=1">
+      
+        <meta name="description" content="Ateliers pratiques de la formation ib Cegos MG708 : DevOps, démarche et outils.">
+      
+      
+        <meta name="author" content="Rym Regaieg">
+      
+      
+        <link rel="canonical" href="https://rym28.github.io/Formation---DevOps---demarche-et-outils/labs/06-logs-elk/">
+      
+      
+        <link rel="prev" href="../05-deploiement-liquibase/">
+      
+      
+        <link rel="next" href="../07-chatops-hubot/">
+      
+      
+        
+      
+      
+      <link rel="icon" href="../../assets/images/favicon.png">
+      <meta name="generator" content="mkdocs-1.6.1, mkdocs-material-9.8.3">
+    
+    
+      
+        <title>Atelier 06 : Journaux avec ELK - DevOps : démarche et outils (MG708)</title>
+      
+    
+    
+      <link rel="stylesheet" href="../../assets/stylesheets/main.57a0d79d.min.css">
+      
+        
+        <link rel="stylesheet" href="../../assets/stylesheets/palette.fb2fffe2.min.css">
+      
+      
+
+
+    
+    
+      
+    
+    
+      
+        
+        
+        <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+        <link rel="stylesheet" href="https://fonts.googleapis.com/css?family=Inter:300,300i,400,400i,700,700i%7CJetBrains+Mono:400,400i,700,700i&display=fallback">
+        <style>:root{--md-text-font:"Inter";--md-code-font:"JetBrains Mono"}</style>
+      
+    
+    
+      <link rel="stylesheet" href="../../stylesheets/extra.css">
+    
+    <script>__md_scope=new URL("../..",location),__md_hash=e=>[...e].reduce((e,_)=>(e<<5)-e+_.charCodeAt(0),0),__md_get=(e,_=localStorage,t=__md_scope)=>JSON.parse(_.getItem(t.pathname+"."+e)),__md_set=(e,_,t=localStorage,a=__md_scope)=>{try{t.setItem(a.pathname+"."+e,JSON.stringify(_))}catch(e){}}</script>
+    
+      
+
+    
+    
+  </head>
+  
+  
+    
+    
+      
+    
+    
+    
+    
+    <body dir="ltr" data-md-color-scheme="default" data-md-color-primary="indigo" data-md-color-accent="deep-purple">
+  
+    
+    <input class="md-toggle" data-md-toggle="drawer" type="checkbox" id="__drawer" autocomplete="off">
+    <input class="md-toggle" data-md-toggle="search" type="checkbox" id="__search" autocomplete="off">
+    <label class="md-overlay" for="__drawer"></label>
+    <div data-md-component="skip">
+      
+        
+        <a href="#atelier-06-comprendre-un-incident-avec-elk" class="md-skip">
+          Aller au contenu
+        </a>
+      
+    </div>
+    <div data-md-component="announce">
+      
+    </div>
+    
+    
+      
+
+  
+
+<header class="md-header md-header--shadow md-header--lifted" data-md-component="header">
+  <nav class="md-header__inner md-grid" aria-label="En-tête">
+    <a href="../.." title="DevOps : démarche et outils (MG708)" class="md-header__button md-logo" aria-label="DevOps : démarche et outils (MG708)" data-md-component="logo">
+      
+  
+  <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M12 8a3 3 0 0 0 3-3 3 3 0 0 0-3-3 3 3 0 0 0-3 3 3 3 0 0 0 3 3m0 3.54C9.64 9.35 6.5 8 3 8v11c3.5 0 6.64 1.35 9 3.54 2.36-2.19 5.5-3.54 9-3.54V8c-3.5 0-6.64 1.35-9 3.54"/></svg>
+
+    </a>
+    <label class="md-header__button md-icon" for="__drawer">
+      
+      <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M3 6h18v2H3zm0 5h18v2H3zm0 5h18v2H3z"/></svg>
+    </label>
+    <div class="md-header__title" data-md-component="header-title">
+      <div class="md-header__ellipsis">
+        <div class="md-header__topic">
+          <span class="md-ellipsis">
+            DevOps : démarche et outils (MG708)
+          </span>
+        </div>
+        <div class="md-header__topic" data-md-component="header-topic">
+          <span class="md-ellipsis">
+            
+              Atelier 06 : Journaux avec ELK
+            
+          </span>
+        </div>
+      </div>
+    </div>
+    
+      
+        <form class="md-header__option" data-md-component="palette">
+  
+    
+    
+    
+    <input class="md-option" data-md-color-media="(prefers-color-scheme: light)" data-md-color-scheme="default" data-md-color-primary="indigo" data-md-color-accent="deep-purple"  aria-label="Passer au mode sombre"  type="radio" name="__palette" id="__palette_0">
+    
+      <label class="md-header__button md-icon" title="Passer au mode sombre" for="__palette_1" hidden>
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="m17.75 4.09-2.53 1.94.91 3.06-2.63-1.81-2.63 1.81.91-3.06-2.53-1.94L12.44 4l1.06-3 1.06 3zm3.5 6.91-1.64 1.25.59 1.98-1.7-1.17-1.7 1.17.59-1.98L15.75 11l2.06-.05L18.5 9l.69 1.95zm-2.28 4.95c.83-.08 1.72 1.1 1.19 1.85-.32.45-.66.87-1.08 1.27C15.17 23 8.84 23 4.94 19.07c-3.91-3.9-3.91-10.24 0-14.14.4-.4.82-.76 1.27-1.08.75-.53 1.93.36 1.85 1.19-.27 2.86.69 5.83 2.89 8.02a9.96 9.96 0 0 0 8.02 2.89m-1.64 2.02a12.08 12.08 0 0 1-7.8-3.47c-2.17-2.19-3.33-5-3.49-7.82-2.81 3.14-2.7 7.96.31 10.98 3.02 3.01 7.84 3.12 10.98.31"/></svg>
+      </label>
+    
+  
+    
+    
+    
+    <input class="md-option" data-md-color-media="(prefers-color-scheme: dark)" data-md-color-scheme="slate" data-md-color-primary="indigo" data-md-color-accent="cyan"  aria-label="Passer au mode clair"  type="radio" name="__palette" id="__palette_1">
+    
+      <label class="md-header__button md-icon" title="Passer au mode clair" for="__palette_0" hidden>
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M12 7a5 5 0 0 1 5 5 5 5 0 0 1-5 5 5 5 0 0 1-5-5 5 5 0 0 1 5-5m0 2a3 3 0 0 0-3 3 3 3 0 0 0 3 3 3 3 0 0 0 3-3 3 3 0 0 0-3-3m0-7 2.39 3.42C13.65 5.15 12.84 5 12 5s-1.65.15-2.39.42zM3.34 7l4.16-.35A7.2 7.2 0 0 0 5.94 8.5c-.44.74-.69 1.5-.83 2.29zm.02 10 1.76-3.77a7.131 7.131 0 0 0 2.38 4.14zM20.65 7l-1.77 3.79a7.02 7.02 0 0 0-2.38-4.15zm-.01 10-4.14.36c.59-.51 1.12-1.14 1.54-1.86.42-.73.69-1.5.83-2.29zM12 22l-2.41-3.44c.74.27 1.55.44 2.41.44.82 0 1.63-.17 2.37-.44z"/></svg>
+      </label>
+    
+  
+</form>
+      
+    
+    
+      <script>var palette=__md_get("__palette");if(palette&&palette.color){if("(prefers-color-scheme)"===palette.color.media){var media=matchMedia("(prefers-color-scheme: light)"),input=document.querySelector(media.matches?"[data-md-color-media='(prefers-color-scheme: light)']":"[data-md-color-media='(prefers-color-scheme: dark)']");palette.color.media=input.getAttribute("data-md-color-media"),palette.color.scheme=input.getAttribute("data-md-color-scheme"),palette.color.primary=input.getAttribute("data-md-color-primary"),palette.color.accent=input.getAttribute("data-md-color-accent")}for(var[key,value]of Object.entries(palette.color))document.body.setAttribute("data-md-color-"+key,value)}</script>
+    
+    
+    
+      
+      
+        <label class="md-header__button md-icon" for="__search">
+          
+          <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M9.5 3A6.5 6.5 0 0 1 16 9.5c0 1.61-.59 3.09-1.56 4.23l.27.27h.79l5 5-1.5 1.5-5-5v-.79l-.27-.27A6.52 6.52 0 0 1 9.5 16 6.5 6.5 0 0 1 3 9.5 6.5 6.5 0 0 1 9.5 3m0 2C7 5 5 7 5 9.5S7 14 9.5 14 14 12 14 9.5 12 5 9.5 5"/></svg>
+        </label>
+        <div class="md-search" data-md-component="search" role="dialog">
+  <label class="md-search__overlay" for="__search"></label>
+  <div class="md-search__inner" role="search">
+    <form class="md-search__form" name="search">
+      <input type="text" class="md-search__input" name="query" aria-label="Rechercher" placeholder="Rechercher" autocapitalize="off" autocorrect="off" autocomplete="off" spellcheck="false" data-md-component="search-query" required>
+      <label class="md-search__icon md-icon" for="__search">
+        
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M9.5 3A6.5 6.5 0 0 1 16 9.5c0 1.61-.59 3.09-1.56 4.23l.27.27h.79l5 5-1.5 1.5-5-5v-.79l-.27-.27A6.52 6.52 0 0 1 9.5 16 6.5 6.5 0 0 1 3 9.5 6.5 6.5 0 0 1 9.5 3m0 2C7 5 5 7 5 9.5S7 14 9.5 14 14 12 14 9.5 12 5 9.5 5"/></svg>
+        
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M20 11v2H8l5.5 5.5-1.42 1.42L4.16 12l7.92-7.92L13.5 5.5 8 11z"/></svg>
+      </label>
+      <nav class="md-search__options" aria-label="Recherche">
+        
+        <button type="reset" class="md-search__icon md-icon" title="Effacer" aria-label="Effacer" tabindex="-1">
+          
+          <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M19 6.41 17.59 5 12 10.59 6.41 5 5 6.41 10.59 12 5 17.59 6.41 19 12 13.41 17.59 19 19 17.59 13.41 12z"/></svg>
+        </button>
+      </nav>
+      
+        <div class="md-search__suggest" data-md-component="search-suggest"></div>
+      
+    </form>
+    <div class="md-search__output">
+      <div class="md-search__scrollwrap" tabindex="0" data-md-scrollfix>
+        <div class="md-search-result" data-md-component="search-result">
+          <div class="md-search-result__meta">
+            Initialisation de la recherche
+          </div>
+          <ol class="md-search-result__list" role="presentation"></ol>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+      
+    
+    
+      <div class="md-header__source">
+        <a href="https://github.com/Rym28/Formation---DevOps---demarche-et-outils" title="Aller au dépôt" class="md-source" data-md-component="source">
+  <div class="md-source__icon md-icon">
+    
+    <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 448 512"><!--! Font Awesome Free 7.1.0 by @fontawesome - https://fontawesome.com License - https://fontawesome.com/license/free (Icons: CC BY 4.0, Fonts: SIL OFL 1.1, Code: MIT License) Copyright 2025 Fonticons, Inc.--><path d="M439.6 236.1 244 40.5c-5.4-5.5-12.8-8.5-20.4-8.5s-15 3-20.4 8.4L162.5 81l51.5 51.5c27.1-9.1 52.7 16.8 43.4 43.7l49.7 49.7c34.2-11.8 61.2 31 35.5 56.7-26.5 26.5-70.2-2.9-56-37.3L240.3 199v121.9c25.3 12.5 22.3 41.8 9.1 55-6.4 6.4-15.2 10.1-24.3 10.1s-17.8-3.6-24.3-10.1c-17.6-17.6-11.1-46.9 11.2-56v-123c-20.8-8.5-24.6-30.7-18.6-45L142.6 101 8.5 235.1C3 240.6 0 247.9 0 255.5s3 15 8.5 20.4l195.6 195.7c5.4 5.4 12.7 8.4 20.4 8.4s15-3 20.4-8.4l194.7-194.7c5.4-5.4 8.4-12.8 8.4-20.4s-3-15-8.4-20.4"/></svg>
+  </div>
+  <div class="md-source__repository">
+    Rym28/Formation---DevOps---demarche-et-outils
+  </div>
+</a>
+      </div>
+    
+  </nav>
+  
+    
+      
+<nav class="md-tabs" aria-label="Onglets" data-md-component="tabs">
+  <div class="md-grid">
+    <ul class="md-tabs__list">
+      
+        
+  
+  
+  
+  
+    <li class="md-tabs__item">
+      <a href="../.." class="md-tabs__link">
+        
+  
+  
+    
+  
+  Accueil
+
+      </a>
+    </li>
+  
+
+      
+        
+  
+  
+  
+  
+    <li class="md-tabs__item">
+      <a href="../../cours/" class="md-tabs__link">
+        
+  
+  
+    
+  
+  Support de cours
+
+      </a>
+    </li>
+  
+
+      
+        
+  
+  
+  
+  
+    <li class="md-tabs__item">
+      <a href="../../activites/" class="md-tabs__link">
+        
+  
+  
+    
+  
+  Activités
+
+      </a>
+    </li>
+  
+
+      
+        
+  
+  
+  
+    
+  
+  
+    
+    
+      <li class="md-tabs__item md-tabs__item--active">
+        <a href="../" class="md-tabs__link">
+          
+  
+  
+    
+  
+  Ateliers Pratiques
+
+        </a>
+      </li>
+    
+  
+
+      
+        
+  
+  
+  
+  
+    <li class="md-tabs__item">
+      <a href="../../usine/" class="md-tabs__link">
+        
+  
+  
+    
+  
+  Usine : adresses et comptes
+
+      </a>
+    </li>
+  
+
+      
+        
+  
+  
+  
+  
+    <li class="md-tabs__item">
+      <a href="../../glossaire/" class="md-tabs__link">
+        
+  
+  
+    
+  
+  Glossaire
+
+      </a>
+    </li>
+  
+
+      
+        
+  
+  
+  
+  
+    <li class="md-tabs__item">
+      <a href="../../evaluation/" class="md-tabs__link">
+        
+  
+  
+    
+  
+  Évaluation des Acquis
+
+      </a>
+    </li>
+  
+
+      
+    </ul>
+  </div>
+</nav>
+    
+  
+</header>
+    
+    <div class="md-container" data-md-component="container">
+      
+      
+        
+      
+      <main class="md-main" data-md-component="main">
+        <div class="md-main__inner md-grid">
+          
+            
+              
+              <div class="md-sidebar md-sidebar--primary" data-md-component="sidebar" data-md-type="navigation" >
+                <div class="md-sidebar__scrollwrap">
+                  <div class="md-sidebar__inner">
+                    
+
+
+  
+
+
+<nav class="md-nav md-nav--primary md-nav--lifted" aria-label="Navigation" data-md-level="0">
+  <label class="md-nav__title" for="__drawer">
+    <a href="../.." title="DevOps : démarche et outils (MG708)" class="md-nav__button md-logo" aria-label="DevOps : démarche et outils (MG708)" data-md-component="logo">
+      
+  
+  <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M12 8a3 3 0 0 0 3-3 3 3 0 0 0-3-3 3 3 0 0 0-3 3 3 3 0 0 0 3 3m0 3.54C9.64 9.35 6.5 8 3 8v11c3.5 0 6.64 1.35 9 3.54 2.36-2.19 5.5-3.54 9-3.54V8c-3.5 0-6.64 1.35-9 3.54"/></svg>
+
+    </a>
+    DevOps : démarche et outils (MG708)
+  </label>
+  
+    <div class="md-nav__source">
+      <a href="https://github.com/Rym28/Formation---DevOps---demarche-et-outils" title="Aller au dépôt" class="md-source" data-md-component="source">
+  <div class="md-source__icon md-icon">
+    
+    <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 448 512"><!--! Font Awesome Free 7.1.0 by @fontawesome - https://fontawesome.com License - https://fontawesome.com/license/free (Icons: CC BY 4.0, Fonts: SIL OFL 1.1, Code: MIT License) Copyright 2025 Fonticons, Inc.--><path d="M439.6 236.1 244 40.5c-5.4-5.5-12.8-8.5-20.4-8.5s-15 3-20.4 8.4L162.5 81l51.5 51.5c27.1-9.1 52.7 16.8 43.4 43.7l49.7 49.7c34.2-11.8 61.2 31 35.5 56.7-26.5 26.5-70.2-2.9-56-37.3L240.3 199v121.9c25.3 12.5 22.3 41.8 9.1 55-6.4 6.4-15.2 10.1-24.3 10.1s-17.8-3.6-24.3-10.1c-17.6-17.6-11.1-46.9 11.2-56v-123c-20.8-8.5-24.6-30.7-18.6-45L142.6 101 8.5 235.1C3 240.6 0 247.9 0 255.5s3 15 8.5 20.4l195.6 195.7c5.4 5.4 12.7 8.4 20.4 8.4s15-3 20.4-8.4l194.7-194.7c5.4-5.4 8.4-12.8 8.4-20.4s-3-15-8.4-20.4"/></svg>
+  </div>
+  <div class="md-source__repository">
+    Rym28/Formation---DevOps---demarche-et-outils
+  </div>
+</a>
+    </div>
+  
+  <ul class="md-nav__list" data-md-scrollfix>
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../.." class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Accueil
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../cours/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Support de cours
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../activites/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Activités
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+    
+  
+  
+  
+    
+    
+      
+        
+          
+        
+      
+        
+      
+        
+      
+        
+      
+    
+    
+    
+      
+        
+        
+      
+      
+        
+      
+    
+    
+    <li class="md-nav__item md-nav__item--active md-nav__item--section md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_4" checked>
+        
+          
+          <div class="md-nav__link md-nav__container">
+            <a href="../" class="md-nav__link ">
+              
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Ateliers Pratiques
+  
+
+    
+  </span>
+  
+  
+
+            </a>
+            
+              
+              <label class="md-nav__link " for="__nav_4" id="__nav_4_label" tabindex="">
+                <span class="md-nav__icon md-icon"></span>
+              </label>
+            
+          </div>
+        
+        <nav class="md-nav" data-md-level="1" aria-labelledby="__nav_4_label" aria-expanded="true">
+          <label class="md-nav__title" for="__nav_4">
+            <span class="md-nav__icon md-icon"></span>
+            
+  
+    Ateliers Pratiques
+  
+
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../00-preparer-environnement/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Atelier 00 : Préparer l'environnement
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    
+    
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+    
+    
+    
+      
+      
+        
+          
+          
+        
+      
+    
+    
+    <li class="md-nav__item md-nav__item--section md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_4_3" >
+        
+          
+          <label class="md-nav__link" for="__nav_4_3" id="__nav_4_3_label" tabindex="">
+            
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Jour 1
+  
+
+    
+  </span>
+  
+  
+
+            <span class="md-nav__icon md-icon"></span>
+          </label>
+        
+        <nav class="md-nav" data-md-level="2" aria-labelledby="__nav_4_3_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_4_3">
+            <span class="md-nav__icon md-icon"></span>
+            
+  
+    Jour 1
+  
+
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../01-cloud-terraform/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Atelier 01 : Terraform
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../02-1-vagrant/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Atelier 02, partie 1 : Vagrant
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../02-2-docker-compose/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Atelier 02, partie 2 : Docker Compose
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../02-3-images-docker/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Atelier 02, partie 3 : Images Docker (facultative)
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../03-usine-logicielle-ci/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Atelier 03 : Usine logicielle
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../03-bis-git-remise-a-niveau/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Atelier 03 bis : Git (facultatif)
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+    
+  
+  
+  
+    
+    
+      
+        
+      
+        
+      
+        
+      
+        
+      
+    
+    
+    
+      
+      
+        
+          
+          
+        
+      
+    
+    
+    <li class="md-nav__item md-nav__item--active md-nav__item--section md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_4_4" checked>
+        
+          
+          <label class="md-nav__link" for="__nav_4_4" id="__nav_4_4_label" tabindex="">
+            
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Jour 2
+  
+
+    
+  </span>
+  
+  
+
+            <span class="md-nav__icon md-icon"></span>
+          </label>
+        
+        <nav class="md-nav" data-md-level="2" aria-labelledby="__nav_4_4_label" aria-expanded="true">
+          <label class="md-nav__title" for="__nav_4_4">
+            <span class="md-nav__icon md-icon"></span>
+            
+  
+    Jour 2
+  
+
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../04-provisioning-ansible/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Atelier 04 : Ansible
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../05-deploiement-liquibase/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Atelier 05 : Déployer, Liquibase
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+    
+  
+  
+  
+    <li class="md-nav__item md-nav__item--active">
+      
+      <input class="md-nav__toggle md-toggle" type="checkbox" id="__toc">
+      
+      
+        
+      
+      
+        <label class="md-nav__link md-nav__link--active" for="__toc">
+          
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Atelier 06 : Journaux avec ELK
+  
+
+    
+  </span>
+  
+  
+
+          <span class="md-nav__icon md-icon"></span>
+        </label>
+      
+      <a href="./" class="md-nav__link md-nav__link--active">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Atelier 06 : Journaux avec ELK
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+      
+        
+
+<nav class="md-nav md-nav--secondary" aria-label="Table des matières">
+  
+  
+  
+    
+  
+  
+    <label class="md-nav__title" for="__toc">
+      <span class="md-nav__icon md-icon"></span>
+      Table des matières
+    </label>
+    <ul class="md-nav__list" data-md-component="toc" data-md-scrollfix>
+      
+        <li class="md-nav__item">
+  <a href="#objectifs-pedagogiques" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Objectifs Pédagogiques :
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#contexte-metier" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Contexte Métier
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#etape-0-preparer-le-terminal-bootstrap" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Étape 0 : Préparer le terminal bootstrap
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#exercice-1-decouper-une-ligne-de-journal" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Exercice 1 : Découper une ligne de journal
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#exercice-2-enqueter-dans-kibana" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Exercice 2 : Enquêter dans Kibana
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="Exercice 2 : Enquêter dans Kibana">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#etape-1-ouvrir-les-journaux-de-padel365" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Étape 1 : Ouvrir les journaux de Padel365
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#etape-2-provoquer-lincident-puis-enqueter" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Étape 2 : Provoquer l'incident, puis enquêter
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#etape-3-reparer-et-le-prouver" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Étape 3 : Réparer, et le prouver
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#exercice-3-ecrire-le-plan-de-monitoring" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Exercice 3 : Écrire le plan de monitoring
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#a-retenir" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        À retenir
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#criteres-de-validation-checklist" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Critères de Validation (Checklist)
+      
+    </span>
+  </a>
+  
+</li>
+      
+    </ul>
+  
+</nav>
+      
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../07-chatops-hubot/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Atelier 07 : ChatOps
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../usine/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Usine : adresses et comptes
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../glossaire/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Glossaire
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../evaluation/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Évaluation des Acquis
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+  </ul>
+</nav>
+                  </div>
+                </div>
+              </div>
+            
+            
+              
+              <div class="md-sidebar md-sidebar--secondary" data-md-component="sidebar" data-md-type="toc" >
+                <div class="md-sidebar__scrollwrap">
+                  <div class="md-sidebar__inner">
+                    
+
+<nav class="md-nav md-nav--secondary" aria-label="Table des matières">
+  
+  
+  
+    
+  
+  
+    <label class="md-nav__title" for="__toc">
+      <span class="md-nav__icon md-icon"></span>
+      Table des matières
+    </label>
+    <ul class="md-nav__list" data-md-component="toc" data-md-scrollfix>
+      
+        <li class="md-nav__item">
+  <a href="#objectifs-pedagogiques" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Objectifs Pédagogiques :
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#contexte-metier" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Contexte Métier
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#etape-0-preparer-le-terminal-bootstrap" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Étape 0 : Préparer le terminal bootstrap
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#exercice-1-decouper-une-ligne-de-journal" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Exercice 1 : Découper une ligne de journal
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#exercice-2-enqueter-dans-kibana" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Exercice 2 : Enquêter dans Kibana
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="Exercice 2 : Enquêter dans Kibana">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#etape-1-ouvrir-les-journaux-de-padel365" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Étape 1 : Ouvrir les journaux de Padel365
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#etape-2-provoquer-lincident-puis-enqueter" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Étape 2 : Provoquer l'incident, puis enquêter
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#etape-3-reparer-et-le-prouver" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Étape 3 : Réparer, et le prouver
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#exercice-3-ecrire-le-plan-de-monitoring" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Exercice 3 : Écrire le plan de monitoring
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#a-retenir" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        À retenir
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#criteres-de-validation-checklist" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Critères de Validation (Checklist)
+      
+    </span>
+  </a>
+  
+</li>
+      
+    </ul>
+  
+</nav>
+                  </div>
+                </div>
+              </div>
+            
+          
+          
+            <div class="md-content" data-md-component="content">
+              
+              <article class="md-content__inner md-typeset">
+                
+                  
+
+
+  
+  
+
+
+<h1 id="atelier-06-comprendre-un-incident-avec-elk">Atelier 06 : Comprendre un incident avec ELK<a class="headerlink" href="#atelier-06-comprendre-un-incident-avec-elk" title="Permanent link">&para;</a></h1>
+<h3 id="objectifs-pedagogiques">Objectifs Pédagogiques :<a class="headerlink" href="#objectifs-pedagogiques" title="Permanent link">&para;</a></h3>
+<ul>
+<li><strong>Centraliser</strong> les journaux de plusieurs serveurs au même endroit.</li>
+<li><strong>Transformer</strong> une ligne de texte en champs que l'on peut filtrer.</li>
+<li><strong>Enquêter</strong> sur un incident dans Kibana, sans se connecter à aucun serveur.</li>
+<li><strong>Écrire</strong> un plan de monitoring : quoi surveiller, à partir de quel seuil, qui prévenir.</li>
+</ul>
+<div class="admonition note">
+<p class="admonition-title"><strong>Prérequis et modalités</strong></p>
+<ul>
+<li><strong>Environnement :</strong> celui de l'<a href="../00-preparer-environnement/">Atelier 00</a>.</li>
+<li><strong><a href="../05-deploiement-liquibase/">Atelier 05</a> :</strong> pas obligatoire. La commande <code>atelier 06</code> crée les serveurs et déploie Padel365 si besoin (elle demande alors votre identifiant et votre jeton GitLab).</li>
+<li>Le libellé en gras au-dessus de chaque bloc indique le terminal et le <strong>dossier</strong> où vous placer.</li>
+</ul>
+</div>
+<hr />
+<h2 id="contexte-metier">Contexte Métier<a class="headerlink" href="#contexte-metier" title="Permanent link">&para;</a></h2>
+<p>Samedi, 10 h. Des joueurs écrivent : « le classement ne s'affiche pas, enfin, une fois sur trois ». Hugo se connecte au serveur de recette, puis à celui de production, ouvre des fichiers, cherche « error » à la main. Une heure plus tard, il ne sait toujours pas depuis quand, ni pour qui.</p>
+<p>L'équipe veut <strong>un seul endroit</strong> où chercher, ouvert aussi à Léa, qui n'a pas accès aux serveurs.</p>
+<div class="language-text highlight"><pre><span></span><code><span id="__span-0-1"><a id="__codelineno-0-1" name="__codelineno-0-1" href="#__codelineno-0-1"></a>padel365-recette     ── Filebeat ──┐
+</span><span id="__span-0-2"><a id="__codelineno-0-2" name="__codelineno-0-2" href="#__codelineno-0-2"></a>                                   ├──► Logstash ──► Elasticsearch ──► Kibana ──► votre navigateur
+</span><span id="__span-0-3"><a id="__codelineno-0-3" name="__codelineno-0-3" href="#__codelineno-0-3"></a>padel365-production  ── Filebeat ──┘    découpe       range, indexe     montre
+</span><span id="__span-0-4"><a id="__codelineno-0-4" name="__codelineno-0-4" href="#__codelineno-0-4"></a>                                        └──────────── sur bootstrap ───────────┘
+</span></code></pre></div>
+<table>
+<thead>
+<tr>
+<th style="text-align: center;">Lettre</th>
+<th style="text-align: left;">Outil</th>
+<th style="text-align: left;">Rôle</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td style="text-align: center;"><strong>E</strong></td>
+<td style="text-align: left;">Elasticsearch</td>
+<td style="text-align: left;">range les journaux et y cherche très vite</td>
+</tr>
+<tr>
+<td style="text-align: center;"><strong>L</strong></td>
+<td style="text-align: left;">Logstash</td>
+<td style="text-align: left;">reçoit, découpe, enrichit</td>
+</tr>
+<tr>
+<td style="text-align: center;"><strong>K</strong></td>
+<td style="text-align: left;">Kibana</td>
+<td style="text-align: left;">montre : recherches, graphiques, tableaux de bord</td>
+</tr>
+<tr>
+<td style="text-align: center;">(+)</td>
+<td style="text-align: left;">Filebeat</td>
+<td style="text-align: left;">l'agent léger, sur chaque serveur, qui envoie les journaux</td>
+</tr>
+</tbody>
+</table>
+<hr />
+<h2 id="etape-0-preparer-le-terminal-bootstrap">Étape 0 : Préparer le terminal <code>bootstrap</code><a class="headerlink" href="#etape-0-preparer-le-terminal-bootstrap" title="Permanent link">&para;</a></h2>
+<p><strong>AWS CloudShell, dossier <code>~</code></strong></p>
+<div class="language-bash highlight"><pre><span></span><code><span id="__span-1-1"><a id="__codelineno-1-1" name="__codelineno-1-1" href="#__codelineno-1-1"></a><span class="c1"># Ouvre un terminal sur la machine bootstrap</span>
+</span><span id="__span-1-2"><a id="__codelineno-1-2" name="__codelineno-1-2" href="#__codelineno-1-2"></a>ssh<span class="w"> </span>bootstrap
+</span></code></pre></div>
+<p><strong>Terminal <code>bootstrap</code>, dossier <code>~</code></strong></p>
+<div class="language-bash highlight"><pre><span></span><code><span id="__span-2-1"><a id="__codelineno-2-1" name="__codelineno-2-1" href="#__codelineno-2-1"></a><span class="c1"># Prépare les serveurs, Padel365 et les fichiers ELK ; affiche vos accès à Kibana</span>
+</span><span id="__span-2-2"><a id="__codelineno-2-2" name="__codelineno-2-2" href="#__codelineno-2-2"></a>atelier<span class="w"> </span><span class="m">06</span>
+</span><span id="__span-2-3"><a id="__codelineno-2-3" name="__codelineno-2-3" href="#__codelineno-2-3"></a><span class="c1"># Télécharge les images d'ELK en arrière-plan, pour gagner du temps</span>
+</span><span id="__span-2-4"><a id="__codelineno-2-4" name="__codelineno-2-4" href="#__codelineno-2-4"></a>docker<span class="w"> </span>compose<span class="w"> </span>-f<span class="w"> </span>elk/compose.yaml<span class="w"> </span>pull<span class="w"> </span>--quiet<span class="w"> </span><span class="p">&amp;</span>
+</span></code></pre></div>
+<p>Notez l'adresse, l'identifiant et le mot de passe de Kibana (à relire avec <code>cat kibana.txt</code>). Le téléchargement continue pendant l'exercice 1.</p>
+<hr />
+<h2 id="exercice-1-decouper-une-ligne-de-journal">Exercice 1 : Découper une ligne de journal<a class="headerlink" href="#exercice-1-decouper-une-ligne-de-journal" title="Permanent link">&para;</a></h2>
+<div class="admonition abstract">
+<p class="admonition-title"><strong>Ce que vous allez comprendre</strong></p>
+<ul>
+<li>Un journal brut est une phrase. Pour compter les erreurs, il faut des <strong>champs</strong> : le code, la page, l'heure.</li>
+</ul>
+</div>
+<p>Voici une ligne écrite par Nginx, le frontend de Padel365 :</p>
+<div class="language-text highlight"><pre><span></span><code><span id="__span-3-1"><a id="__codelineno-3-1" name="__codelineno-3-1" href="#__codelineno-3-1"></a>172.26.0.4 - - [18/Dec/2026:21:18:03 +0000] "GET /api/classement HTTP/1.1" 503 1065 "-" "curl/8.5.0"
+</span></code></pre></div>
+<p><strong>À faire :</strong> repérez l'heure, la page demandée et le code de réponse. Puis ouvrez <code>elk/logstash/padel365.conf</code> et remplacez les trois <code>???</code>.</p>
+<table>
+<thead>
+<tr>
+<th style="text-align: left;">Ligne</th>
+<th style="text-align: left;">Ce qu'il faut écrire</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td style="text-align: left;"><code>match =&gt; { "message" =&gt; "%{???}" }</code></td>
+<td style="text-align: left;">le nom du modèle fourni par Logstash pour ce format de journal : <code>HTTPD_COMBINEDLOG</code></td>
+</tr>
+<tr>
+<td style="text-align: left;"><code>[status_code] &gt;= ???</code></td>
+<td style="text-align: left;">le premier code qui signale une erreur <strong>du serveur</strong></td>
+</tr>
+<tr>
+<td style="text-align: left;"><code>index =&gt; "???-%{+YYYY.MM.dd}"</code></td>
+<td style="text-align: left;">le nom de l'application : il servira à retrouver ses journaux</td>
+</tr>
+</tbody>
+</table>
+<p><strong>Terminal <code>bootstrap</code>, dossier <code>~/atelier-06</code></strong></p>
+<div class="language-bash highlight"><pre><span></span><code><span id="__span-4-1"><a id="__codelineno-4-1" name="__codelineno-4-1" href="#__codelineno-4-1"></a><span class="c1"># Remplacez les trois ???</span>
+</span><span id="__span-4-2"><a id="__codelineno-4-2" name="__codelineno-4-2" href="#__codelineno-4-2"></a>micro<span class="w"> </span>elk/logstash/padel365.conf
+</span><span id="__span-4-3"><a id="__codelineno-4-3" name="__codelineno-4-3" href="#__codelineno-4-3"></a><span class="c1"># Aucune ligne affichée : il ne reste aucun ???</span>
+</span><span id="__span-4-4"><a id="__codelineno-4-4" name="__codelineno-4-4" href="#__codelineno-4-4"></a>grep<span class="w"> </span>-n<span class="w"> </span><span class="s2">"???"</span><span class="w"> </span>elk/logstash/padel365.conf
+</span></code></pre></div>
+<details class="tip">
+<summary><strong>Indice : les familles de codes HTTP</strong></summary>
+<p>200 : tout va bien. 300 : allez voir ailleurs. 400 : le client s'est trompé (page inconnue). 500 et plus : le serveur a un problème.</p>
+</details>
+<details class="success">
+<summary><strong>Réponse : les trois <code>???</code></strong></summary>
+<p><code>HTTPD_COMBINEDLOG</code>, <code>500</code> et <code>padel365</code> (en minuscules : Elasticsearch refuse les majuscules).</p>
+</details>
+<p><strong>À faire :</strong> démarrez ELK, puis installez Filebeat sur les deux serveurs avec Ansible.</p>
+<p><strong>Terminal <code>bootstrap</code>, dossier <code>~/atelier-06</code></strong></p>
+<div class="language-bash highlight"><pre><span></span><code><span id="__span-5-1"><a id="__codelineno-5-1" name="__codelineno-5-1" href="#__codelineno-5-1"></a><span class="c1"># Démarre les quatre conteneurs et attend qu'ils soient prêts (une à deux minutes)</span>
+</span><span id="__span-5-2"><a id="__codelineno-5-2" name="__codelineno-5-2" href="#__codelineno-5-2"></a>docker<span class="w"> </span>compose<span class="w"> </span>-f<span class="w"> </span>elk/compose.yaml<span class="w"> </span>up<span class="w"> </span>-d<span class="w"> </span>--wait
+</span><span id="__span-5-3"><a id="__codelineno-5-3" name="__codelineno-5-3" href="#__codelineno-5-3"></a><span class="c1"># Installe l'agent de collecte sur la recette et la production</span>
+</span><span id="__span-5-4"><a id="__codelineno-5-4" name="__codelineno-5-4" href="#__codelineno-5-4"></a>ansible-playbook<span class="w"> </span>collecte.yml
+</span><span id="__span-5-5"><a id="__codelineno-5-5" name="__codelineno-5-5" href="#__codelineno-5-5"></a><span class="c1"># Envoie des visiteurs sur les deux environnements</span>
+</span><span id="__span-5-6"><a id="__codelineno-5-6" name="__codelineno-5-6" href="#__codelineno-5-6"></a>trafic<span class="w"> </span><span class="k">$(</span>adresse<span class="w"> </span>recette<span class="k">)</span><span class="w"> </span><span class="m">40</span>
+</span><span id="__span-5-7"><a id="__codelineno-5-7" name="__codelineno-5-7" href="#__codelineno-5-7"></a>trafic<span class="w"> </span><span class="k">$(</span>adresse<span class="w"> </span>production<span class="k">)</span><span class="w"> </span><span class="m">40</span>
+</span></code></pre></div>
+<details class="tip">
+<summary><strong>Indice : un conteneur ne démarre pas</strong></summary>
+<ul>
+<li><strong><code>logstash</code></strong> redémarre en boucle : une erreur dans <code>padel365.conf</code>. <code>docker compose -f elk/compose.yaml logs --tail 20 logstash</code> donne la ligne ; corrigez, puis <code>docker compose -f elk/compose.yaml restart logstash</code>.</li>
+<li><strong><code>port is already allocated</code></strong> sur 8080 : une autre application l'occupe. Relancez <code>atelier 06</code>, qui libère le port.</li>
+</ul>
+</details>
+<hr />
+<h2 id="exercice-2-enqueter-dans-kibana">Exercice 2 : Enquêter dans Kibana<a class="headerlink" href="#exercice-2-enqueter-dans-kibana" title="Permanent link">&para;</a></h2>
+<div class="admonition abstract">
+<p class="admonition-title"><strong>Ce que vous allez comprendre</strong></p>
+<ul>
+<li>Une bonne enquête répond à quatre questions, dans l'ordre : <strong>depuis quand</strong>, <strong>où</strong>, <strong>quoi</strong>, <strong>combien</strong>.</li>
+</ul>
+</div>
+<h3 id="etape-1-ouvrir-les-journaux-de-padel365">Étape 1 : Ouvrir les journaux de Padel365<a class="headerlink" href="#etape-1-ouvrir-les-journaux-de-padel365" title="Permanent link">&para;</a></h3>
+<p><strong>À faire :</strong> dans votre navigateur, ouvrez l'adresse de Kibana et connectez-vous. Puis :</p>
+<ol>
+<li>Menu <strong>☰</strong> → <strong>Discover</strong>.</li>
+<li>À gauche, cliquez sur <strong>Tous les logs</strong>, puis <strong>Créer une vue de données</strong>.</li>
+<li><strong>Modèle d'indexation</strong> : <code>padel365-*</code>. Kibana répond que le modèle correspond à une source.</li>
+<li><strong>Enregistrer la vue de données dans Kibana</strong>.</li>
+</ol>
+<p><img alt="Création de la vue de données padel365 dans Kibana : le modèle d'indexation padel365-* correspond à une source" src="../img/atelier06-kibana-vue-de-donnees.png" /></p>
+<p>Kibana vous prévient que « vos données ne sont pas sécurisées » : il a raison. Pour la formation, Elasticsearch est isolé sur un réseau interne et Kibana est derrière un mot de passe ; en production, on active la sécurité d'Elasticsearch et le chiffrement.</p>
+<h3 id="etape-2-provoquer-lincident-puis-enqueter">Étape 2 : Provoquer l'incident, puis enquêter<a class="headerlink" href="#etape-2-provoquer-lincident-puis-enqueter" title="Permanent link">&para;</a></h3>
+<p><strong>À faire :</strong> redéployez la production avec 30 % d'erreurs simulées sur l'API, et envoyez des visiteurs.</p>
+<p><strong>Terminal <code>bootstrap</code>, dossier <code>~/atelier-06</code></strong></p>
+<div class="language-bash highlight"><pre><span></span><code><span id="__span-6-1"><a id="__codelineno-6-1" name="__codelineno-6-1" href="#__codelineno-6-1"></a><span class="c1"># La même version, mais trois requêtes sur dix échouent</span>
+</span><span id="__span-6-2"><a id="__codelineno-6-2" name="__codelineno-6-2" href="#__codelineno-6-2"></a>ansible-playbook<span class="w"> </span>deployer.yml<span class="w"> </span>-e<span class="w"> </span><span class="nv">cible</span><span class="o">=</span>production<span class="w"> </span>-e<span class="w"> </span><span class="nv">version</span><span class="o">=</span><span class="m">1</span>.4.0<span class="w"> </span>-e<span class="w"> </span><span class="nv">taux_erreurs</span><span class="o">=</span><span class="m">0</span>.3
+</span><span id="__span-6-3"><a id="__codelineno-6-3" name="__codelineno-6-3" href="#__codelineno-6-3"></a><span class="c1"># Du trafic sur les deux environnements</span>
+</span><span id="__span-6-4"><a id="__codelineno-6-4" name="__codelineno-6-4" href="#__codelineno-6-4"></a>trafic<span class="w"> </span><span class="k">$(</span>adresse<span class="w"> </span>production<span class="k">)</span><span class="w"> </span><span class="m">200</span>
+</span><span id="__span-6-5"><a id="__codelineno-6-5" name="__codelineno-6-5" href="#__codelineno-6-5"></a>trafic<span class="w"> </span><span class="k">$(</span>adresse<span class="w"> </span>recette<span class="k">)</span><span class="w"> </span><span class="m">200</span>
+</span></code></pre></div>
+<p><strong>À faire :</strong> dans Discover, menez l'enquête. Votre seule source : Kibana.</p>
+<ol>
+<li>Dans la barre de recherche, tapez <code>niveau : erreur</code>, puis <strong>Entrée</strong>.</li>
+<li>Dans la liste des champs à gauche, passez la souris sur <code>environnement</code>, <code>http.response.status_code</code> et <code>url.original</code>, et cliquez sur <strong>+</strong> : ils deviennent des colonnes.</li>
+<li>Au-dessus du graphique, remplacez <strong>Pas de répartition</strong> par <code>environnement.keyword</code>.</li>
+</ol>
+<p><img alt="Journaux filtrés sur les erreurs dans Kibana : environnement, code de réponse et page demandée, avec un graphique dans le temps" src="../img/atelier06-kibana-erreurs.png" /></p>
+<div class="admonition question">
+<p class="admonition-title"><strong>À vous de répondre</strong></p>
+<ol>
+<li><strong>Depuis quand</strong> l'incident dure-t-il ? Que s'est-il passé juste avant ?</li>
+<li><strong>Où</strong> : recette, production, ou les deux ?</li>
+<li><strong>Quoi</strong> : quelles pages échouent ? La page d'accueil est-elle touchée ?</li>
+<li>Vous verrez peut-être quelques codes <code>502</code> au moment du déploiement. Que se passait-il à cet instant ?</li>
+</ol>
+</div>
+<h3 id="etape-3-reparer-et-le-prouver">Étape 3 : Réparer, et le prouver<a class="headerlink" href="#etape-3-reparer-et-le-prouver" title="Permanent link">&para;</a></h3>
+<p><strong>À faire :</strong> remettez la production en état, renvoyez du trafic, et vérifiez dans Kibana que les erreurs s'arrêtent.</p>
+<p><strong>Terminal <code>bootstrap</code>, dossier <code>~/atelier-06</code></strong></p>
+<div class="language-bash highlight"><pre><span></span><code><span id="__span-7-1"><a id="__codelineno-7-1" name="__codelineno-7-1" href="#__codelineno-7-1"></a><span class="c1"># Redéploie sans les erreurs simulées</span>
+</span><span id="__span-7-2"><a id="__codelineno-7-2" name="__codelineno-7-2" href="#__codelineno-7-2"></a>ansible-playbook<span class="w"> </span>deployer.yml<span class="w"> </span>-e<span class="w"> </span><span class="nv">cible</span><span class="o">=</span>production<span class="w"> </span>-e<span class="w"> </span><span class="nv">version</span><span class="o">=</span><span class="m">1</span>.4.0
+</span><span id="__span-7-3"><a id="__codelineno-7-3" name="__codelineno-7-3" href="#__codelineno-7-3"></a><span class="c1"># De nouveaux visiteurs</span>
+</span><span id="__span-7-4"><a id="__codelineno-7-4" name="__codelineno-7-4" href="#__codelineno-7-4"></a>trafic<span class="w"> </span><span class="k">$(</span>adresse<span class="w"> </span>production<span class="k">)</span><span class="w"> </span><span class="m">100</span>
+</span></code></pre></div>
+<hr />
+<h2 id="exercice-3-ecrire-le-plan-de-monitoring">Exercice 3 : Écrire le plan de monitoring<a class="headerlink" href="#exercice-3-ecrire-le-plan-de-monitoring" title="Permanent link">&para;</a></h2>
+<div class="admonition abstract">
+<p class="admonition-title"><strong>Ce que vous allez comprendre</strong></p>
+<ul>
+<li>Un outil ne surveille rien tout seul : il faut décider <strong>quoi</strong>, <strong>à partir de quand</strong> et <strong>qui agit</strong>.</li>
+<li>On surveille d'abord ce que vit l'utilisateur, ensuite la machine.</li>
+</ul>
+</div>
+<p><strong>À faire :</strong> en binôme, complétez le plan de monitoring de Padel365. La première ligne est un exemple.</p>
+<table>
+<thead>
+<tr>
+<th style="text-align: left;">Ce que l'on surveille</th>
+<th style="text-align: left;">Seuil d'alerte</th>
+<th style="text-align: left;">Qui est prévenu, comment</th>
+<th style="text-align: left;">Première action</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td style="text-align: left;">Part des requêtes en erreur (5xx)</td>
+<td style="text-align: left;">plus de 5 % pendant 5 minutes</td>
+<td style="text-align: left;">astreinte, téléphone</td>
+<td style="text-align: left;">revenir à la version précédente</td>
+</tr>
+<tr>
+<td style="text-align: left;">Temps de réponse du classement</td>
+<td style="text-align: left;">…</td>
+<td style="text-align: left;">…</td>
+<td style="text-align: left;">…</td>
+</tr>
+<tr>
+<td style="text-align: left;">Disque du serveur de base de données</td>
+<td style="text-align: left;">…</td>
+<td style="text-align: left;">…</td>
+<td style="text-align: left;">…</td>
+</tr>
+<tr>
+<td style="text-align: left;">Échec d'un déploiement</td>
+<td style="text-align: left;">…</td>
+<td style="text-align: left;">…</td>
+<td style="text-align: left;">…</td>
+</tr>
+<tr>
+<td style="text-align: left;">Connexions refusées en grand nombre</td>
+<td style="text-align: left;">…</td>
+<td style="text-align: left;">…</td>
+<td style="text-align: left;">…</td>
+</tr>
+</tbody>
+</table>
+<details class="success">
+<summary><strong>Réponse : un plan possible</strong></summary>
+<table>
+<thead>
+<tr>
+<th style="text-align: left;">Ce que l'on surveille</th>
+<th style="text-align: left;">Seuil d'alerte</th>
+<th style="text-align: left;">Qui est prévenu, comment</th>
+<th style="text-align: left;">Première action</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td style="text-align: left;">Temps de réponse du classement</td>
+<td style="text-align: left;">plus de 2 s pour une requête sur vingt, pendant 10 minutes</td>
+<td style="text-align: left;">équipe, messagerie</td>
+<td style="text-align: left;">regarder le dernier déploiement et la charge</td>
+</tr>
+<tr>
+<td style="text-align: left;">Disque du serveur de base de données</td>
+<td style="text-align: left;">80 % : à prévoir ; 90 % : à traiter</td>
+<td style="text-align: left;">exploitation, messagerie puis téléphone</td>
+<td style="text-align: left;">libérer de la place, agrandir le disque</td>
+</tr>
+<tr>
+<td style="text-align: left;">Échec d'un déploiement</td>
+<td style="text-align: left;">dès le premier</td>
+<td style="text-align: left;">auteur de la modification, messagerie</td>
+<td style="text-align: left;">lire le journal, revenir en arrière si la production est touchée</td>
+</tr>
+<tr>
+<td style="text-align: left;">Connexions refusées en grand nombre</td>
+<td style="text-align: left;">dix fois plus que d'habitude</td>
+<td style="text-align: left;">sécurité, messagerie</td>
+<td style="text-align: left;">chercher une attaque, bloquer l'origine</td>
+</tr>
+</tbody>
+</table>
+</details>
+<div class="admonition question">
+<p class="admonition-title"><strong>À vous de répondre</strong></p>
+<ol>
+<li>Pourquoi ne pas envoyer une alerte à <strong>chaque</strong> erreur ?</li>
+<li>Quelles informations ne doivent <strong>jamais</strong> se trouver dans un journal ?</li>
+</ol>
+</div>
+<div class="admonition example">
+<p class="admonition-title"><strong>Côté décision : centraliser les journaux ?</strong></p>
+<table>
+<thead>
+<tr>
+<th style="text-align: left;"></th>
+<th style="text-align: left;">Journaux sur chaque serveur</th>
+<th style="text-align: left;">Journaux centralisés</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td style="text-align: left;"><strong>Délai</strong></td>
+<td style="text-align: left;">une enquête se compte en heures</td>
+<td style="text-align: left;">quelques minutes, par toute l'équipe</td>
+</tr>
+<tr>
+<td style="text-align: left;"><strong>Coût</strong></td>
+<td style="text-align: left;">presque nul, jusqu'au premier incident</td>
+<td style="text-align: left;">stockage qui grossit vite : fixer une durée de conservation ; une plateforme à exploiter ou un service à payer</td>
+</tr>
+<tr>
+<td style="text-align: left;"><strong>Risque</strong></td>
+<td style="text-align: left;">journaux perdus avec le serveur</td>
+<td style="text-align: left;">traces conservées, utiles aussi à la sécurité ; mais données sensibles à filtrer, accès à protéger</td>
+</tr>
+</tbody>
+</table>
+<p><strong>La question à poser à votre équipe :</strong> « Au dernier incident, qui nous a prévenus : notre surveillance ou nos clients ? »</p>
+</div>
+<p><strong>À faire :</strong> libérez la mémoire de <code>bootstrap</code>.</p>
+<p><strong>Terminal <code>bootstrap</code>, dossier <code>~/atelier-06</code></strong></p>
+<div class="language-bash highlight"><pre><span></span><code><span id="__span-8-1"><a id="__codelineno-8-1" name="__codelineno-8-1" href="#__codelineno-8-1"></a><span class="c1"># Arrête ELK ; vos journaux sont conservés dans son volume</span>
+</span><span id="__span-8-2"><a id="__codelineno-8-2" name="__codelineno-8-2" href="#__codelineno-8-2"></a>docker<span class="w"> </span>compose<span class="w"> </span>-f<span class="w"> </span>elk/compose.yaml<span class="w"> </span>stop
+</span></code></pre></div>
+<hr />
+<h2 id="a-retenir">À retenir<a class="headerlink" href="#a-retenir" title="Permanent link">&para;</a></h2>
+<ul>
+<li>Les serveurs écrivent, l'agent <strong>collecte</strong>, Logstash <strong>découpe</strong>, Elasticsearch <strong>range</strong>, Kibana <strong>montre</strong>.</li>
+<li>Une ligne de texte devient utile quand elle a des <strong>champs</strong> : environnement, code, page, heure.</li>
+<li>Enquêter : depuis quand, où, quoi, combien. Comparez toujours avec le <strong>dernier déploiement</strong>.</li>
+<li>Un <strong>plan de monitoring</strong> tient en quatre colonnes : quoi, seuil, qui, première action. Une alerte sans action est du bruit.</li>
+<li>Les journaux disent <em>pourquoi</em> ; les <strong>métriques</strong> (Prometheus, CloudWatch) disent <em>combien</em> et <em>depuis quand</em>. Les deux se complètent.</li>
+</ul>
+<p>L'équipe voit, comprend et répare. Il reste à partager tout cela : c'est le rôle du robot de l'Atelier 07.</p>
+<hr />
+<h2 id="criteres-de-validation-checklist">Critères de Validation (Checklist)<a class="headerlink" href="#criteres-de-validation-checklist" title="Permanent link">&para;</a></h2>
+<ul class="task-list">
+<li class="task-list-item"><label class="task-list-control"><input type="checkbox" disabled/><span class="task-list-indicator"></span></label> Les quatre conteneurs d'ELK tournent et Kibana demande un mot de passe.</li>
+<li class="task-list-item"><label class="task-list-control"><input type="checkbox" disabled/><span class="task-list-indicator"></span></label> La vue de données <code>padel365-*</code> montre des journaux des <strong>deux</strong> environnements.</li>
+<li class="task-list-item"><label class="task-list-control"><input type="checkbox" disabled/><span class="task-list-indicator"></span></label> Vous avez trouvé, sans ouvrir un serveur, l'environnement et les pages touchés par l'incident.</li>
+<li class="task-list-item"><label class="task-list-control"><input type="checkbox" disabled/><span class="task-list-indicator"></span></label> Après la réparation, plus aucune nouvelle erreur n'apparaît.</li>
+<li class="task-list-item"><label class="task-list-control"><input type="checkbox" disabled/><span class="task-list-indicator"></span></label> Votre plan de monitoring a un seuil et une première action sur chaque ligne.</li>
+</ul>
+<hr />
+<p>👉 Rendez-vous à l'<a href="../07-chatops-hubot/">Atelier 07 : Déployer depuis la messagerie avec un robot ChatOps</a>.</p>
+
+
+
+
+
+
+
+
+
+
+
+
+                
+              </article>
+            </div>
+          
+          
+<script>var target=document.getElementById(location.hash.slice(1));target&&target.name&&(target.checked=target.name.startsWith("__tabbed_"))</script>
+        </div>
+        
+          <button type="button" class="md-top md-icon" data-md-component="top" hidden>
+  
+  <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M13 20h-2V8l-5.5 5.5-1.42-1.42L12 4.16l7.92 7.92-1.42 1.42L13 8z"/></svg>
+  Retour en haut de la page
+</button>
+        
+      </main>
+      
+        <footer class="md-footer">
+  
+  <div class="md-footer-meta md-typeset">
+    <div class="md-footer-meta__inner md-grid">
+      <div class="md-copyright">
+  
+    <div class="md-copyright__highlight">
+      Copyright &copy; 2026 Rym Regaieg
+    </div>
+  
+  
+    Made with
+    <a href="https://squidfunk.github.io/mkdocs-material/" target="_blank" rel="noopener">
+      Material for MkDocs
+    </a>
+  
+</div>
+      
+    </div>
+  </div>
+</footer>
+      
+    </div>
+    <div class="md-dialog" data-md-component="dialog">
+      <div class="md-dialog__inner md-typeset"></div>
+    </div>
+    
+    
+    
+      
+      
+      <script id="__config" type="application/json">{"annotate": null, "base": "../..", "features": ["navigation.tabs", "navigation.tabs.sticky", "navigation.sections", "navigation.top", "navigation.indexes", "search.suggest", "search.highlight", "content.code.copy", "content.code.annotate"], "search": "../../assets/javascripts/workers/search.a7633da7.min.js", "tags": null, "translations": {"clipboard.copied": "Copi\u00e9 dans le presse-papier", "clipboard.copy": "Copier dans le presse-papier", "search.result.more.one": "1 de plus sur cette page", "search.result.more.other": "# de plus sur cette page", "search.result.none": "Aucun document trouv\u00e9", "search.result.one": "1 document trouv\u00e9", "search.result.other": "# documents trouv\u00e9s", "search.result.placeholder": "Taper pour d\u00e9marrer la recherche", "search.result.term.missing": "Non trouv\u00e9", "select.version": "S\u00e9lectionner la version"}, "version": null}</script>
+    
+    
+      <script src="../../assets/javascripts/bundle.a5f9d56c.min.js"></script>
+      
+        <script src="../../javascripts/slides.js"></script>
+      
+        <script src="../../javascripts/activites.js"></script>
+      
+    
+  </body>
+</html>

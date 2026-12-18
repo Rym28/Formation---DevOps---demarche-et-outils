@@ -1,0 +1,2029 @@
+
+<!doctype html>
+<html lang="fr" class="no-js">
+  <head>
+    
+      <meta charset="utf-8">
+      <meta name="viewport" content="width=device-width,initial-scale=1">
+      
+        <meta name="description" content="Ateliers pratiques de la formation ib Cegos MG708 : DevOps, démarche et outils.">
+      
+      
+        <meta name="author" content="Rym Regaieg">
+      
+      
+        <link rel="canonical" href="https://rym28.github.io/Formation---DevOps---demarche-et-outils/labs/02-3-images-docker/">
+      
+      
+        <link rel="prev" href="../02-2-docker-compose/">
+      
+      
+        <link rel="next" href="../03-usine-logicielle-ci/">
+      
+      
+        
+      
+      
+      <link rel="icon" href="../../assets/images/favicon.png">
+      <meta name="generator" content="mkdocs-1.6.1, mkdocs-material-9.8.3">
+    
+    
+      
+        <title>Atelier 02, partie 3 : Images Docker (facultative) - DevOps : démarche et outils (MG708)</title>
+      
+    
+    
+      <link rel="stylesheet" href="../../assets/stylesheets/main.57a0d79d.min.css">
+      
+        
+        <link rel="stylesheet" href="../../assets/stylesheets/palette.fb2fffe2.min.css">
+      
+      
+
+
+    
+    
+      
+    
+    
+      
+        
+        
+        <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+        <link rel="stylesheet" href="https://fonts.googleapis.com/css?family=Inter:300,300i,400,400i,700,700i%7CJetBrains+Mono:400,400i,700,700i&display=fallback">
+        <style>:root{--md-text-font:"Inter";--md-code-font:"JetBrains Mono"}</style>
+      
+    
+    
+      <link rel="stylesheet" href="../../stylesheets/extra.css">
+    
+    <script>__md_scope=new URL("../..",location),__md_hash=e=>[...e].reduce((e,_)=>(e<<5)-e+_.charCodeAt(0),0),__md_get=(e,_=localStorage,t=__md_scope)=>JSON.parse(_.getItem(t.pathname+"."+e)),__md_set=(e,_,t=localStorage,a=__md_scope)=>{try{t.setItem(a.pathname+"."+e,JSON.stringify(_))}catch(e){}}</script>
+    
+      
+
+    
+    
+  </head>
+  
+  
+    
+    
+      
+    
+    
+    
+    
+    <body dir="ltr" data-md-color-scheme="default" data-md-color-primary="indigo" data-md-color-accent="deep-purple">
+  
+    
+    <input class="md-toggle" data-md-toggle="drawer" type="checkbox" id="__drawer" autocomplete="off">
+    <input class="md-toggle" data-md-toggle="search" type="checkbox" id="__search" autocomplete="off">
+    <label class="md-overlay" for="__drawer"></label>
+    <div data-md-component="skip">
+      
+        
+        <a href="#atelier-02-partie-3-facultative-construire-les-images-de-padel365" class="md-skip">
+          Aller au contenu
+        </a>
+      
+    </div>
+    <div data-md-component="announce">
+      
+    </div>
+    
+    
+      
+
+  
+
+<header class="md-header md-header--shadow md-header--lifted" data-md-component="header">
+  <nav class="md-header__inner md-grid" aria-label="En-tête">
+    <a href="../.." title="DevOps : démarche et outils (MG708)" class="md-header__button md-logo" aria-label="DevOps : démarche et outils (MG708)" data-md-component="logo">
+      
+  
+  <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M12 8a3 3 0 0 0 3-3 3 3 0 0 0-3-3 3 3 0 0 0-3 3 3 3 0 0 0 3 3m0 3.54C9.64 9.35 6.5 8 3 8v11c3.5 0 6.64 1.35 9 3.54 2.36-2.19 5.5-3.54 9-3.54V8c-3.5 0-6.64 1.35-9 3.54"/></svg>
+
+    </a>
+    <label class="md-header__button md-icon" for="__drawer">
+      
+      <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M3 6h18v2H3zm0 5h18v2H3zm0 5h18v2H3z"/></svg>
+    </label>
+    <div class="md-header__title" data-md-component="header-title">
+      <div class="md-header__ellipsis">
+        <div class="md-header__topic">
+          <span class="md-ellipsis">
+            DevOps : démarche et outils (MG708)
+          </span>
+        </div>
+        <div class="md-header__topic" data-md-component="header-topic">
+          <span class="md-ellipsis">
+            
+              Atelier 02, partie 3 : Images Docker (facultative)
+            
+          </span>
+        </div>
+      </div>
+    </div>
+    
+      
+        <form class="md-header__option" data-md-component="palette">
+  
+    
+    
+    
+    <input class="md-option" data-md-color-media="(prefers-color-scheme: light)" data-md-color-scheme="default" data-md-color-primary="indigo" data-md-color-accent="deep-purple"  aria-label="Passer au mode sombre"  type="radio" name="__palette" id="__palette_0">
+    
+      <label class="md-header__button md-icon" title="Passer au mode sombre" for="__palette_1" hidden>
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="m17.75 4.09-2.53 1.94.91 3.06-2.63-1.81-2.63 1.81.91-3.06-2.53-1.94L12.44 4l1.06-3 1.06 3zm3.5 6.91-1.64 1.25.59 1.98-1.7-1.17-1.7 1.17.59-1.98L15.75 11l2.06-.05L18.5 9l.69 1.95zm-2.28 4.95c.83-.08 1.72 1.1 1.19 1.85-.32.45-.66.87-1.08 1.27C15.17 23 8.84 23 4.94 19.07c-3.91-3.9-3.91-10.24 0-14.14.4-.4.82-.76 1.27-1.08.75-.53 1.93.36 1.85 1.19-.27 2.86.69 5.83 2.89 8.02a9.96 9.96 0 0 0 8.02 2.89m-1.64 2.02a12.08 12.08 0 0 1-7.8-3.47c-2.17-2.19-3.33-5-3.49-7.82-2.81 3.14-2.7 7.96.31 10.98 3.02 3.01 7.84 3.12 10.98.31"/></svg>
+      </label>
+    
+  
+    
+    
+    
+    <input class="md-option" data-md-color-media="(prefers-color-scheme: dark)" data-md-color-scheme="slate" data-md-color-primary="indigo" data-md-color-accent="cyan"  aria-label="Passer au mode clair"  type="radio" name="__palette" id="__palette_1">
+    
+      <label class="md-header__button md-icon" title="Passer au mode clair" for="__palette_0" hidden>
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M12 7a5 5 0 0 1 5 5 5 5 0 0 1-5 5 5 5 0 0 1-5-5 5 5 0 0 1 5-5m0 2a3 3 0 0 0-3 3 3 3 0 0 0 3 3 3 3 0 0 0 3-3 3 3 0 0 0-3-3m0-7 2.39 3.42C13.65 5.15 12.84 5 12 5s-1.65.15-2.39.42zM3.34 7l4.16-.35A7.2 7.2 0 0 0 5.94 8.5c-.44.74-.69 1.5-.83 2.29zm.02 10 1.76-3.77a7.131 7.131 0 0 0 2.38 4.14zM20.65 7l-1.77 3.79a7.02 7.02 0 0 0-2.38-4.15zm-.01 10-4.14.36c.59-.51 1.12-1.14 1.54-1.86.42-.73.69-1.5.83-2.29zM12 22l-2.41-3.44c.74.27 1.55.44 2.41.44.82 0 1.63-.17 2.37-.44z"/></svg>
+      </label>
+    
+  
+</form>
+      
+    
+    
+      <script>var palette=__md_get("__palette");if(palette&&palette.color){if("(prefers-color-scheme)"===palette.color.media){var media=matchMedia("(prefers-color-scheme: light)"),input=document.querySelector(media.matches?"[data-md-color-media='(prefers-color-scheme: light)']":"[data-md-color-media='(prefers-color-scheme: dark)']");palette.color.media=input.getAttribute("data-md-color-media"),palette.color.scheme=input.getAttribute("data-md-color-scheme"),palette.color.primary=input.getAttribute("data-md-color-primary"),palette.color.accent=input.getAttribute("data-md-color-accent")}for(var[key,value]of Object.entries(palette.color))document.body.setAttribute("data-md-color-"+key,value)}</script>
+    
+    
+    
+      
+      
+        <label class="md-header__button md-icon" for="__search">
+          
+          <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M9.5 3A6.5 6.5 0 0 1 16 9.5c0 1.61-.59 3.09-1.56 4.23l.27.27h.79l5 5-1.5 1.5-5-5v-.79l-.27-.27A6.52 6.52 0 0 1 9.5 16 6.5 6.5 0 0 1 3 9.5 6.5 6.5 0 0 1 9.5 3m0 2C7 5 5 7 5 9.5S7 14 9.5 14 14 12 14 9.5 12 5 9.5 5"/></svg>
+        </label>
+        <div class="md-search" data-md-component="search" role="dialog">
+  <label class="md-search__overlay" for="__search"></label>
+  <div class="md-search__inner" role="search">
+    <form class="md-search__form" name="search">
+      <input type="text" class="md-search__input" name="query" aria-label="Rechercher" placeholder="Rechercher" autocapitalize="off" autocorrect="off" autocomplete="off" spellcheck="false" data-md-component="search-query" required>
+      <label class="md-search__icon md-icon" for="__search">
+        
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M9.5 3A6.5 6.5 0 0 1 16 9.5c0 1.61-.59 3.09-1.56 4.23l.27.27h.79l5 5-1.5 1.5-5-5v-.79l-.27-.27A6.52 6.52 0 0 1 9.5 16 6.5 6.5 0 0 1 3 9.5 6.5 6.5 0 0 1 9.5 3m0 2C7 5 5 7 5 9.5S7 14 9.5 14 14 12 14 9.5 12 5 9.5 5"/></svg>
+        
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M20 11v2H8l5.5 5.5-1.42 1.42L4.16 12l7.92-7.92L13.5 5.5 8 11z"/></svg>
+      </label>
+      <nav class="md-search__options" aria-label="Recherche">
+        
+        <button type="reset" class="md-search__icon md-icon" title="Effacer" aria-label="Effacer" tabindex="-1">
+          
+          <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M19 6.41 17.59 5 12 10.59 6.41 5 5 6.41 10.59 12 5 17.59 6.41 19 12 13.41 17.59 19 19 17.59 13.41 12z"/></svg>
+        </button>
+      </nav>
+      
+        <div class="md-search__suggest" data-md-component="search-suggest"></div>
+      
+    </form>
+    <div class="md-search__output">
+      <div class="md-search__scrollwrap" tabindex="0" data-md-scrollfix>
+        <div class="md-search-result" data-md-component="search-result">
+          <div class="md-search-result__meta">
+            Initialisation de la recherche
+          </div>
+          <ol class="md-search-result__list" role="presentation"></ol>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+      
+    
+    
+      <div class="md-header__source">
+        <a href="https://github.com/Rym28/Formation---DevOps---demarche-et-outils" title="Aller au dépôt" class="md-source" data-md-component="source">
+  <div class="md-source__icon md-icon">
+    
+    <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 448 512"><!--! Font Awesome Free 7.1.0 by @fontawesome - https://fontawesome.com License - https://fontawesome.com/license/free (Icons: CC BY 4.0, Fonts: SIL OFL 1.1, Code: MIT License) Copyright 2025 Fonticons, Inc.--><path d="M439.6 236.1 244 40.5c-5.4-5.5-12.8-8.5-20.4-8.5s-15 3-20.4 8.4L162.5 81l51.5 51.5c27.1-9.1 52.7 16.8 43.4 43.7l49.7 49.7c34.2-11.8 61.2 31 35.5 56.7-26.5 26.5-70.2-2.9-56-37.3L240.3 199v121.9c25.3 12.5 22.3 41.8 9.1 55-6.4 6.4-15.2 10.1-24.3 10.1s-17.8-3.6-24.3-10.1c-17.6-17.6-11.1-46.9 11.2-56v-123c-20.8-8.5-24.6-30.7-18.6-45L142.6 101 8.5 235.1C3 240.6 0 247.9 0 255.5s3 15 8.5 20.4l195.6 195.7c5.4 5.4 12.7 8.4 20.4 8.4s15-3 20.4-8.4l194.7-194.7c5.4-5.4 8.4-12.8 8.4-20.4s-3-15-8.4-20.4"/></svg>
+  </div>
+  <div class="md-source__repository">
+    Rym28/Formation---DevOps---demarche-et-outils
+  </div>
+</a>
+      </div>
+    
+  </nav>
+  
+    
+      
+<nav class="md-tabs" aria-label="Onglets" data-md-component="tabs">
+  <div class="md-grid">
+    <ul class="md-tabs__list">
+      
+        
+  
+  
+  
+  
+    <li class="md-tabs__item">
+      <a href="../.." class="md-tabs__link">
+        
+  
+  
+    
+  
+  Accueil
+
+      </a>
+    </li>
+  
+
+      
+        
+  
+  
+  
+  
+    <li class="md-tabs__item">
+      <a href="../../cours/" class="md-tabs__link">
+        
+  
+  
+    
+  
+  Support de cours
+
+      </a>
+    </li>
+  
+
+      
+        
+  
+  
+  
+  
+    <li class="md-tabs__item">
+      <a href="../../activites/" class="md-tabs__link">
+        
+  
+  
+    
+  
+  Activités
+
+      </a>
+    </li>
+  
+
+      
+        
+  
+  
+  
+    
+  
+  
+    
+    
+      <li class="md-tabs__item md-tabs__item--active">
+        <a href="../" class="md-tabs__link">
+          
+  
+  
+    
+  
+  Ateliers Pratiques
+
+        </a>
+      </li>
+    
+  
+
+      
+        
+  
+  
+  
+  
+    <li class="md-tabs__item">
+      <a href="../../usine/" class="md-tabs__link">
+        
+  
+  
+    
+  
+  Usine : adresses et comptes
+
+      </a>
+    </li>
+  
+
+      
+        
+  
+  
+  
+  
+    <li class="md-tabs__item">
+      <a href="../../glossaire/" class="md-tabs__link">
+        
+  
+  
+    
+  
+  Glossaire
+
+      </a>
+    </li>
+  
+
+      
+        
+  
+  
+  
+  
+    <li class="md-tabs__item">
+      <a href="../../evaluation/" class="md-tabs__link">
+        
+  
+  
+    
+  
+  Évaluation des Acquis
+
+      </a>
+    </li>
+  
+
+      
+    </ul>
+  </div>
+</nav>
+    
+  
+</header>
+    
+    <div class="md-container" data-md-component="container">
+      
+      
+        
+      
+      <main class="md-main" data-md-component="main">
+        <div class="md-main__inner md-grid">
+          
+            
+              
+              <div class="md-sidebar md-sidebar--primary" data-md-component="sidebar" data-md-type="navigation" >
+                <div class="md-sidebar__scrollwrap">
+                  <div class="md-sidebar__inner">
+                    
+
+
+  
+
+
+<nav class="md-nav md-nav--primary md-nav--lifted" aria-label="Navigation" data-md-level="0">
+  <label class="md-nav__title" for="__drawer">
+    <a href="../.." title="DevOps : démarche et outils (MG708)" class="md-nav__button md-logo" aria-label="DevOps : démarche et outils (MG708)" data-md-component="logo">
+      
+  
+  <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M12 8a3 3 0 0 0 3-3 3 3 0 0 0-3-3 3 3 0 0 0-3 3 3 3 0 0 0 3 3m0 3.54C9.64 9.35 6.5 8 3 8v11c3.5 0 6.64 1.35 9 3.54 2.36-2.19 5.5-3.54 9-3.54V8c-3.5 0-6.64 1.35-9 3.54"/></svg>
+
+    </a>
+    DevOps : démarche et outils (MG708)
+  </label>
+  
+    <div class="md-nav__source">
+      <a href="https://github.com/Rym28/Formation---DevOps---demarche-et-outils" title="Aller au dépôt" class="md-source" data-md-component="source">
+  <div class="md-source__icon md-icon">
+    
+    <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 448 512"><!--! Font Awesome Free 7.1.0 by @fontawesome - https://fontawesome.com License - https://fontawesome.com/license/free (Icons: CC BY 4.0, Fonts: SIL OFL 1.1, Code: MIT License) Copyright 2025 Fonticons, Inc.--><path d="M439.6 236.1 244 40.5c-5.4-5.5-12.8-8.5-20.4-8.5s-15 3-20.4 8.4L162.5 81l51.5 51.5c27.1-9.1 52.7 16.8 43.4 43.7l49.7 49.7c34.2-11.8 61.2 31 35.5 56.7-26.5 26.5-70.2-2.9-56-37.3L240.3 199v121.9c25.3 12.5 22.3 41.8 9.1 55-6.4 6.4-15.2 10.1-24.3 10.1s-17.8-3.6-24.3-10.1c-17.6-17.6-11.1-46.9 11.2-56v-123c-20.8-8.5-24.6-30.7-18.6-45L142.6 101 8.5 235.1C3 240.6 0 247.9 0 255.5s3 15 8.5 20.4l195.6 195.7c5.4 5.4 12.7 8.4 20.4 8.4s15-3 20.4-8.4l194.7-194.7c5.4-5.4 8.4-12.8 8.4-20.4s-3-15-8.4-20.4"/></svg>
+  </div>
+  <div class="md-source__repository">
+    Rym28/Formation---DevOps---demarche-et-outils
+  </div>
+</a>
+    </div>
+  
+  <ul class="md-nav__list" data-md-scrollfix>
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../.." class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Accueil
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../cours/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Support de cours
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../activites/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Activités
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+    
+  
+  
+  
+    
+    
+      
+        
+          
+        
+      
+        
+      
+        
+      
+        
+      
+    
+    
+    
+      
+        
+        
+      
+      
+        
+      
+    
+    
+    <li class="md-nav__item md-nav__item--active md-nav__item--section md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_4" checked>
+        
+          
+          <div class="md-nav__link md-nav__container">
+            <a href="../" class="md-nav__link ">
+              
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Ateliers Pratiques
+  
+
+    
+  </span>
+  
+  
+
+            </a>
+            
+              
+              <label class="md-nav__link " for="__nav_4" id="__nav_4_label" tabindex="">
+                <span class="md-nav__icon md-icon"></span>
+              </label>
+            
+          </div>
+        
+        <nav class="md-nav" data-md-level="1" aria-labelledby="__nav_4_label" aria-expanded="true">
+          <label class="md-nav__title" for="__nav_4">
+            <span class="md-nav__icon md-icon"></span>
+            
+  
+    Ateliers Pratiques
+  
+
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../00-preparer-environnement/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Atelier 00 : Préparer l'environnement
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+    
+  
+  
+  
+    
+    
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+    
+    
+    
+      
+      
+        
+          
+          
+        
+      
+    
+    
+    <li class="md-nav__item md-nav__item--active md-nav__item--section md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_4_3" checked>
+        
+          
+          <label class="md-nav__link" for="__nav_4_3" id="__nav_4_3_label" tabindex="">
+            
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Jour 1
+  
+
+    
+  </span>
+  
+  
+
+            <span class="md-nav__icon md-icon"></span>
+          </label>
+        
+        <nav class="md-nav" data-md-level="2" aria-labelledby="__nav_4_3_label" aria-expanded="true">
+          <label class="md-nav__title" for="__nav_4_3">
+            <span class="md-nav__icon md-icon"></span>
+            
+  
+    Jour 1
+  
+
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../01-cloud-terraform/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Atelier 01 : Terraform
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../02-1-vagrant/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Atelier 02, partie 1 : Vagrant
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../02-2-docker-compose/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Atelier 02, partie 2 : Docker Compose
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+    
+  
+  
+  
+    <li class="md-nav__item md-nav__item--active">
+      
+      <input class="md-nav__toggle md-toggle" type="checkbox" id="__toc">
+      
+      
+        
+      
+      
+        <label class="md-nav__link md-nav__link--active" for="__toc">
+          
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Atelier 02, partie 3 : Images Docker (facultative)
+  
+
+    
+  </span>
+  
+  
+
+          <span class="md-nav__icon md-icon"></span>
+        </label>
+      
+      <a href="./" class="md-nav__link md-nav__link--active">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Atelier 02, partie 3 : Images Docker (facultative)
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+      
+        
+
+<nav class="md-nav md-nav--secondary" aria-label="Table des matières">
+  
+  
+  
+    
+  
+  
+    <label class="md-nav__title" for="__toc">
+      <span class="md-nav__icon md-icon"></span>
+      Table des matières
+    </label>
+    <ul class="md-nav__list" data-md-component="toc" data-md-scrollfix>
+      
+        <li class="md-nav__item">
+  <a href="#objectifs-pedagogiques" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Objectifs Pédagogiques :
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#contexte-metier" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Contexte Métier
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#etape-0-preparer-le-terminal-bootstrap" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Étape 0 : Préparer le terminal bootstrap
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#exercice-1-ouvrir-le-capot-de-docker" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Exercice 1 : Ouvrir le capot de Docker
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#exercice-2-ecrire-le-dockerfile-de-lapi" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Exercice 2 : Écrire le Dockerfile de l'API
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="Exercice 2 : Écrire le Dockerfile de l&#39;API">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#etape-1-comprendre-lapplication" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Étape 1 : Comprendre l'application
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#etape-2-construire-le-contre-exemple-en-une-seule-etape" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Étape 2 : Construire le contre-exemple en une seule étape
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#etape-3-ecrire-le-dockerfile-multi-stage" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Étape 3 : Écrire le Dockerfile multi-stage
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#etape-4-construire-et-comparer" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Étape 4 : Construire et comparer
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#exercice-3-le-cache-de-construction" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Exercice 3 : Le cache de construction
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#exercice-4-nommer-et-publier-limage" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Exercice 4 : Nommer et publier l'image
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="Exercice 4 : Nommer et publier l&#39;image">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#etape-1-lire-un-nom-dimage" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Étape 1 : Lire un nom d'image
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#etape-2-publier-dans-le-registre-de-lusine" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Étape 2 : Publier dans le registre de l'usine
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#a-retenir" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        À retenir
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#criteres-de-validation-checklist" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Critères de Validation (Checklist)
+      
+    </span>
+  </a>
+  
+</li>
+      
+    </ul>
+  
+</nav>
+      
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../03-usine-logicielle-ci/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Atelier 03 : Usine logicielle
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../03-bis-git-remise-a-niveau/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Atelier 03 bis : Git (facultatif)
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    
+    
+      
+        
+      
+        
+      
+        
+      
+        
+      
+    
+    
+    
+      
+      
+        
+          
+          
+        
+      
+    
+    
+    <li class="md-nav__item md-nav__item--section md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_4_4" >
+        
+          
+          <label class="md-nav__link" for="__nav_4_4" id="__nav_4_4_label" tabindex="">
+            
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Jour 2
+  
+
+    
+  </span>
+  
+  
+
+            <span class="md-nav__icon md-icon"></span>
+          </label>
+        
+        <nav class="md-nav" data-md-level="2" aria-labelledby="__nav_4_4_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_4_4">
+            <span class="md-nav__icon md-icon"></span>
+            
+  
+    Jour 2
+  
+
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../04-provisioning-ansible/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Atelier 04 : Ansible
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../05-deploiement-liquibase/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Atelier 05 : Déployer, Liquibase
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../06-logs-elk/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Atelier 06 : Journaux avec ELK
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../07-chatops-hubot/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Atelier 07 : ChatOps
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../usine/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Usine : adresses et comptes
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../glossaire/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Glossaire
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../evaluation/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Évaluation des Acquis
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+  </ul>
+</nav>
+                  </div>
+                </div>
+              </div>
+            
+            
+              
+              <div class="md-sidebar md-sidebar--secondary" data-md-component="sidebar" data-md-type="toc" >
+                <div class="md-sidebar__scrollwrap">
+                  <div class="md-sidebar__inner">
+                    
+
+<nav class="md-nav md-nav--secondary" aria-label="Table des matières">
+  
+  
+  
+    
+  
+  
+    <label class="md-nav__title" for="__toc">
+      <span class="md-nav__icon md-icon"></span>
+      Table des matières
+    </label>
+    <ul class="md-nav__list" data-md-component="toc" data-md-scrollfix>
+      
+        <li class="md-nav__item">
+  <a href="#objectifs-pedagogiques" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Objectifs Pédagogiques :
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#contexte-metier" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Contexte Métier
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#etape-0-preparer-le-terminal-bootstrap" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Étape 0 : Préparer le terminal bootstrap
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#exercice-1-ouvrir-le-capot-de-docker" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Exercice 1 : Ouvrir le capot de Docker
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#exercice-2-ecrire-le-dockerfile-de-lapi" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Exercice 2 : Écrire le Dockerfile de l'API
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="Exercice 2 : Écrire le Dockerfile de l&#39;API">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#etape-1-comprendre-lapplication" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Étape 1 : Comprendre l'application
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#etape-2-construire-le-contre-exemple-en-une-seule-etape" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Étape 2 : Construire le contre-exemple en une seule étape
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#etape-3-ecrire-le-dockerfile-multi-stage" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Étape 3 : Écrire le Dockerfile multi-stage
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#etape-4-construire-et-comparer" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Étape 4 : Construire et comparer
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#exercice-3-le-cache-de-construction" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Exercice 3 : Le cache de construction
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#exercice-4-nommer-et-publier-limage" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Exercice 4 : Nommer et publier l'image
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="Exercice 4 : Nommer et publier l&#39;image">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#etape-1-lire-un-nom-dimage" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Étape 1 : Lire un nom d'image
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#etape-2-publier-dans-le-registre-de-lusine" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Étape 2 : Publier dans le registre de l'usine
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#a-retenir" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        À retenir
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#criteres-de-validation-checklist" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Critères de Validation (Checklist)
+      
+    </span>
+  </a>
+  
+</li>
+      
+    </ul>
+  
+</nav>
+                  </div>
+                </div>
+              </div>
+            
+          
+          
+            <div class="md-content" data-md-component="content">
+              
+              <article class="md-content__inner md-typeset">
+                
+                  
+
+
+  
+  
+
+
+<h1 id="atelier-02-partie-3-facultative-construire-les-images-de-padel365">Atelier 02, partie 3 (facultative) : Construire les images de Padel365<a class="headerlink" href="#atelier-02-partie-3-facultative-construire-les-images-de-padel365" title="Permanent link">&para;</a></h1>
+<h3 id="objectifs-pedagogiques">Objectifs Pédagogiques :<a class="headerlink" href="#objectifs-pedagogiques" title="Permanent link">&para;</a></h3>
+<ul>
+<li><strong>Décrire</strong> la chaîne d'exécution de Docker (client, démon <code>dockerd</code>, <code>containerd</code>, <code>runc</code>) en l'observant sur une machine réelle.</li>
+<li><strong>Écrire</strong> le Dockerfile <strong>multi-stage</strong> de l'API à partir d'un squelette, et <strong>comparer</strong> deux images en taille, en contenu et en utilisateur d'exécution.</li>
+<li><strong>Exploiter</strong> le cache de construction en ordonnant les instructions.</li>
+<li><strong>Nommer</strong> une image selon la convention registre / espace de noms / dépôt / tag, et la <strong>publier</strong> dans le registre privé de l'usine.</li>
+</ul>
+<div class="admonition note">
+<p class="admonition-title"><strong>Prérequis et modalités</strong></p>
+<ul>
+<li><strong>Environnement :</strong> celui de l'<a href="../00-preparer-environnement/">Atelier 00</a>. Docker est installé sur <code>bootstrap</code>.</li>
+<li><strong>Créé à l'Atelier 00 :</strong> votre jeton d'accès GitLab (portées <code>read_registry</code> et <code>write_registry</code> comprises).</li>
+<li><strong>Branche de départ :</strong> <code>pratique-3.1-depart</code> : l'API n'y a pas encore de Dockerfile.</li>
+<li><strong>Accès Internet :</strong> la construction télécharge les bibliothèques Java (Maven) : comptez quelques minutes la première fois.</li>
+<li>Le libellé en gras au-dessus de chaque bloc indique le terminal : <strong>AWS CloudShell</strong> ou <strong>Terminal <code>bootstrap</code></strong>. Il précise aussi le <strong>dossier</strong> où vous placer : c'est celui qu'affiche l'invite (par exemple <code>ubuntu@bootstrap:~/padel365/infra$</code>) ; un nouveau terminal s'ouvre dans <code>~</code>.</li>
+</ul>
+</div>
+<hr />
+<h2 id="contexte-metier">Contexte Métier<a class="headerlink" href="#contexte-metier" title="Permanent link">&para;</a></h2>
+<p>L'infrastructure se recrée depuis le code (Atelier 01). Mais l'application, elle, s'installe encore à la main : Java 21 chez Léa, Java 17 sur le serveur de recette, et un bug que personne ne reproduit. Chaque nouvel environnement demande deux heures d'installation.</p>
+<p>L'équipe décide de livrer Padel365 sous forme d'<strong>images</strong> : un modèle en lecture seule qui contient le code, ses dépendances et son environnement d'exécution. La même image servira du poste du développeur à la production.</p>
+<div class="language-text highlight"><pre><span></span><code><span id="__span-0-1"><a id="__codelineno-0-1" name="__codelineno-0-1" href="#__codelineno-0-1"></a>Dockerfile ──docker build──► image ──docker push──► registre de l'usine ──docker run / Kubernetes──► conteneurs
+</span><span id="__span-0-2"><a id="__codelineno-0-2" name="__codelineno-0-2" href="#__codelineno-0-2"></a>(la recette)                (le modèle)            (stockage, distribution)                         (les instances)
+</span></code></pre></div>
+<div class="admonition tip">
+<p class="admonition-title"><strong>Mode d'emploi</strong></p>
+<ul>
+<li>Les encadrés rouges <strong>« À vous de répondre »</strong> contiennent les questions : notez vos réponses, elles sont reprises en fin d'atelier.</li>
+<li><strong>C'est vous qui écrivez</strong> le Dockerfile : un tableau vous dit ce qu'il faut obtenir, les encadrés <strong>« Indice »</strong> (repliés) vous aident par paliers. Cherchez d'abord.</li>
+<li>Pour modifier un fichier sur <code>bootstrap</code> : <code>micro fichier</code>, puis <code>Ctrl+S</code> pour enregistrer, <code>Ctrl+Q</code> pour quitter. Dans CloudShell, collez avec <code>Ctrl+Maj+V</code>.</li>
+</ul>
+</div>
+<hr />
+<h2 id="etape-0-preparer-le-terminal-bootstrap">Étape 0 : Préparer le terminal <code>bootstrap</code><a class="headerlink" href="#etape-0-preparer-le-terminal-bootstrap" title="Permanent link">&para;</a></h2>
+<p><strong>À faire :</strong> ouvrez <code>bootstrap</code>, placez-vous sur la branche de départ et constatez que l'API n'a pas encore de Dockerfile.</p>
+<p><strong>AWS CloudShell, dossier <code>~</code></strong></p>
+<div class="language-bash highlight"><pre><span></span><code><span id="__span-1-1"><a id="__codelineno-1-1" name="__codelineno-1-1" href="#__codelineno-1-1"></a><span class="c1"># Ouvre un terminal sur la machine bootstrap</span>
+</span><span id="__span-1-2"><a id="__codelineno-1-2" name="__codelineno-1-2" href="#__codelineno-1-2"></a>ssh<span class="w"> </span>bootstrap
+</span></code></pre></div>
+<p><strong>Terminal <code>bootstrap</code>, dossier <code>~</code></strong></p>
+<div class="language-bash highlight"><pre><span></span><code><span id="__span-2-1"><a id="__codelineno-2-1" name="__codelineno-2-1" href="#__codelineno-2-1"></a><span class="c1"># Prépare le terminal pour cet atelier (Padel365 à jour, sur la branche de départ)</span>
+</span><span id="__span-2-2"><a id="__codelineno-2-2" name="__codelineno-2-2" href="#__codelineno-2-2"></a>atelier<span class="w"> </span><span class="m">02</span>-3
+</span><span id="__span-2-3"><a id="__codelineno-2-3" name="__codelineno-2-3" href="#__codelineno-2-3"></a><span class="c1"># Liste le dossier de l'API (fichiers cachés compris)</span>
+</span><span id="__span-2-4"><a id="__codelineno-2-4" name="__codelineno-2-4" href="#__codelineno-2-4"></a>ls<span class="w"> </span>-a<span class="w"> </span>api
+</span></code></pre></div>
+<p>Le dossier <code>api</code> ne contient que <code>Dockerfile.simple</code>, <code>pom.xml</code> et <code>src</code> : le Dockerfile multi-stage reste à écrire.</p>
+<details class="info">
+<summary><strong>Que fait la commande <code>atelier 02-3</code> ?</strong></summary>
+<p>Elle rend l'atelier <strong>indépendant des précédents</strong> : vous pouvez le commencer même si vous n'avez pas fait les autres.</p>
+<ol>
+<li>Elle met à jour le dépôt de la formation et clone Padel365 dans <code>~/padel365</code> s'il n'y est pas encore (Git demande alors votre identifiant GitLab, puis votre <strong>jeton</strong> comme mot de passe).</li>
+<li>Elle range vos modifications en cours sans les perdre (<code>git stash list</code> pour les retrouver).</li>
+<li>Elle place le dépôt sur la branche de départ <code>pratique-3.1-depart</code>, à jour.</li>
+</ol>
+<p>Elle vous laisse dans <code>~/padel365</code>. Pour repartir de zéro, relancez-la.</p>
+</details>
+<hr />
+<h2 id="exercice-1-ouvrir-le-capot-de-docker">Exercice 1 : Ouvrir le capot de Docker<a class="headerlink" href="#exercice-1-ouvrir-le-capot-de-docker" title="Permanent link">&para;</a></h2>
+<div class="admonition abstract">
+<p class="admonition-title"><strong>Ce que vous allez comprendre</strong></p>
+<ul>
+<li><code>docker</code> n'est qu'un <strong>client</strong> : il envoie des requêtes (API REST) au démon <code>dockerd</code>, qui délègue à <code>containerd</code>, qui lance chaque conteneur avec <code>runc</code>.</li>
+<li>Un conteneur n'est pas une petite machine : c'est un <strong>processus</strong> de la machine hôte, isolé et limité.</li>
+<li>C'est <code>containerd</code> que Kubernetes utilise directement sur les nœuds du cluster : les <strong>mêmes images</strong> y fonctionnent, sans <code>dockerd</code>.</li>
+</ul>
+</div>
+<p><strong>À faire :</strong> observez le client et le serveur, puis retrouvez un conteneur en marche parmi les processus de la machine.</p>
+<p><strong>Terminal <code>bootstrap</code>, dossier <code>~/padel365</code></strong></p>
+<div class="language-bash highlight"><pre><span></span><code><span id="__span-3-1"><a id="__codelineno-3-1" name="__codelineno-3-1" href="#__codelineno-3-1"></a><span class="c1"># Deux blocs : Client (la commande docker) et Server (le démon, avec containerd et runc)</span>
+</span><span id="__span-3-2"><a id="__codelineno-3-2" name="__codelineno-3-2" href="#__codelineno-3-2"></a>docker<span class="w"> </span>version
+</span><span id="__span-3-3"><a id="__codelineno-3-3" name="__codelineno-3-3" href="#__codelineno-3-3"></a><span class="c1"># Lance un conteneur Nginx qui attend</span>
+</span><span id="__span-3-4"><a id="__codelineno-3-4" name="__codelineno-3-4" href="#__codelineno-3-4"></a>docker<span class="w"> </span>run<span class="w"> </span>-d<span class="w"> </span>--name<span class="w"> </span>capot<span class="w"> </span>nginx:1.27-alpine
+</span><span id="__span-3-5"><a id="__codelineno-3-5" name="__codelineno-3-5" href="#__codelineno-3-5"></a><span class="c1"># Les processus de bootstrap qui s'appellent nginx</span>
+</span><span id="__span-3-6"><a id="__codelineno-3-6" name="__codelineno-3-6" href="#__codelineno-3-6"></a>ps<span class="w"> </span>-e<span class="w"> </span><span class="p">|</span><span class="w"> </span>grep<span class="w"> </span>nginx
+</span><span id="__span-3-7"><a id="__codelineno-3-7" name="__codelineno-3-7" href="#__codelineno-3-7"></a><span class="c1"># Nettoie</span>
+</span><span id="__span-3-8"><a id="__codelineno-3-8" name="__codelineno-3-8" href="#__codelineno-3-8"></a>docker<span class="w"> </span>rm<span class="w"> </span>-f<span class="w"> </span>capot
+</span></code></pre></div>
+<div class="admonition question">
+<p class="admonition-title"><strong>À vous de répondre</strong></p>
+<ol>
+<li>Dans <code>docker version</code>, quels composants le bloc <code>Server</code> cite-t-il, en plus du moteur Docker ?</li>
+<li>Le serveur <code>nginx</code> tourne <strong>dans</strong> le conteneur. Apparaît-il quand même dans la liste des processus de <code>bootstrap</code> ? Qu'en concluez-vous sur ce qu'est un conteneur ?</li>
+</ol>
+</div>
+<details class="tip">
+<summary><strong>Indice : question 2</strong></summary>
+<p><code>ps -e</code> liste <strong>tous</strong> les processus de la machine, un par ligne : le numéro, le terminal (<code>?</code> : aucun), le temps de calcul, puis le nom. Comptez les lignes <code>nginx</code> : un processus principal et ses processus de travail. Relisez ensuite le bandeau de la diapo « Architecture de Docker » : « Un conteneur n'est pas une petite machine… ».</p>
+</details>
+<hr />
+<h2 id="exercice-2-ecrire-le-dockerfile-de-lapi">Exercice 2 : Écrire le Dockerfile de l'API<a class="headerlink" href="#exercice-2-ecrire-le-dockerfile-de-lapi" title="Permanent link">&para;</a></h2>
+<div class="admonition abstract">
+<p class="admonition-title"><strong>Ce que vous allez comprendre</strong></p>
+<ul>
+<li>Un Dockerfile <strong>traduit</strong> en instructions ce que l'équipe de développement fait pour construire, puis lancer l'application.</li>
+<li><strong>Construire</strong> et <strong>exécuter</strong> demandent des outils différents : le <strong>multi-stage</strong> construit dans une étape et ne livre que le résultat.</li>
+</ul>
+</div>
+<h3 id="etape-1-comprendre-lapplication">Étape 1 : Comprendre l'application<a class="headerlink" href="#etape-1-comprendre-lapplication" title="Permanent link">&para;</a></h3>
+<p>Pas besoin de savoir programmer en Java : voici ce qu'il faut savoir de l'API pour la mettre en conteneur.</p>
+<div class="admonition info">
+<p class="admonition-title"><strong>Fiche de l'application : API Padel365</strong></p>
+<div class="language-text highlight"><pre><span></span><code><span id="__span-4-1"><a id="__codelineno-4-1" name="__codelineno-4-1" href="#__codelineno-4-1"></a> CE QUE L'ÉQUIPE ÉCRIT          CE QUI LE FABRIQUE         CE QUI EST LIVRÉ          CE QUI LE FAIT TOURNER
+</span><span id="__span-4-2"><a id="__codelineno-4-2" name="__codelineno-4-2" href="#__codelineno-4-2"></a> code source (.java)  ───────►  Maven + JDK      ───────►  padel365-api.jar  ──────► JRE  (java -jar …)
+</span><span id="__span-4-3"><a id="__codelineno-4-3" name="__codelineno-4-3" href="#__codelineno-4-3"></a> + pom.xml                      télécharge les             un seul fichier           l'API écoute
+</span><span id="__span-4-4"><a id="__codelineno-4-4" name="__codelineno-4-4" href="#__codelineno-4-4"></a>   (liste des bibliothèques)    bibliothèques, compile     qui contient tout         sur le port 8080
+</span></code></pre></div>
+<table>
+<thead>
+<tr>
+<th style="text-align: left;">Question</th>
+<th style="text-align: left;">Réponse de l'équipe de développement</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td style="text-align: left;">Pour <strong>construire</strong></td>
+<td style="text-align: left;">Java 21 (JDK) et Maven 3.9 : image <code>maven:3.9-eclipse-temurin-21</code></td>
+</tr>
+<tr>
+<td style="text-align: left;">Commande de construction, dans le dossier <code>api</code></td>
+<td style="text-align: left;"><code>mvn -B -q package -DskipTests</code></td>
+</tr>
+<tr>
+<td style="text-align: left;">Fichier produit</td>
+<td style="text-align: left;"><code>target/padel365-api.jar</code></td>
+</tr>
+<tr>
+<td style="text-align: left;">Pour <strong>exécuter</strong></td>
+<td style="text-align: left;">un JRE Java 21 suffit : image <code>eclipse-temurin:21-jre-alpine</code></td>
+</tr>
+<tr>
+<td style="text-align: left;">Commande de lancement</td>
+<td style="text-align: left;"><code>java -jar padel365-api.jar</code></td>
+</tr>
+<tr>
+<td style="text-align: left;">Port d'écoute</td>
+<td style="text-align: left;"><code>8080</code></td>
+</tr>
+</tbody>
+</table>
+<p>En une image : <strong>Maven et le JDK sont la cuisine, le JAR est le plat, le JRE est le micro-ondes.</strong> On ne livre au client que le plat et le micro-ondes.</p>
+</div>
+<h3 id="etape-2-construire-le-contre-exemple-en-une-seule-etape">Étape 2 : Construire le contre-exemple en une seule étape<a class="headerlink" href="#etape-2-construire-le-contre-exemple-en-une-seule-etape" title="Permanent link">&para;</a></h3>
+<p>L'équipe a déjà écrit <code>api/Dockerfile.simple</code>, en <strong>une seule étape</strong> : il construit et lance l'application dans la même image.</p>
+<p><strong>À faire :</strong> affichez-le, puis construisez-le. La construction prend deux à trois minutes : répondez aux questions ci-dessous pendant qu'elle défile.</p>
+<p><strong>Terminal <code>bootstrap</code>, dossier <code>~/padel365</code></strong></p>
+<div class="language-bash highlight"><pre><span></span><code><span id="__span-5-1"><a id="__codelineno-5-1" name="__codelineno-5-1" href="#__codelineno-5-1"></a><span class="c1"># Affiche le Dockerfile en une seule étape</span>
+</span><span id="__span-5-2"><a id="__codelineno-5-2" name="__codelineno-5-2" href="#__codelineno-5-2"></a>cat<span class="w"> </span>api/Dockerfile.simple
+</span><span id="__span-5-3"><a id="__codelineno-5-3" name="__codelineno-5-3" href="#__codelineno-5-3"></a><span class="c1"># Construit l'image padel365/api:simple</span>
+</span><span id="__span-5-4"><a id="__codelineno-5-4" name="__codelineno-5-4" href="#__codelineno-5-4"></a><span class="c1">#   -f : le Dockerfile à utiliser ; -t : le nom de l'image ; api : le dossier du code, que Docker lit pour construire (le « contexte »)</span>
+</span><span id="__span-5-5"><a id="__codelineno-5-5" name="__codelineno-5-5" href="#__codelineno-5-5"></a>docker<span class="w"> </span>build<span class="w"> </span>-f<span class="w"> </span>api/Dockerfile.simple<span class="w"> </span>-t<span class="w"> </span>padel365/api:simple<span class="w"> </span>api
+</span></code></pre></div>
+<p>Résultat attendu : la dernière ligne indique <code>naming to docker.io/padel365/api:simple</code> ; le terminal vous rend la main.</p>
+<div class="admonition question">
+<p class="admonition-title"><strong>À vous de répondre</strong></p>
+<ol>
+<li>Quelle différence entre <code>RUN</code> et <code>CMD</code> : quand chacune s'exécute-t-elle ?</li>
+<li>Quelles lignes de <code>Dockerfile.simple</code> ne servent qu'à <strong>construire</strong> ? Seront-elles utiles en production ?</li>
+</ol>
+</div>
+<h3 id="etape-3-ecrire-le-dockerfile-multi-stage">Étape 3 : Écrire le Dockerfile multi-stage<a class="headerlink" href="#etape-3-ecrire-le-dockerfile-multi-stage" title="Permanent link">&para;</a></h3>
+<p><strong>À faire :</strong> ouvrez <code>api/.dockerignore</code>, fourni avec la branche (<code>micro api/.dockerignore</code>, puis <code>Ctrl+Q</code>). Retrouvez les lignes qui excluent du contexte de construction : le dossier <code>target</code>, les métadonnées Git (<code>.git</code>), le fichier de secrets <code>.env</code>, et tous les Dockerfile du dossier.</p>
+<details class="tip">
+<summary><strong>Indice : les motifs</strong></summary>
+<p>Un motif par ligne, comme dans un <code>.gitignore</code> : un nom (<code>.env</code>), un dossier, ou un joker <code>*</code> (<code>Dockerfile*</code>). Les lignes <code>.idea</code>, <code>*.iml</code> et <code>.vscode</code> écartent les fichiers des éditeurs.</p>
+</details>
+<p><strong>À faire :</strong> créez <code>api/Dockerfile</code> (<code>micro api/Dockerfile</code>), collez-y le squelette ci-dessous, puis remplacez chaque <code>???</code> et chaque ligne <code># À ÉCRIRE</code> par <strong>une instruction</strong> Docker.</p>
+<div class="language-dockerfile highlight"><pre><span></span><code><span id="__span-6-1"><a id="__codelineno-6-1" name="__codelineno-6-1" href="#__codelineno-6-1"></a><span class="c"># --- Étape 1 : construction (la cuisine : Maven + JDK) ---</span>
+</span><span id="__span-6-2"><a id="__codelineno-6-2" name="__codelineno-6-2" href="#__codelineno-6-2"></a><span class="k">FROM</span><span class="w"> </span><span class="s">???</span><span class="w"> </span><span class="k">AS</span><span class="w"> </span><span class="s">build</span>
+</span><span id="__span-6-3"><a id="__codelineno-6-3" name="__codelineno-6-3" href="#__codelineno-6-3"></a><span class="k">WORKDIR</span><span class="w"> </span><span class="s">/src</span>
+</span><span id="__span-6-4"><a id="__codelineno-6-4" name="__codelineno-6-4" href="#__codelineno-6-4"></a><span class="k">COPY</span><span class="w"> </span>pom.xml<span class="w"> </span>.
+</span><span id="__span-6-5"><a id="__codelineno-6-5" name="__codelineno-6-5" href="#__codelineno-6-5"></a><span class="k">RUN</span><span class="w"> </span>mvn<span class="w"> </span>-B<span class="w"> </span>-q<span class="w"> </span>dependency:go-offline
+</span><span id="__span-6-6"><a id="__codelineno-6-6" name="__codelineno-6-6" href="#__codelineno-6-6"></a><span class="k">COPY</span><span class="w"> </span>src<span class="w"> </span>./src
+</span><span id="__span-6-7"><a id="__codelineno-6-7" name="__codelineno-6-7" href="#__codelineno-6-7"></a><span class="k">RUN</span><span class="w"> </span>mvn<span class="w"> </span>-B<span class="w"> </span>-q<span class="w"> </span>package<span class="w"> </span>-DskipTests
+</span><span id="__span-6-8"><a id="__codelineno-6-8" name="__codelineno-6-8" href="#__codelineno-6-8"></a>
+</span><span id="__span-6-9"><a id="__codelineno-6-9" name="__codelineno-6-9" href="#__codelineno-6-9"></a><span class="c"># --- Étape 2 : exécution (le plat : JRE + JAR, utilisateur non root) ---</span>
+</span><span id="__span-6-10"><a id="__codelineno-6-10" name="__codelineno-6-10" href="#__codelineno-6-10"></a><span class="k">FROM</span><span class="w"> </span><span class="s">???</span>
+</span><span id="__span-6-11"><a id="__codelineno-6-11" name="__codelineno-6-11" href="#__codelineno-6-11"></a><span class="k">WORKDIR</span><span class="w"> </span><span class="s">/app</span>
+</span><span id="__span-6-12"><a id="__codelineno-6-12" name="__codelineno-6-12" href="#__codelineno-6-12"></a><span class="k">RUN</span><span class="w"> </span>addgroup<span class="w"> </span>-S<span class="w"> </span>-g<span class="w"> </span><span class="m">10001</span><span class="w"> </span>app<span class="w"> </span><span class="o">&amp;&amp;</span><span class="w"> </span>adduser<span class="w"> </span>-S<span class="w"> </span>-u<span class="w"> </span><span class="m">10001</span><span class="w"> </span>-G<span class="w"> </span>app<span class="w"> </span>app
+</span><span id="__span-6-13"><a id="__codelineno-6-13" name="__codelineno-6-13" href="#__codelineno-6-13"></a><span class="c"># À ÉCRIRE : copier le JAR fabriqué par l'étape « build » dans l'image, sous le nom app.jar</span>
+</span><span id="__span-6-14"><a id="__codelineno-6-14" name="__codelineno-6-14" href="#__codelineno-6-14"></a><span class="c"># À ÉCRIRE : faire tourner la suite sous l'utilisateur d'UID 10001</span>
+</span><span id="__span-6-15"><a id="__codelineno-6-15" name="__codelineno-6-15" href="#__codelineno-6-15"></a><span class="c"># À ÉCRIRE : documenter le port d'écoute de l'application</span>
+</span><span id="__span-6-16"><a id="__codelineno-6-16" name="__codelineno-6-16" href="#__codelineno-6-16"></a><span class="k">HEALTHCHECK</span><span class="w"> </span>--interval<span class="o">=</span>30s<span class="w"> </span>--timeout<span class="o">=</span>3s<span class="w"> </span><span class="k">CMD</span><span class="w"> </span>wget<span class="w"> </span>-qO-<span class="w"> </span>http://127.0.0.1:8080/actuator/health<span class="w"> </span><span class="o">||</span><span class="w"> </span><span class="nb">exit</span><span class="w"> </span><span class="m">1</span>
+</span><span id="__span-6-17"><a id="__codelineno-6-17" name="__codelineno-6-17" href="#__codelineno-6-17"></a><span class="k">ENTRYPOINT</span><span class="w"> </span><span class="p">[</span><span class="s2">"java"</span><span class="p">,</span><span class="w"> </span><span class="s2">"-XX:MaxRAMPercentage=75"</span><span class="p">,</span><span class="w"> </span><span class="s2">"-jar"</span><span class="p">,</span><span class="w"> </span><span class="s2">"app.jar"</span><span class="p">]</span>
+</span></code></pre></div>
+<table>
+<thead>
+<tr>
+<th style="text-align: left;">À compléter</th>
+<th style="text-align: left;">Où trouver la réponse</th>
+<th style="text-align: left;">La ligne a cette forme</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td style="text-align: left;"><code>FROM ???</code> de la construction</td>
+<td style="text-align: left;">la même image que <code>Dockerfile.simple</code> (sa première ligne), et la fiche, ligne « Pour construire »</td>
+<td style="text-align: left;"><code>FROM &lt;image&gt; AS build</code></td>
+</tr>
+<tr>
+<td style="text-align: left;"><code>FROM ???</code> de l'exécution</td>
+<td style="text-align: left;">la fiche dit « un JRE suffit » : <code>eclipse-temurin:21-jre-alpine</code> (JRE Java 21 seul, sur Alpine Linux, une base légère)</td>
+<td style="text-align: left;"><code>FROM &lt;image&gt;</code></td>
+</tr>
+<tr>
+<td style="text-align: left;">Copier le JAR</td>
+<td style="text-align: left;">la fiche donne le fichier produit ; l'étape <code>build</code> travaille dans <code>/src</code> : le JAR y est donc à <code>/src/target/padel365-api.jar</code></td>
+<td style="text-align: left;"><code>COPY --from=build &lt;chemin du JAR&gt; app.jar</code></td>
+</tr>
+<tr>
+<td style="text-align: left;">Changer d'utilisateur</td>
+<td style="text-align: left;">l'UID est sur la ligne <code>addgroup … adduser</code> (le nombre après <code>-u</code>)</td>
+<td style="text-align: left;"><code>USER &lt;UID&gt;</code></td>
+</tr>
+<tr>
+<td style="text-align: left;">Documenter le port</td>
+<td style="text-align: left;">la fiche, ligne « Port d'écoute » ; <code>Dockerfile.simple</code> le fait déjà</td>
+<td style="text-align: left;"><code>EXPOSE &lt;port&gt;</code></td>
+</tr>
+</tbody>
+</table>
+<details class="tip">
+<summary><strong>Indice : copier depuis une autre étape</strong></summary>
+<p><code>COPY --from=&lt;nom de l'étape&gt; &lt;chemin dans l'étape&gt; &lt;nom dans l'image&gt;</code>. Le nom de l'étape est celui écrit après <code>AS</code> : ici <code>build</code>. Le dernier mot, <code>app.jar</code>, est le nom que lit la ligne <code>ENTRYPOINT</code>.</p>
+</details>
+<details class="tip">
+<summary><strong>Indice : changer d'utilisateur</strong></summary>
+<p><code>USER</code> suivi de l'UID, un nombre et non le nom <code>app</code> : Kubernetes pourra ainsi vérifier que le conteneur ne tourne pas en root. Toutes les lignes qui suivent <code>USER</code>, et le conteneur lui-même, tournent sous cet utilisateur.</p>
+</details>
+<details class="tip">
+<summary><strong>Indice : à quoi servent les lignes déjà écrites ?</strong></summary>
+<ul>
+<li><code>COPY pom.xml .</code> puis <code>dependency:go-offline</code>, <strong>avant</strong> <code>COPY src</code> : les bibliothèques sont téléchargées dans une couche à part, gardée en cache tant que <code>pom.xml</code> ne change pas. Vous le vérifierez à l'exercice 3.</li>
+<li><code>addgroup … adduser …</code> crée l'utilisateur <code>app</code>, d'UID <code>10001</code>.</li>
+<li><code>HEALTHCHECK</code> demande toutes les 30 secondes à l'API si elle va bien : Docker, puis Compose, affichent alors <code>healthy</code>. L'adresse est <code>127.0.0.1</code> et non <code>localhost</code> : dans une image Alpine, <code>localhost</code> peut désigner l'adresse IPv6 <code>::1</code>, sur laquelle le serveur n'écoute pas.</li>
+<li><code>-XX:MaxRAMPercentage=75</code> limite Java à 75 % de la mémoire donnée au conteneur.</li>
+</ul>
+</details>
+<details class="tip">
+<summary><strong>Réponse : les cinq lignes (en dernier recours)</strong></summary>
+<div class="language-dockerfile highlight"><pre><span></span><code><span id="__span-7-1"><a id="__codelineno-7-1" name="__codelineno-7-1" href="#__codelineno-7-1"></a><span class="k">FROM</span><span class="w"> </span><span class="s">maven:3.9-eclipse-temurin-21</span><span class="w"> </span><span class="k">AS</span><span class="w"> </span><span class="s">build</span>
+</span><span id="__span-7-2"><a id="__codelineno-7-2" name="__codelineno-7-2" href="#__codelineno-7-2"></a><span class="k">FROM</span><span class="w"> </span><span class="s">eclipse-temurin:21-jre-alpine</span>
+</span><span id="__span-7-3"><a id="__codelineno-7-3" name="__codelineno-7-3" href="#__codelineno-7-3"></a><span class="k">COPY</span><span class="w"> </span>--from<span class="o">=</span>build<span class="w"> </span>/src/target/padel365-api.jar<span class="w"> </span>app.jar
+</span><span id="__span-7-4"><a id="__codelineno-7-4" name="__codelineno-7-4" href="#__codelineno-7-4"></a><span class="k">USER</span><span class="w"> </span><span class="s">10001</span>
+</span><span id="__span-7-5"><a id="__codelineno-7-5" name="__codelineno-7-5" href="#__codelineno-7-5"></a><span class="k">EXPOSE</span><span class="w"> </span><span class="s">8080</span>
+</span></code></pre></div>
+</details>
+<h3 id="etape-4-construire-et-comparer">Étape 4 : Construire et comparer<a class="headerlink" href="#etape-4-construire-et-comparer" title="Permanent link">&para;</a></h3>
+<p><strong>À faire :</strong> construisez votre Dockerfile sous le nom <code>padel365/api:dev</code>, (commande de l'étape 2, sans <code>-f</code>). Si la construction échoue, le message indique la ligne en cause : corrigez, puis relancez.</p>
+<p><strong>À faire :</strong> comparez les deux images.</p>
+<p><strong>Terminal <code>bootstrap</code>, dossier <code>~/padel365</code></strong></p>
+<div class="language-bash highlight"><pre><span></span><code><span id="__span-8-1"><a id="__codelineno-8-1" name="__codelineno-8-1" href="#__codelineno-8-1"></a><span class="c1"># Liste les images du dépôt padel365/api, avec leur taille</span>
+</span><span id="__span-8-2"><a id="__codelineno-8-2" name="__codelineno-8-2" href="#__codelineno-8-2"></a>docker<span class="w"> </span>images<span class="w"> </span>padel365/api
+</span><span id="__span-8-3"><a id="__codelineno-8-3" name="__codelineno-8-3" href="#__codelineno-8-3"></a><span class="c1"># L'utilisateur prévu par l'image simple : aucune ligne affichée = aucun utilisateur prévu = root, l'administrateur</span>
+</span><span id="__span-8-4"><a id="__codelineno-8-4" name="__codelineno-8-4" href="#__codelineno-8-4"></a>docker<span class="w"> </span>inspect<span class="w"> </span>padel365/api:simple<span class="w"> </span><span class="p">|</span><span class="w"> </span>grep<span class="w"> </span>User
+</span><span id="__span-8-5"><a id="__codelineno-8-5" name="__codelineno-8-5" href="#__codelineno-8-5"></a><span class="c1"># L'utilisateur prévu par l'image dev</span>
+</span><span id="__span-8-6"><a id="__codelineno-8-6" name="__codelineno-8-6" href="#__codelineno-8-6"></a>docker<span class="w"> </span>inspect<span class="w"> </span>padel365/api:dev<span class="w"> </span><span class="p">|</span><span class="w"> </span>grep<span class="w"> </span>User
+</span><span id="__span-8-7"><a id="__codelineno-8-7" name="__codelineno-8-7" href="#__codelineno-8-7"></a><span class="c1"># Les couches de l'image dev, avec la taille de chacune</span>
+</span><span id="__span-8-8"><a id="__codelineno-8-8" name="__codelineno-8-8" href="#__codelineno-8-8"></a>docker<span class="w"> </span><span class="nb">history</span><span class="w"> </span>padel365/api:dev
+</span></code></pre></div>
+<details class="example">
+<summary><strong>Résultat attendu</strong></summary>
+<div class="language-text highlight"><pre><span></span><code><span id="__span-9-1"><a id="__codelineno-9-1" name="__codelineno-9-1" href="#__codelineno-9-1"></a>REPOSITORY     TAG      SIZE
+</span><span id="__span-9-2"><a id="__codelineno-9-2" name="__codelineno-9-2" href="#__codelineno-9-2"></a>padel365/api   dev      ≈ 400MB
+</span><span id="__span-9-3"><a id="__codelineno-9-3" name="__codelineno-9-3" href="#__codelineno-9-3"></a>padel365/api   simple   ≈ 1.1GB
+</span><span id="__span-9-4"><a id="__codelineno-9-4" name="__codelineno-9-4" href="#__codelineno-9-4"></a>
+</span><span id="__span-9-5"><a id="__codelineno-9-5" name="__codelineno-9-5" href="#__codelineno-9-5"></a>            "User": "10001",
+</span></code></pre></div>
+<p>La commande sur <code>simple</code> n'affiche rien : l'image ne prévoit aucun utilisateur, le programme tourne en root. Celle sur <code>dev</code> affiche <code>10001</code>.</p>
+<p><code>docker history</code> ne montre ni Maven ni les sources : seulement le JRE, l'utilisateur <code>app</code> et <code>app.jar</code>.</p>
+</details>
+<div class="admonition question">
+<p class="admonition-title"><strong>À vous de répondre</strong></p>
+<ol>
+<li>Quel rapport de taille entre les deux images ? Qu'est-ce que le multi-stage a laissé dans la « cuisine » ?</li>
+<li>Sous quel utilisateur tourne chaque image ? Pourquoi est-ce important si l'application est compromise ?</li>
+</ol>
+</div>
+<hr />
+<h2 id="exercice-3-le-cache-de-construction">Exercice 3 : Le cache de construction<a class="headerlink" href="#exercice-3-le-cache-de-construction" title="Permanent link">&para;</a></h2>
+<div class="admonition abstract">
+<p class="admonition-title"><strong>Ce que vous allez comprendre</strong></p>
+<ul>
+<li>Chaque instruction produit une <strong>couche</strong> ; Docker réutilise une couche (<code>CACHED</code>) tant que rien de ce qui la précède n'a changé.</li>
+<li>L'<strong>ordre</strong> du Dockerfile décide de la vitesse des constructions suivantes : ce qui change rarement d'abord.</li>
+</ul>
+</div>
+<p><strong>À faire :</strong> modifiez une ligne de code Java sans toucher au <code>pom.xml</code>, puis reconstruisez en affichant le détail des étapes.</p>
+<p><strong>Terminal <code>bootstrap</code>, dossier <code>~/padel365</code></strong></p>
+<div class="language-bash highlight"><pre><span></span><code><span id="__span-10-1"><a id="__codelineno-10-1" name="__codelineno-10-1" href="#__codelineno-10-1"></a><span class="c1"># Modifiez un commentaire du code Java : « quelle version tourne » devient « quelle version de Padel365 tourne » (Ctrl+S, Ctrl+Q)</span>
+</span><span id="__span-10-2"><a id="__codelineno-10-2" name="__codelineno-10-2" href="#__codelineno-10-2"></a>micro<span class="w"> </span>api/src/main/java/fr/padel365/version/VersionController.java
+</span><span id="__span-10-3"><a id="__codelineno-10-3" name="__codelineno-10-3" href="#__codelineno-10-3"></a><span class="c1"># Reconstruit l'image (-t : son nom ; api : le dossier du code, le « contexte »)</span>
+</span><span id="__span-10-4"><a id="__codelineno-10-4" name="__codelineno-10-4" href="#__codelineno-10-4"></a><span class="c1"># Repérez les étapes marquées CACHED ; la ligne [+] Building …s, en haut, donne la durée totale</span>
+</span><span id="__span-10-5"><a id="__codelineno-10-5" name="__codelineno-10-5" href="#__codelineno-10-5"></a>docker<span class="w"> </span>build<span class="w"> </span>-t<span class="w"> </span>padel365/api:dev<span class="w"> </span>api
+</span></code></pre></div>
+<details class="example">
+<summary><strong>Résultat attendu</strong></summary>
+<p><code>WORKDIR /src</code>, <code>COPY pom.xml .</code> et <code>RUN mvn -B -q dependency:go-offline</code> sont <code>CACHED</code> ; <code>COPY src ./src</code> et <code>RUN mvn -B -q package</code> sont rejouées. La ligne <code>[+] Building …s</code> affiche une fraction du temps de la première construction.</p>
+</details>
+<div class="admonition question">
+<p class="admonition-title"><strong>À vous de répondre</strong></p>
+<ol>
+<li>Pourquoi <code>COPY src ./src</code> est-elle rejouée, et pas <code>dependency:go-offline</code> ?</li>
+</ol>
+</div>
+<hr />
+<h2 id="exercice-4-nommer-et-publier-limage">Exercice 4 : Nommer et publier l'image<a class="headerlink" href="#exercice-4-nommer-et-publier-limage" title="Permanent link">&para;</a></h2>
+<div class="admonition abstract">
+<p class="admonition-title"><strong>Ce que vous allez comprendre</strong></p>
+<ul>
+<li>Le nom complet d'une image dit <strong>où</strong> elle est rangée : <code>registre/espace-de-noms/dépôt:tag</code>. Sans registre, c'est Docker Hub qui est sous-entendu.</li>
+<li>Un registre privé exige une <strong>authentification</strong> ; un tag est une étiquette <strong>mobile</strong>, un <em>digest</em> (<code>sha256:…</code>) est l'empreinte <strong>immuable</strong> du contenu.</li>
+</ul>
+</div>
+<h3 id="etape-1-lire-un-nom-dimage">Étape 1 : Lire un nom d'image<a class="headerlink" href="#etape-1-lire-un-nom-dimage" title="Permanent link">&para;</a></h3>
+<p><strong>À faire :</strong> affichez le nom complet, tel que Docker le comprend, d'une image dont vous n'avez donné que le nom court.</p>
+<p><strong>Terminal <code>bootstrap</code>, dossier <code>~/padel365</code></strong></p>
+<div class="language-bash highlight"><pre><span></span><code><span id="__span-11-1"><a id="__codelineno-11-1" name="__codelineno-11-1" href="#__codelineno-11-1"></a><span class="c1"># Redemande l'image nginx de l'exercice 1 : déjà là, rien n'est téléchargé,</span>
+</span><span id="__span-11-2"><a id="__codelineno-11-2" name="__codelineno-11-2" href="#__codelineno-11-2"></a><span class="c1"># mais Docker affiche son empreinte (ligne Digest) et son nom complet (dernière ligne)</span>
+</span><span id="__span-11-3"><a id="__codelineno-11-3" name="__codelineno-11-3" href="#__codelineno-11-3"></a>docker<span class="w"> </span>pull<span class="w"> </span>nginx:1.27-alpine
+</span></code></pre></div>
+<details class="example">
+<summary><strong>Résultat attendu</strong></summary>
+<div class="language-text highlight"><pre><span></span><code><span id="__span-12-1"><a id="__codelineno-12-1" name="__codelineno-12-1" href="#__codelineno-12-1"></a>1.27-alpine: Pulling from library/nginx
+</span><span id="__span-12-2"><a id="__codelineno-12-2" name="__codelineno-12-2" href="#__codelineno-12-2"></a>Digest: sha256:…
+</span><span id="__span-12-3"><a id="__codelineno-12-3" name="__codelineno-12-3" href="#__codelineno-12-3"></a>Status: Image is up to date for nginx:1.27-alpine
+</span><span id="__span-12-4"><a id="__codelineno-12-4" name="__codelineno-12-4" href="#__codelineno-12-4"></a>docker.io/library/nginx:1.27-alpine
+</span></code></pre></div>
+</details>
+<div class="admonition question">
+<p class="admonition-title"><strong>À vous de répondre</strong></p>
+<ol>
+<li>Dans la dernière ligne, <code>docker.io/library/nginx:1.27-alpine</code>, quels sont le registre, l'espace de noms, le dépôt et le tag ? Pourquoi n'avez-vous rien écrit de tout cela ?</li>
+<li>Dans le tag <code>1.27-alpine</code>, que désigne <code>1.27</code> ? Et <code>alpine</code> (revoyez le tableau du Dockerfile, exercice 2) ?</li>
+</ol>
+</div>
+<details class="tip">
+<summary><strong>Indice : questions 1 et 2</strong></summary>
+<ul>
+<li>Question 1 : un nom complet se lit <code>registre/espace-de-noms/dépôt</code>. Quand on n'écrit que <code>nginx</code>, Docker complète avec ses valeurs par défaut : le registre <code>docker.io</code> et l'espace <code>library</code>.</li>
+<li>Question 2 : <code>1.27</code> est la version de nginx ; <code>alpine</code>, la petite distribution Linux qui sert de base à l'image.</li>
+</ul>
+</details>
+<h3 id="etape-2-publier-dans-le-registre-de-lusine">Étape 2 : Publier dans le registre de l'usine<a class="headerlink" href="#etape-2-publier-dans-le-registre-de-lusine" title="Permanent link">&para;</a></h3>
+<p><strong>À faire :</strong> connectez-vous au registre, donnez à votre image son nom dans le registre avec votre prénom comme tag, puis publiez-la.</p>
+<p><strong>Terminal <code>bootstrap</code>, dossier <code>~/padel365</code></strong></p>
+<div class="language-bash highlight"><pre><span></span><code><span id="__span-13-1"><a id="__codelineno-13-1" name="__codelineno-13-1" href="#__codelineno-13-1"></a><span class="c1"># Se connecte au registre de l'usine (identifiant GitLab, puis jeton comme mot de passe)</span>
+</span><span id="__span-13-2"><a id="__codelineno-13-2" name="__codelineno-13-2" href="#__codelineno-13-2"></a>docker<span class="w"> </span>login<span class="w"> </span><span class="nv">$REGISTRE</span>
+</span><span id="__span-13-3"><a id="__codelineno-13-3" name="__codelineno-13-3" href="#__codelineno-13-3"></a><span class="c1"># Donne à l'image son nom dans le registre : &lt;registre&gt;/&lt;groupe&gt;/&lt;projet&gt;/&lt;image&gt;:&lt;tag&gt;</span>
+</span><span id="__span-13-4"><a id="__codelineno-13-4" name="__codelineno-13-4" href="#__codelineno-13-4"></a>docker<span class="w"> </span>tag<span class="w"> </span>padel365/api:dev<span class="w"> </span><span class="nv">$REGISTRE</span>/padel365/padel365/api:&lt;prenom&gt;
+</span><span id="__span-13-5"><a id="__codelineno-13-5" name="__codelineno-13-5" href="#__codelineno-13-5"></a><span class="c1"># Envoie l'image : seules les couches absentes du registre sont transférées</span>
+</span><span id="__span-13-6"><a id="__codelineno-13-6" name="__codelineno-13-6" href="#__codelineno-13-6"></a>docker<span class="w"> </span>push<span class="w"> </span><span class="nv">$REGISTRE</span>/padel365/padel365/api:&lt;prenom&gt;
+</span></code></pre></div>
+<p><strong>À faire :</strong> dans GitLab, ouvrez le projet <code>padel365/padel365</code> → <strong>Deploy</strong> → <strong>Container Registry</strong> → <code>api</code> et retrouvez votre tag.</p>
+<p><img alt="Registre GitLab, dépôt api : le tag lea publié par une stagiaire, à côté des tags 1.4.0 et 1.4.1 et des tags de commit publiés par la CI" src="../img/atelier03-gitlab-registre-tag.png" /></p>
+<div class="admonition question">
+<p class="admonition-title"><strong>À vous de répondre</strong></p>
+<ol>
+<li>Plusieurs lignes de <code>docker push</code> affichent <code>Layer already exists</code>. Pourquoi ? Qu'est-ce que cela économise ?</li>
+<li>Pourquoi ne publie-t-on jamais une image de production sous le tag <code>latest</code> ?</li>
+<li>Docker a enregistré votre jeton dans <code>~/.docker/config.json</code> (<code>cat ~/.docker/config.json</code>). Est-il chiffré ? Quelle précaution en tirer sur un poste partagé ?</li>
+</ol>
+</div>
+<details class="tip">
+<summary><strong>Pour aller plus loin : analyser les vulnérabilités de l'image</strong></summary>
+<p>Trivy, installé sur <code>bootstrap</code>, compare les paquets d'une image à une base de vulnérabilités connues (CVE).</p>
+<div class="language-bash highlight"><pre><span></span><code><span id="__span-14-1"><a id="__codelineno-14-1" name="__codelineno-14-1" href="#__codelineno-14-1"></a><span class="c1"># Nombre de vulnérabilités hautes et critiques des paquets du système de chaque image (la première exécution télécharge la base)</span>
+</span><span id="__span-14-2"><a id="__codelineno-14-2" name="__codelineno-14-2" href="#__codelineno-14-2"></a>trivy<span class="w"> </span>image<span class="w"> </span>--severity<span class="w"> </span>HIGH,CRITICAL<span class="w"> </span>--quiet<span class="w"> </span>--pkg-types<span class="w"> </span>os<span class="w"> </span>--table-mode<span class="w"> </span>summary<span class="w"> </span>padel365/api:simple
+</span><span id="__span-14-3"><a id="__codelineno-14-3" name="__codelineno-14-3" href="#__codelineno-14-3"></a>trivy<span class="w"> </span>image<span class="w"> </span>--severity<span class="w"> </span>HIGH,CRITICAL<span class="w"> </span>--quiet<span class="w"> </span>--pkg-types<span class="w"> </span>os<span class="w"> </span>--table-mode<span class="w"> </span>summary<span class="w"> </span>padel365/api:dev
+</span></code></pre></div>
+<p>Comparez la colonne <code>Vulnerabilities</code> : moins de paquets, moins de vulnérabilités. Dans une chaîne CI, ce scan bloque la publication d'une image dangereuse.</p>
+</details>
+<hr />
+<h2 id="a-retenir">À retenir<a class="headerlink" href="#a-retenir" title="Permanent link">&para;</a></h2>
+<ul>
+<li><code>docker</code> est un client ; le démon <code>dockerd</code> délègue à <strong>containerd</strong>, qui lance chaque conteneur avec <strong>runc</strong> (standard <strong>OCI</strong>). Kubernetes parle directement à containerd : les mêmes images y tournent.</li>
+<li>Un Dockerfile <strong>multi-stage</strong> construit dans une étape et ne livre que le résultat : une image trois fois plus petite, sans outils de construction, sous un utilisateur <strong>non root</strong>.</li>
+<li>L'<strong>ordre</strong> des instructions fait le cache : les dépendances d'abord, le code ensuite.</li>
+<li>Le nom d'une image dit où elle est rangée (<code>registre/espace/dépôt:tag</code>) ; un tag est mobile, un <strong>digest</strong> est immuable ; jamais de <code>latest</code> en production.</li>
+<li>Un registre privé exige une authentification ; <code>docker push</code> ne transfère que les couches manquantes.</li>
+</ul>
+<p>L'API est maintenant une image : le même livrable, du poste de développement à la production.</p>
+<hr />
+<h2 id="criteres-de-validation-checklist">Critères de Validation (Checklist)<a class="headerlink" href="#criteres-de-validation-checklist" title="Permanent link">&para;</a></h2>
+<ul class="task-list">
+<li class="task-list-item"><label class="task-list-control"><input type="checkbox" disabled/><span class="task-list-indicator"></span></label> Vous savez nommer les composants de la chaîne <code>docker</code> → <code>dockerd</code> → <code>containerd</code> → <code>runc</code>, et dire lequel Kubernetes utilise.</li>
+<li class="task-list-item"><label class="task-list-control"><input type="checkbox" disabled/><span class="task-list-indicator"></span></label> <code>docker images padel365/api</code> montre l'image <code>dev</code> nettement plus petite que l'image <code>simple</code>.</li>
+<li class="task-list-item"><label class="task-list-control"><input type="checkbox" disabled/><span class="task-list-indicator"></span></label> <code>docker inspect padel365/api:dev | grep User</code> affiche <code>"User": "10001"</code>.</li>
+<li class="task-list-item"><label class="task-list-control"><input type="checkbox" disabled/><span class="task-list-indicator"></span></label> La reconstruction après modification du seul code Java montre <code>dependency:go-offline</code> en <code>CACHED</code>.</li>
+<li class="task-list-item"><label class="task-list-control"><input type="checkbox" disabled/><span class="task-list-indicator"></span></label> Votre image <code>api:&lt;prenom&gt;</code> apparaît dans le Container Registry du projet <code>padel365/padel365</code>.</li>
+</ul>
+<hr />
+<p>👉 Rendez-vous à l'<a href="../03-usine-logicielle-ci/">Atelier 03 : L'usine logicielle teste, construit et analyse</a>.</p>
+
+
+
+
+
+
+
+
+
+
+
+
+                
+              </article>
+            </div>
+          
+          
+<script>var target=document.getElementById(location.hash.slice(1));target&&target.name&&(target.checked=target.name.startsWith("__tabbed_"))</script>
+        </div>
+        
+          <button type="button" class="md-top md-icon" data-md-component="top" hidden>
+  
+  <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M13 20h-2V8l-5.5 5.5-1.42-1.42L12 4.16l7.92 7.92-1.42 1.42L13 8z"/></svg>
+  Retour en haut de la page
+</button>
+        
+      </main>
+      
+        <footer class="md-footer">
+  
+  <div class="md-footer-meta md-typeset">
+    <div class="md-footer-meta__inner md-grid">
+      <div class="md-copyright">
+  
+    <div class="md-copyright__highlight">
+      Copyright &copy; 2026 Rym Regaieg
+    </div>
+  
+  
+    Made with
+    <a href="https://squidfunk.github.io/mkdocs-material/" target="_blank" rel="noopener">
+      Material for MkDocs
+    </a>
+  
+</div>
+      
+    </div>
+  </div>
+</footer>
+      
+    </div>
+    <div class="md-dialog" data-md-component="dialog">
+      <div class="md-dialog__inner md-typeset"></div>
+    </div>
+    
+    
+    
+      
+      
+      <script id="__config" type="application/json">{"annotate": null, "base": "../..", "features": ["navigation.tabs", "navigation.tabs.sticky", "navigation.sections", "navigation.top", "navigation.indexes", "search.suggest", "search.highlight", "content.code.copy", "content.code.annotate"], "search": "../../assets/javascripts/workers/search.a7633da7.min.js", "tags": null, "translations": {"clipboard.copied": "Copi\u00e9 dans le presse-papier", "clipboard.copy": "Copier dans le presse-papier", "search.result.more.one": "1 de plus sur cette page", "search.result.more.other": "# de plus sur cette page", "search.result.none": "Aucun document trouv\u00e9", "search.result.one": "1 document trouv\u00e9", "search.result.other": "# documents trouv\u00e9s", "search.result.placeholder": "Taper pour d\u00e9marrer la recherche", "search.result.term.missing": "Non trouv\u00e9", "select.version": "S\u00e9lectionner la version"}, "version": null}</script>
+    
+    
+      <script src="../../assets/javascripts/bundle.a5f9d56c.min.js"></script>
+      
+        <script src="../../javascripts/slides.js"></script>
+      
+        <script src="../../javascripts/activites.js"></script>
+      
+    
+  </body>
+</html>

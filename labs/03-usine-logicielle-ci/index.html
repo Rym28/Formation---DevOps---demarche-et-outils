@@ -1,0 +1,2360 @@
+
+<!doctype html>
+<html lang="fr" class="no-js">
+  <head>
+    
+      <meta charset="utf-8">
+      <meta name="viewport" content="width=device-width,initial-scale=1">
+      
+        <meta name="description" content="Ateliers pratiques de la formation ib Cegos MG708 : DevOps, démarche et outils.">
+      
+      
+        <meta name="author" content="Rym Regaieg">
+      
+      
+        <link rel="canonical" href="https://rym28.github.io/Formation---DevOps---demarche-et-outils/labs/03-usine-logicielle-ci/">
+      
+      
+        <link rel="prev" href="../02-3-images-docker/">
+      
+      
+        <link rel="next" href="../03-bis-git-remise-a-niveau/">
+      
+      
+        
+      
+      
+      <link rel="icon" href="../../assets/images/favicon.png">
+      <meta name="generator" content="mkdocs-1.6.1, mkdocs-material-9.8.3">
+    
+    
+      
+        <title>Atelier 03 : Usine logicielle - DevOps : démarche et outils (MG708)</title>
+      
+    
+    
+      <link rel="stylesheet" href="../../assets/stylesheets/main.57a0d79d.min.css">
+      
+        
+        <link rel="stylesheet" href="../../assets/stylesheets/palette.fb2fffe2.min.css">
+      
+      
+
+
+    
+    
+      
+    
+    
+      
+        
+        
+        <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+        <link rel="stylesheet" href="https://fonts.googleapis.com/css?family=Inter:300,300i,400,400i,700,700i%7CJetBrains+Mono:400,400i,700,700i&display=fallback">
+        <style>:root{--md-text-font:"Inter";--md-code-font:"JetBrains Mono"}</style>
+      
+    
+    
+      <link rel="stylesheet" href="../../stylesheets/extra.css">
+    
+    <script>__md_scope=new URL("../..",location),__md_hash=e=>[...e].reduce((e,_)=>(e<<5)-e+_.charCodeAt(0),0),__md_get=(e,_=localStorage,t=__md_scope)=>JSON.parse(_.getItem(t.pathname+"."+e)),__md_set=(e,_,t=localStorage,a=__md_scope)=>{try{t.setItem(a.pathname+"."+e,JSON.stringify(_))}catch(e){}}</script>
+    
+      
+
+    
+    
+  </head>
+  
+  
+    
+    
+      
+    
+    
+    
+    
+    <body dir="ltr" data-md-color-scheme="default" data-md-color-primary="indigo" data-md-color-accent="deep-purple">
+  
+    
+    <input class="md-toggle" data-md-toggle="drawer" type="checkbox" id="__drawer" autocomplete="off">
+    <input class="md-toggle" data-md-toggle="search" type="checkbox" id="__search" autocomplete="off">
+    <label class="md-overlay" for="__drawer"></label>
+    <div data-md-component="skip">
+      
+        
+        <a href="#atelier-03-lusine-logicielle-teste-construit-et-analyse-gitlab-ci" class="md-skip">
+          Aller au contenu
+        </a>
+      
+    </div>
+    <div data-md-component="announce">
+      
+    </div>
+    
+    
+      
+
+  
+
+<header class="md-header md-header--shadow md-header--lifted" data-md-component="header">
+  <nav class="md-header__inner md-grid" aria-label="En-tête">
+    <a href="../.." title="DevOps : démarche et outils (MG708)" class="md-header__button md-logo" aria-label="DevOps : démarche et outils (MG708)" data-md-component="logo">
+      
+  
+  <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M12 8a3 3 0 0 0 3-3 3 3 0 0 0-3-3 3 3 0 0 0-3 3 3 3 0 0 0 3 3m0 3.54C9.64 9.35 6.5 8 3 8v11c3.5 0 6.64 1.35 9 3.54 2.36-2.19 5.5-3.54 9-3.54V8c-3.5 0-6.64 1.35-9 3.54"/></svg>
+
+    </a>
+    <label class="md-header__button md-icon" for="__drawer">
+      
+      <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M3 6h18v2H3zm0 5h18v2H3zm0 5h18v2H3z"/></svg>
+    </label>
+    <div class="md-header__title" data-md-component="header-title">
+      <div class="md-header__ellipsis">
+        <div class="md-header__topic">
+          <span class="md-ellipsis">
+            DevOps : démarche et outils (MG708)
+          </span>
+        </div>
+        <div class="md-header__topic" data-md-component="header-topic">
+          <span class="md-ellipsis">
+            
+              Atelier 03 : Usine logicielle
+            
+          </span>
+        </div>
+      </div>
+    </div>
+    
+      
+        <form class="md-header__option" data-md-component="palette">
+  
+    
+    
+    
+    <input class="md-option" data-md-color-media="(prefers-color-scheme: light)" data-md-color-scheme="default" data-md-color-primary="indigo" data-md-color-accent="deep-purple"  aria-label="Passer au mode sombre"  type="radio" name="__palette" id="__palette_0">
+    
+      <label class="md-header__button md-icon" title="Passer au mode sombre" for="__palette_1" hidden>
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="m17.75 4.09-2.53 1.94.91 3.06-2.63-1.81-2.63 1.81.91-3.06-2.53-1.94L12.44 4l1.06-3 1.06 3zm3.5 6.91-1.64 1.25.59 1.98-1.7-1.17-1.7 1.17.59-1.98L15.75 11l2.06-.05L18.5 9l.69 1.95zm-2.28 4.95c.83-.08 1.72 1.1 1.19 1.85-.32.45-.66.87-1.08 1.27C15.17 23 8.84 23 4.94 19.07c-3.91-3.9-3.91-10.24 0-14.14.4-.4.82-.76 1.27-1.08.75-.53 1.93.36 1.85 1.19-.27 2.86.69 5.83 2.89 8.02a9.96 9.96 0 0 0 8.02 2.89m-1.64 2.02a12.08 12.08 0 0 1-7.8-3.47c-2.17-2.19-3.33-5-3.49-7.82-2.81 3.14-2.7 7.96.31 10.98 3.02 3.01 7.84 3.12 10.98.31"/></svg>
+      </label>
+    
+  
+    
+    
+    
+    <input class="md-option" data-md-color-media="(prefers-color-scheme: dark)" data-md-color-scheme="slate" data-md-color-primary="indigo" data-md-color-accent="cyan"  aria-label="Passer au mode clair"  type="radio" name="__palette" id="__palette_1">
+    
+      <label class="md-header__button md-icon" title="Passer au mode clair" for="__palette_0" hidden>
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M12 7a5 5 0 0 1 5 5 5 5 0 0 1-5 5 5 5 0 0 1-5-5 5 5 0 0 1 5-5m0 2a3 3 0 0 0-3 3 3 3 0 0 0 3 3 3 3 0 0 0 3-3 3 3 0 0 0-3-3m0-7 2.39 3.42C13.65 5.15 12.84 5 12 5s-1.65.15-2.39.42zM3.34 7l4.16-.35A7.2 7.2 0 0 0 5.94 8.5c-.44.74-.69 1.5-.83 2.29zm.02 10 1.76-3.77a7.131 7.131 0 0 0 2.38 4.14zM20.65 7l-1.77 3.79a7.02 7.02 0 0 0-2.38-4.15zm-.01 10-4.14.36c.59-.51 1.12-1.14 1.54-1.86.42-.73.69-1.5.83-2.29zM12 22l-2.41-3.44c.74.27 1.55.44 2.41.44.82 0 1.63-.17 2.37-.44z"/></svg>
+      </label>
+    
+  
+</form>
+      
+    
+    
+      <script>var palette=__md_get("__palette");if(palette&&palette.color){if("(prefers-color-scheme)"===palette.color.media){var media=matchMedia("(prefers-color-scheme: light)"),input=document.querySelector(media.matches?"[data-md-color-media='(prefers-color-scheme: light)']":"[data-md-color-media='(prefers-color-scheme: dark)']");palette.color.media=input.getAttribute("data-md-color-media"),palette.color.scheme=input.getAttribute("data-md-color-scheme"),palette.color.primary=input.getAttribute("data-md-color-primary"),palette.color.accent=input.getAttribute("data-md-color-accent")}for(var[key,value]of Object.entries(palette.color))document.body.setAttribute("data-md-color-"+key,value)}</script>
+    
+    
+    
+      
+      
+        <label class="md-header__button md-icon" for="__search">
+          
+          <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M9.5 3A6.5 6.5 0 0 1 16 9.5c0 1.61-.59 3.09-1.56 4.23l.27.27h.79l5 5-1.5 1.5-5-5v-.79l-.27-.27A6.52 6.52 0 0 1 9.5 16 6.5 6.5 0 0 1 3 9.5 6.5 6.5 0 0 1 9.5 3m0 2C7 5 5 7 5 9.5S7 14 9.5 14 14 12 14 9.5 12 5 9.5 5"/></svg>
+        </label>
+        <div class="md-search" data-md-component="search" role="dialog">
+  <label class="md-search__overlay" for="__search"></label>
+  <div class="md-search__inner" role="search">
+    <form class="md-search__form" name="search">
+      <input type="text" class="md-search__input" name="query" aria-label="Rechercher" placeholder="Rechercher" autocapitalize="off" autocorrect="off" autocomplete="off" spellcheck="false" data-md-component="search-query" required>
+      <label class="md-search__icon md-icon" for="__search">
+        
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M9.5 3A6.5 6.5 0 0 1 16 9.5c0 1.61-.59 3.09-1.56 4.23l.27.27h.79l5 5-1.5 1.5-5-5v-.79l-.27-.27A6.52 6.52 0 0 1 9.5 16 6.5 6.5 0 0 1 3 9.5 6.5 6.5 0 0 1 9.5 3m0 2C7 5 5 7 5 9.5S7 14 9.5 14 14 12 14 9.5 12 5 9.5 5"/></svg>
+        
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M20 11v2H8l5.5 5.5-1.42 1.42L4.16 12l7.92-7.92L13.5 5.5 8 11z"/></svg>
+      </label>
+      <nav class="md-search__options" aria-label="Recherche">
+        
+        <button type="reset" class="md-search__icon md-icon" title="Effacer" aria-label="Effacer" tabindex="-1">
+          
+          <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M19 6.41 17.59 5 12 10.59 6.41 5 5 6.41 10.59 12 5 17.59 6.41 19 12 13.41 17.59 19 19 17.59 13.41 12z"/></svg>
+        </button>
+      </nav>
+      
+        <div class="md-search__suggest" data-md-component="search-suggest"></div>
+      
+    </form>
+    <div class="md-search__output">
+      <div class="md-search__scrollwrap" tabindex="0" data-md-scrollfix>
+        <div class="md-search-result" data-md-component="search-result">
+          <div class="md-search-result__meta">
+            Initialisation de la recherche
+          </div>
+          <ol class="md-search-result__list" role="presentation"></ol>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+      
+    
+    
+      <div class="md-header__source">
+        <a href="https://github.com/Rym28/Formation---DevOps---demarche-et-outils" title="Aller au dépôt" class="md-source" data-md-component="source">
+  <div class="md-source__icon md-icon">
+    
+    <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 448 512"><!--! Font Awesome Free 7.1.0 by @fontawesome - https://fontawesome.com License - https://fontawesome.com/license/free (Icons: CC BY 4.0, Fonts: SIL OFL 1.1, Code: MIT License) Copyright 2025 Fonticons, Inc.--><path d="M439.6 236.1 244 40.5c-5.4-5.5-12.8-8.5-20.4-8.5s-15 3-20.4 8.4L162.5 81l51.5 51.5c27.1-9.1 52.7 16.8 43.4 43.7l49.7 49.7c34.2-11.8 61.2 31 35.5 56.7-26.5 26.5-70.2-2.9-56-37.3L240.3 199v121.9c25.3 12.5 22.3 41.8 9.1 55-6.4 6.4-15.2 10.1-24.3 10.1s-17.8-3.6-24.3-10.1c-17.6-17.6-11.1-46.9 11.2-56v-123c-20.8-8.5-24.6-30.7-18.6-45L142.6 101 8.5 235.1C3 240.6 0 247.9 0 255.5s3 15 8.5 20.4l195.6 195.7c5.4 5.4 12.7 8.4 20.4 8.4s15-3 20.4-8.4l194.7-194.7c5.4-5.4 8.4-12.8 8.4-20.4s-3-15-8.4-20.4"/></svg>
+  </div>
+  <div class="md-source__repository">
+    Rym28/Formation---DevOps---demarche-et-outils
+  </div>
+</a>
+      </div>
+    
+  </nav>
+  
+    
+      
+<nav class="md-tabs" aria-label="Onglets" data-md-component="tabs">
+  <div class="md-grid">
+    <ul class="md-tabs__list">
+      
+        
+  
+  
+  
+  
+    <li class="md-tabs__item">
+      <a href="../.." class="md-tabs__link">
+        
+  
+  
+    
+  
+  Accueil
+
+      </a>
+    </li>
+  
+
+      
+        
+  
+  
+  
+  
+    <li class="md-tabs__item">
+      <a href="../../cours/" class="md-tabs__link">
+        
+  
+  
+    
+  
+  Support de cours
+
+      </a>
+    </li>
+  
+
+      
+        
+  
+  
+  
+  
+    <li class="md-tabs__item">
+      <a href="../../activites/" class="md-tabs__link">
+        
+  
+  
+    
+  
+  Activités
+
+      </a>
+    </li>
+  
+
+      
+        
+  
+  
+  
+    
+  
+  
+    
+    
+      <li class="md-tabs__item md-tabs__item--active">
+        <a href="../" class="md-tabs__link">
+          
+  
+  
+    
+  
+  Ateliers Pratiques
+
+        </a>
+      </li>
+    
+  
+
+      
+        
+  
+  
+  
+  
+    <li class="md-tabs__item">
+      <a href="../../usine/" class="md-tabs__link">
+        
+  
+  
+    
+  
+  Usine : adresses et comptes
+
+      </a>
+    </li>
+  
+
+      
+        
+  
+  
+  
+  
+    <li class="md-tabs__item">
+      <a href="../../glossaire/" class="md-tabs__link">
+        
+  
+  
+    
+  
+  Glossaire
+
+      </a>
+    </li>
+  
+
+      
+        
+  
+  
+  
+  
+    <li class="md-tabs__item">
+      <a href="../../evaluation/" class="md-tabs__link">
+        
+  
+  
+    
+  
+  Évaluation des Acquis
+
+      </a>
+    </li>
+  
+
+      
+    </ul>
+  </div>
+</nav>
+    
+  
+</header>
+    
+    <div class="md-container" data-md-component="container">
+      
+      
+        
+      
+      <main class="md-main" data-md-component="main">
+        <div class="md-main__inner md-grid">
+          
+            
+              
+              <div class="md-sidebar md-sidebar--primary" data-md-component="sidebar" data-md-type="navigation" >
+                <div class="md-sidebar__scrollwrap">
+                  <div class="md-sidebar__inner">
+                    
+
+
+  
+
+
+<nav class="md-nav md-nav--primary md-nav--lifted" aria-label="Navigation" data-md-level="0">
+  <label class="md-nav__title" for="__drawer">
+    <a href="../.." title="DevOps : démarche et outils (MG708)" class="md-nav__button md-logo" aria-label="DevOps : démarche et outils (MG708)" data-md-component="logo">
+      
+  
+  <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M12 8a3 3 0 0 0 3-3 3 3 0 0 0-3-3 3 3 0 0 0-3 3 3 3 0 0 0 3 3m0 3.54C9.64 9.35 6.5 8 3 8v11c3.5 0 6.64 1.35 9 3.54 2.36-2.19 5.5-3.54 9-3.54V8c-3.5 0-6.64 1.35-9 3.54"/></svg>
+
+    </a>
+    DevOps : démarche et outils (MG708)
+  </label>
+  
+    <div class="md-nav__source">
+      <a href="https://github.com/Rym28/Formation---DevOps---demarche-et-outils" title="Aller au dépôt" class="md-source" data-md-component="source">
+  <div class="md-source__icon md-icon">
+    
+    <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 448 512"><!--! Font Awesome Free 7.1.0 by @fontawesome - https://fontawesome.com License - https://fontawesome.com/license/free (Icons: CC BY 4.0, Fonts: SIL OFL 1.1, Code: MIT License) Copyright 2025 Fonticons, Inc.--><path d="M439.6 236.1 244 40.5c-5.4-5.5-12.8-8.5-20.4-8.5s-15 3-20.4 8.4L162.5 81l51.5 51.5c27.1-9.1 52.7 16.8 43.4 43.7l49.7 49.7c34.2-11.8 61.2 31 35.5 56.7-26.5 26.5-70.2-2.9-56-37.3L240.3 199v121.9c25.3 12.5 22.3 41.8 9.1 55-6.4 6.4-15.2 10.1-24.3 10.1s-17.8-3.6-24.3-10.1c-17.6-17.6-11.1-46.9 11.2-56v-123c-20.8-8.5-24.6-30.7-18.6-45L142.6 101 8.5 235.1C3 240.6 0 247.9 0 255.5s3 15 8.5 20.4l195.6 195.7c5.4 5.4 12.7 8.4 20.4 8.4s15-3 20.4-8.4l194.7-194.7c5.4-5.4 8.4-12.8 8.4-20.4s-3-15-8.4-20.4"/></svg>
+  </div>
+  <div class="md-source__repository">
+    Rym28/Formation---DevOps---demarche-et-outils
+  </div>
+</a>
+    </div>
+  
+  <ul class="md-nav__list" data-md-scrollfix>
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../.." class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Accueil
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../cours/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Support de cours
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../activites/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Activités
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+    
+  
+  
+  
+    
+    
+      
+        
+          
+        
+      
+        
+      
+        
+      
+        
+      
+    
+    
+    
+      
+        
+        
+      
+      
+        
+      
+    
+    
+    <li class="md-nav__item md-nav__item--active md-nav__item--section md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_4" checked>
+        
+          
+          <div class="md-nav__link md-nav__container">
+            <a href="../" class="md-nav__link ">
+              
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Ateliers Pratiques
+  
+
+    
+  </span>
+  
+  
+
+            </a>
+            
+              
+              <label class="md-nav__link " for="__nav_4" id="__nav_4_label" tabindex="">
+                <span class="md-nav__icon md-icon"></span>
+              </label>
+            
+          </div>
+        
+        <nav class="md-nav" data-md-level="1" aria-labelledby="__nav_4_label" aria-expanded="true">
+          <label class="md-nav__title" for="__nav_4">
+            <span class="md-nav__icon md-icon"></span>
+            
+  
+    Ateliers Pratiques
+  
+
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../00-preparer-environnement/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Atelier 00 : Préparer l'environnement
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+    
+  
+  
+  
+    
+    
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+    
+    
+    
+      
+      
+        
+          
+          
+        
+      
+    
+    
+    <li class="md-nav__item md-nav__item--active md-nav__item--section md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_4_3" checked>
+        
+          
+          <label class="md-nav__link" for="__nav_4_3" id="__nav_4_3_label" tabindex="">
+            
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Jour 1
+  
+
+    
+  </span>
+  
+  
+
+            <span class="md-nav__icon md-icon"></span>
+          </label>
+        
+        <nav class="md-nav" data-md-level="2" aria-labelledby="__nav_4_3_label" aria-expanded="true">
+          <label class="md-nav__title" for="__nav_4_3">
+            <span class="md-nav__icon md-icon"></span>
+            
+  
+    Jour 1
+  
+
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../01-cloud-terraform/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Atelier 01 : Terraform
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../02-1-vagrant/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Atelier 02, partie 1 : Vagrant
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../02-2-docker-compose/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Atelier 02, partie 2 : Docker Compose
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../02-3-images-docker/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Atelier 02, partie 3 : Images Docker (facultative)
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+    
+  
+  
+  
+    <li class="md-nav__item md-nav__item--active">
+      
+      <input class="md-nav__toggle md-toggle" type="checkbox" id="__toc">
+      
+      
+        
+      
+      
+        <label class="md-nav__link md-nav__link--active" for="__toc">
+          
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Atelier 03 : Usine logicielle
+  
+
+    
+  </span>
+  
+  
+
+          <span class="md-nav__icon md-icon"></span>
+        </label>
+      
+      <a href="./" class="md-nav__link md-nav__link--active">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Atelier 03 : Usine logicielle
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+      
+        
+
+<nav class="md-nav md-nav--secondary" aria-label="Table des matières">
+  
+  
+  
+    
+  
+  
+    <label class="md-nav__title" for="__toc">
+      <span class="md-nav__icon md-icon"></span>
+      Table des matières
+    </label>
+    <ul class="md-nav__list" data-md-component="toc" data-md-scrollfix>
+      
+        <li class="md-nav__item">
+  <a href="#objectifs-pedagogiques" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Objectifs Pédagogiques :
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#contexte-metier" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Contexte Métier
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#etape-0-preparer-le-terminal-bootstrap" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Étape 0 : Préparer le terminal bootstrap
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#exercice-1-lire-deux-pipelines" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Exercice 1 : Lire deux pipelines
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#exercice-2-ecrire-le-pipeline-de-padel365" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Exercice 2 : Écrire le pipeline de Padel365
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="Exercice 2 : Écrire le pipeline de Padel365">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#etape-1-completer-gitlab-ciyml" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Étape 1 : Compléter .gitlab-ci.yml
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#etape-2-pousser-et-suivre-le-pipeline" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Étape 2 : Pousser et suivre le pipeline
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#exercice-3-tracer-limage-jusquau-commit" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Exercice 3 : Tracer l'image jusqu'au commit
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#exercice-4-ajouter-la-securite-au-pipeline" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Exercice 4 : Ajouter la sécurité au pipeline
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#exercice-5-un-test-en-echec-bloque-la-livraison" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Exercice 5 : Un test en échec bloque la livraison
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#exercice-6-proposer-son-travail-dans-une-merge-request" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Exercice 6 : Proposer son travail dans une Merge Request
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#a-retenir" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        À retenir
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#criteres-de-validation-checklist" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Critères de Validation (Checklist)
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#annexe-gitlab-ci-complet" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Annexe : .gitlab-ci.yml complet
+      
+    </span>
+  </a>
+  
+</li>
+      
+    </ul>
+  
+</nav>
+      
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../03-bis-git-remise-a-niveau/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Atelier 03 bis : Git (facultatif)
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    
+    
+      
+        
+      
+        
+      
+        
+      
+        
+      
+    
+    
+    
+      
+      
+        
+          
+          
+        
+      
+    
+    
+    <li class="md-nav__item md-nav__item--section md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_4_4" >
+        
+          
+          <label class="md-nav__link" for="__nav_4_4" id="__nav_4_4_label" tabindex="">
+            
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Jour 2
+  
+
+    
+  </span>
+  
+  
+
+            <span class="md-nav__icon md-icon"></span>
+          </label>
+        
+        <nav class="md-nav" data-md-level="2" aria-labelledby="__nav_4_4_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_4_4">
+            <span class="md-nav__icon md-icon"></span>
+            
+  
+    Jour 2
+  
+
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../04-provisioning-ansible/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Atelier 04 : Ansible
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../05-deploiement-liquibase/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Atelier 05 : Déployer, Liquibase
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../06-logs-elk/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Atelier 06 : Journaux avec ELK
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../07-chatops-hubot/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Atelier 07 : ChatOps
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../usine/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Usine : adresses et comptes
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../glossaire/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Glossaire
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../evaluation/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Évaluation des Acquis
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+  </ul>
+</nav>
+                  </div>
+                </div>
+              </div>
+            
+            
+              
+              <div class="md-sidebar md-sidebar--secondary" data-md-component="sidebar" data-md-type="toc" >
+                <div class="md-sidebar__scrollwrap">
+                  <div class="md-sidebar__inner">
+                    
+
+<nav class="md-nav md-nav--secondary" aria-label="Table des matières">
+  
+  
+  
+    
+  
+  
+    <label class="md-nav__title" for="__toc">
+      <span class="md-nav__icon md-icon"></span>
+      Table des matières
+    </label>
+    <ul class="md-nav__list" data-md-component="toc" data-md-scrollfix>
+      
+        <li class="md-nav__item">
+  <a href="#objectifs-pedagogiques" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Objectifs Pédagogiques :
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#contexte-metier" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Contexte Métier
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#etape-0-preparer-le-terminal-bootstrap" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Étape 0 : Préparer le terminal bootstrap
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#exercice-1-lire-deux-pipelines" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Exercice 1 : Lire deux pipelines
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#exercice-2-ecrire-le-pipeline-de-padel365" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Exercice 2 : Écrire le pipeline de Padel365
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="Exercice 2 : Écrire le pipeline de Padel365">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#etape-1-completer-gitlab-ciyml" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Étape 1 : Compléter .gitlab-ci.yml
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#etape-2-pousser-et-suivre-le-pipeline" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Étape 2 : Pousser et suivre le pipeline
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#exercice-3-tracer-limage-jusquau-commit" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Exercice 3 : Tracer l'image jusqu'au commit
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#exercice-4-ajouter-la-securite-au-pipeline" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Exercice 4 : Ajouter la sécurité au pipeline
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#exercice-5-un-test-en-echec-bloque-la-livraison" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Exercice 5 : Un test en échec bloque la livraison
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#exercice-6-proposer-son-travail-dans-une-merge-request" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Exercice 6 : Proposer son travail dans une Merge Request
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#a-retenir" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        À retenir
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#criteres-de-validation-checklist" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Critères de Validation (Checklist)
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#annexe-gitlab-ci-complet" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Annexe : .gitlab-ci.yml complet
+      
+    </span>
+  </a>
+  
+</li>
+      
+    </ul>
+  
+</nav>
+                  </div>
+                </div>
+              </div>
+            
+          
+          
+            <div class="md-content" data-md-component="content">
+              
+              <article class="md-content__inner md-typeset">
+                
+                  
+
+
+  
+  
+
+
+<h1 id="atelier-03-lusine-logicielle-teste-construit-et-analyse-gitlab-ci">Atelier 03 : L'usine logicielle teste, construit et analyse (GitLab CI)<a class="headerlink" href="#atelier-03-lusine-logicielle-teste-construit-et-analyse-gitlab-ci" title="Permanent link">&para;</a></h1>
+<h3 id="objectifs-pedagogiques">Objectifs Pédagogiques :<a class="headerlink" href="#objectifs-pedagogiques" title="Permanent link">&para;</a></h3>
+<ul>
+<li><strong>Comparer</strong> deux définitions de pipeline (GitLab CI et Jenkins) et en <strong>dégager</strong> les concepts communs : déclencheur, étapes, exécuteur, secrets, artefacts.</li>
+<li><strong>Écrire</strong> un pipeline GitLab CI qui teste l'API, puis construit et publie son image <strong>taguée par le commit</strong>.</li>
+<li><strong>Tracer</strong> une image du registre jusqu'au commit qui l'a produite.</li>
+<li><strong>Ajouter</strong> une étape de <strong>sécurité</strong> au pipeline : l'analyse des vulnérabilités de l'image (Trivy).</li>
+<li><strong>Constater</strong> qu'un test en échec <strong>bloque</strong> la publication de l'image.</li>
+<li><strong>Proposer</strong> son travail dans une <em>Merge Request</em> et <strong>relire</strong> celui d'un collègue.</li>
+</ul>
+<div class="admonition note">
+<p class="admonition-title"><strong>Prérequis et modalités</strong></p>
+<ul>
+<li><strong>Environnement :</strong> celui de l'<a href="../00-preparer-environnement/">Atelier 00</a>, et l'usine du formateur : GitLab, son registre et un <strong>GitLab Runner</strong> partagé qui exécute les pipelines de toute la salle.</li>
+<li><strong>Créé à l'Atelier 00 :</strong> votre jeton d'accès GitLab.</li>
+<li><strong>Branche de départ :</strong> <code>main</code>. Vous créez votre branche <code>ci/&lt;prenom&gt;</code> : <code>main</code> est protégée, personne n'y pousse directement.</li>
+<li><strong>Patience :</strong> le runner est partagé ; si la salle pousse en même temps, votre pipeline peut attendre son tour (<code>pending</code>) une à deux minutes.</li>
+<li>Le libellé en gras au-dessus de chaque bloc indique le terminal : <strong>AWS CloudShell</strong> ou <strong>Terminal <code>bootstrap</code></strong>. Il précise aussi le <strong>dossier</strong> où vous placer : c'est celui qu'affiche l'invite (par exemple <code>ubuntu@bootstrap:~/padel365/infra$</code>) ; un nouveau terminal s'ouvre dans <code>~</code>.</li>
+</ul>
+</div>
+<hr />
+<h2 id="contexte-metier">Contexte Métier<a class="headerlink" href="#contexte-metier" title="Permanent link">&para;</a></h2>
+<p>À l'Atelier 02, Padel365 se lance en une commande, à partir d'images déjà prêtes. Mais qui construit ces images ? Rappelez-vous l'Activité 1 : l'attente la plus longue se trouve entre « le code est prêt » et « la version est testable ». Aujourd'hui, Léa, sur son poste, quand elle y pense, parfois sans lancer les tests. Personne ne sait de quel commit vient l'image qui tourne.</p>
+<p>L'équipe veut que <strong>chaque commit</strong> soit testé, puis transformé en une image <strong>unique</strong>, rangée dans le registre sous le nom de son commit. L'image devient l'artefact idéal : construite une fois, promue telle quelle de la recette à la production.</p>
+<div class="language-text highlight"><pre><span></span><code><span id="__span-0-1"><a id="__codelineno-0-1" name="__codelineno-0-1" href="#__codelineno-0-1"></a>git push ──► GitLab ──► pipeline ──► runner ── tests (Maven) ──► image api:&lt;commit&gt; ──► registre ──► scan (Trivy)
+</span><span id="__span-0-2"><a id="__codelineno-0-2" name="__codelineno-0-2" href="#__codelineno-0-2"></a>                         .gitlab-ci.yml       (usine-ci)          échec = pas d'image                 failles connues ?
+</span></code></pre></div>
+<div class="admonition tip">
+<p class="admonition-title"><strong>Mode d'emploi</strong></p>
+<ul>
+<li>Les encadrés rouges <strong>« À vous de répondre »</strong> contiennent les questions : notez vos réponses.</li>
+<li><strong>C'est vous qui écrivez</strong> le pipeline : un tableau dit ce qu'il faut obtenir, les <strong>indices</strong> (repliés) aident par paliers, et la <strong>réponse complète</strong> est repliée en dernier : ouvrez-la si vous bloquez plus de 5 minutes.</li>
+<li><strong>Toutes les commandes sont données</strong> : copiez-les dans le terminal (<code>Ctrl+Maj+V</code> pour coller).</li>
+<li>Remplacez <code>&lt;prenom&gt;</code> par votre identifiant GitLab, en minuscules.</li>
+<li>Pour modifier un fichier sur <code>bootstrap</code> : <code>micro fichier</code>, <code>Ctrl+S</code> pour enregistrer, <code>Ctrl+Q</code> pour quitter.</li>
+</ul>
+</div>
+<div class="admonition info">
+<p class="admonition-title"><strong>Git en cinq gestes</strong></p>
+<table>
+<thead>
+<tr>
+<th style="text-align: left;">Geste</th>
+<th style="text-align: left;">Commande</th>
+<th style="text-align: left;">Ce que cela fait</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td style="text-align: left;">Se mettre à l'écart</td>
+<td style="text-align: left;"><code>git switch -c &lt;branche&gt;</code></td>
+<td style="text-align: left;">ouvre une branche : vos essais ne gênent personne</td>
+</tr>
+<tr>
+<td style="text-align: left;">Choisir</td>
+<td style="text-align: left;"><code>git add &lt;fichier&gt;</code></td>
+<td style="text-align: left;">dit ce qui ira dans le prochain enregistrement</td>
+</tr>
+<tr>
+<td style="text-align: left;">Enregistrer</td>
+<td style="text-align: left;"><code>git commit -m "pourquoi"</code></td>
+<td style="text-align: left;">garde une étape, avec son auteur et sa raison</td>
+</tr>
+<tr>
+<td style="text-align: left;">Partager</td>
+<td style="text-align: left;"><code>git push</code></td>
+<td style="text-align: left;">envoie la branche à GitLab, qui lance le pipeline</td>
+</tr>
+<tr>
+<td style="text-align: left;">Proposer</td>
+<td style="text-align: left;">Merge Request, dans GitLab</td>
+<td style="text-align: left;">demande une relecture avant d'entrer dans <code>main</code></td>
+</tr>
+</tbody>
+</table>
+<p>Toutes les commandes sont données dans l'atelier. Vous découvrez Git et voulez pratiquer ? L'<a href="../03-bis-git-remise-a-niveau/">Atelier 03 bis</a>, facultatif, reprend tout depuis le début.</p>
+</div>
+<hr />
+<h2 id="etape-0-preparer-le-terminal-bootstrap">Étape 0 : Préparer le terminal <code>bootstrap</code><a class="headerlink" href="#etape-0-preparer-le-terminal-bootstrap" title="Permanent link">&para;</a></h2>
+<p><strong>À faire :</strong> ouvrez <code>bootstrap</code>, mettez Padel365 à jour et créez votre branche de travail à partir de <code>main</code>.</p>
+<p><strong>AWS CloudShell, dossier <code>~</code></strong></p>
+<div class="language-bash highlight"><pre><span></span><code><span id="__span-1-1"><a id="__codelineno-1-1" name="__codelineno-1-1" href="#__codelineno-1-1"></a><span class="c1"># Ouvre un terminal sur la machine bootstrap</span>
+</span><span id="__span-1-2"><a id="__codelineno-1-2" name="__codelineno-1-2" href="#__codelineno-1-2"></a>ssh<span class="w"> </span>bootstrap
+</span></code></pre></div>
+<p><strong>Terminal <code>bootstrap</code>, dossier <code>~</code></strong></p>
+<div class="language-bash highlight"><pre><span></span><code><span id="__span-2-1"><a id="__codelineno-2-1" name="__codelineno-2-1" href="#__codelineno-2-1"></a><span class="c1"># Prépare le terminal pour cet atelier (Padel365 à jour, sur main)</span>
+</span><span id="__span-2-2"><a id="__codelineno-2-2" name="__codelineno-2-2" href="#__codelineno-2-2"></a>atelier<span class="w"> </span><span class="m">03</span>
+</span><span id="__span-2-3"><a id="__codelineno-2-3" name="__codelineno-2-3" href="#__codelineno-2-3"></a><span class="c1"># Crée votre branche de travail (ou la recrée, si vous recommencez) et s'y place</span>
+</span><span id="__span-2-4"><a id="__codelineno-2-4" name="__codelineno-2-4" href="#__codelineno-2-4"></a>git<span class="w"> </span>switch<span class="w"> </span>-C<span class="w"> </span>ci/&lt;prenom&gt;
+</span><span id="__span-2-5"><a id="__codelineno-2-5" name="__codelineno-2-5" href="#__codelineno-2-5"></a><span class="c1"># Votre nom dans les commits</span>
+</span><span id="__span-2-6"><a id="__codelineno-2-6" name="__codelineno-2-6" href="#__codelineno-2-6"></a>git<span class="w"> </span>config<span class="w"> </span>user.name<span class="w"> </span><span class="s2">"&lt;Prénom Nom&gt;"</span>
+</span><span id="__span-2-7"><a id="__codelineno-2-7" name="__codelineno-2-7" href="#__codelineno-2-7"></a><span class="c1"># Votre adresse dans les commits</span>
+</span><span id="__span-2-8"><a id="__codelineno-2-8" name="__codelineno-2-8" href="#__codelineno-2-8"></a>git<span class="w"> </span>config<span class="w"> </span>user.email<span class="w"> </span><span class="s2">"&lt;prenom&gt;@padel365.local"</span>
+</span></code></pre></div>
+<details class="info">
+<summary><strong>Que fait la commande <code>atelier 03</code> ?</strong></summary>
+<p>Elle rend l'atelier <strong>indépendant des précédents</strong> : vous pouvez le commencer même si vous n'avez pas fait les autres.</p>
+<ol>
+<li>Elle met à jour le dépôt de la formation et clone Padel365 dans <code>~/padel365</code> s'il n'y est pas encore (Git demande alors votre identifiant GitLab, puis votre <strong>jeton</strong> comme mot de passe).</li>
+<li>Elle range vos modifications en cours sans les perdre (<code>git stash list</code> pour les retrouver).</li>
+<li>Elle place le dépôt sur la branche de départ <code>main</code>, à jour.</li>
+</ol>
+<p>Elle vous laisse dans <code>~/padel365</code>. Pour repartir de zéro, relancez-la.</p>
+</details>
+<hr />
+<h2 id="exercice-1-lire-deux-pipelines">Exercice 1 : Lire deux pipelines<a class="headerlink" href="#exercice-1-lire-deux-pipelines" title="Permanent link">&para;</a></h2>
+<div class="admonition abstract">
+<p class="admonition-title"><strong>Ce que vous allez comprendre</strong></p>
+<ul>
+<li>Jenkins et GitLab CI font le même travail, avec les mêmes notions : des <strong>étapes</strong>, un <strong>endroit où elles s'exécutent</strong>, des <strong>identifiants</strong> pour le registre, un <strong>tag</strong> pour l'image.</li>
+<li>Le pipeline est du <strong>code</strong>, versionné avec l'application.</li>
+</ul>
+</div>
+<p>Voici le <strong>même pipeline</strong> écrit pour les deux outils : tester l'API, puis construire et publier son image. Lisez-les en parallèle, à l'aide des commentaires.</p>
+<p><strong>Jenkins</strong> (extrait simplifié du <code>Jenkinsfile</code> de l'équipe) :</p>
+<div class="language-groovy highlight"><pre><span></span><code><span id="__span-3-1"><a id="__codelineno-3-1" name="__codelineno-3-1" href="#__codelineno-3-1"></a><span class="n">pipeline</span><span class="w"> </span><span class="o">{</span>
+</span><span id="__span-3-2"><a id="__codelineno-3-2" name="__codelineno-3-2" href="#__codelineno-3-2"></a><span class="w">  </span><span class="n">agent</span><span class="w"> </span><span class="o">{</span><span class="w"> </span><span class="n">label</span><span class="w"> </span><span class="s1">'docker'</span><span class="w"> </span><span class="o">}</span><span class="w">                      </span><span class="c1">// OÙ : sur un agent Jenkins</span>
+</span><span id="__span-3-3"><a id="__codelineno-3-3" name="__codelineno-3-3" href="#__codelineno-3-3"></a><span class="w">  </span><span class="n">environment</span><span class="w"> </span><span class="o">{</span>
+</span><span id="__span-3-4"><a id="__codelineno-3-4" name="__codelineno-3-4" href="#__codelineno-3-4"></a><span class="w">    </span><span class="n">TAG</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="s2">"${env.GIT_COMMIT.take(8)}"</span><span class="w">           </span><span class="c1">// TAG : les 8 premiers caractères du commit</span>
+</span><span id="__span-3-5"><a id="__codelineno-3-5" name="__codelineno-3-5" href="#__codelineno-3-5"></a><span class="w">  </span><span class="o">}</span>
+</span><span id="__span-3-6"><a id="__codelineno-3-6" name="__codelineno-3-6" href="#__codelineno-3-6"></a><span class="w">  </span><span class="n">stages</span><span class="w"> </span><span class="o">{</span>
+</span><span id="__span-3-7"><a id="__codelineno-3-7" name="__codelineno-3-7" href="#__codelineno-3-7"></a><span class="w">    </span><span class="n">stage</span><span class="o">(</span><span class="s1">'Tests'</span><span class="o">)</span><span class="w"> </span><span class="o">{</span><span class="w">                            </span><span class="c1">// ÉTAPE 1 : les tests</span>
+</span><span id="__span-3-8"><a id="__codelineno-3-8" name="__codelineno-3-8" href="#__codelineno-3-8"></a><span class="w">      </span><span class="n">steps</span><span class="w"> </span><span class="o">{</span><span class="w"> </span><span class="n">dir</span><span class="o">(</span><span class="s1">'api'</span><span class="o">)</span><span class="w"> </span><span class="o">{</span><span class="w"> </span><span class="n">sh</span><span class="w"> </span><span class="s1">'mvn -B verify'</span><span class="w"> </span><span class="o">}</span><span class="w"> </span><span class="o">}</span>
+</span><span id="__span-3-9"><a id="__codelineno-3-9" name="__codelineno-3-9" href="#__codelineno-3-9"></a><span class="w">    </span><span class="o">}</span>
+</span><span id="__span-3-10"><a id="__codelineno-3-10" name="__codelineno-3-10" href="#__codelineno-3-10"></a><span class="w">    </span><span class="n">stage</span><span class="o">(</span><span class="s1">'Image'</span><span class="o">)</span><span class="w"> </span><span class="o">{</span><span class="w">                            </span><span class="c1">// ÉTAPE 2 : l'image</span>
+</span><span id="__span-3-11"><a id="__codelineno-3-11" name="__codelineno-3-11" href="#__codelineno-3-11"></a><span class="w">      </span><span class="n">steps</span><span class="w"> </span><span class="o">{</span>
+</span><span id="__span-3-12"><a id="__codelineno-3-12" name="__codelineno-3-12" href="#__codelineno-3-12"></a><span class="w">        </span><span class="c1">// IDENTIFIANTS : rangés dans Jenkins sous le nom « registry »</span>
+</span><span id="__span-3-13"><a id="__codelineno-3-13" name="__codelineno-3-13" href="#__codelineno-3-13"></a><span class="w">        </span><span class="n">withCredentials</span><span class="o">([</span><span class="n">usernamePassword</span><span class="o">(</span><span class="nl">credentialsId:</span><span class="w"> </span><span class="s1">'registry'</span><span class="o">,</span>
+</span><span id="__span-3-14"><a id="__codelineno-3-14" name="__codelineno-3-14" href="#__codelineno-3-14"></a><span class="w">                         </span><span class="nl">usernameVariable:</span><span class="w"> </span><span class="s1">'U'</span><span class="o">,</span><span class="w"> </span><span class="nl">passwordVariable:</span><span class="w"> </span><span class="s1">'P'</span><span class="o">)])</span><span class="w"> </span><span class="o">{</span>
+</span><span id="__span-3-15"><a id="__codelineno-3-15" name="__codelineno-3-15" href="#__codelineno-3-15"></a><span class="w">          </span><span class="n">sh</span><span class="w"> </span><span class="s1">'echo $P | docker login $REGISTRY_HOST -u $U --password-stdin'</span>
+</span><span id="__span-3-16"><a id="__codelineno-3-16" name="__codelineno-3-16" href="#__codelineno-3-16"></a><span class="w">          </span><span class="n">sh</span><span class="w"> </span><span class="s1">'docker build -t $REGISTRY/api:$TAG api/'</span>
+</span><span id="__span-3-17"><a id="__codelineno-3-17" name="__codelineno-3-17" href="#__codelineno-3-17"></a><span class="w">          </span><span class="n">sh</span><span class="w"> </span><span class="s1">'docker push $REGISTRY/api:$TAG'</span>
+</span><span id="__span-3-18"><a id="__codelineno-3-18" name="__codelineno-3-18" href="#__codelineno-3-18"></a><span class="w">        </span><span class="o">}</span>
+</span><span id="__span-3-19"><a id="__codelineno-3-19" name="__codelineno-3-19" href="#__codelineno-3-19"></a><span class="w">      </span><span class="o">}</span>
+</span><span id="__span-3-20"><a id="__codelineno-3-20" name="__codelineno-3-20" href="#__codelineno-3-20"></a><span class="w">    </span><span class="o">}</span>
+</span><span id="__span-3-21"><a id="__codelineno-3-21" name="__codelineno-3-21" href="#__codelineno-3-21"></a><span class="w">  </span><span class="o">}</span>
+</span><span id="__span-3-22"><a id="__codelineno-3-22" name="__codelineno-3-22" href="#__codelineno-3-22"></a><span class="o">}</span>
+</span></code></pre></div>
+<p><strong>GitLab CI</strong> (ce que vous allez écrire à l'exercice 2, dans <code>.gitlab-ci.yml</code>) :</p>
+<div class="language-yaml highlight"><pre><span></span><code><span id="__span-4-1"><a id="__codelineno-4-1" name="__codelineno-4-1" href="#__codelineno-4-1"></a><span class="nt">stages</span><span class="p">:</span><span class="w"> </span><span class="p p-Indicator">[</span><span class="nv">test</span><span class="p p-Indicator">,</span><span class="w"> </span><span class="nv">image</span><span class="p p-Indicator">]</span><span class="w">                    </span><span class="c1"># les étapes, dans l'ordre</span>
+</span><span id="__span-4-2"><a id="__codelineno-4-2" name="__codelineno-4-2" href="#__codelineno-4-2"></a>
+</span><span id="__span-4-3"><a id="__codelineno-4-3" name="__codelineno-4-3" href="#__codelineno-4-3"></a><span class="nt">tests</span><span class="p">:</span><span class="w">                                   </span><span class="c1"># ÉTAPE 1 : les tests</span>
+</span><span id="__span-4-4"><a id="__codelineno-4-4" name="__codelineno-4-4" href="#__codelineno-4-4"></a><span class="w">  </span><span class="nt">stage</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">test</span>
+</span><span id="__span-4-5"><a id="__codelineno-4-5" name="__codelineno-4-5" href="#__codelineno-4-5"></a><span class="w">  </span><span class="nt">image</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">maven:3.9-eclipse-temurin-21</span><span class="w">    </span><span class="c1"># OÙ : dans un conteneur lancé par le runner</span>
+</span><span id="__span-4-6"><a id="__codelineno-4-6" name="__codelineno-4-6" href="#__codelineno-4-6"></a><span class="w">  </span><span class="nt">script</span><span class="p">:</span>
+</span><span id="__span-4-7"><a id="__codelineno-4-7" name="__codelineno-4-7" href="#__codelineno-4-7"></a><span class="w">    </span><span class="p p-Indicator">-</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">cd api</span>
+</span><span id="__span-4-8"><a id="__codelineno-4-8" name="__codelineno-4-8" href="#__codelineno-4-8"></a><span class="w">    </span><span class="p p-Indicator">-</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">mvn -B verify</span>
+</span><span id="__span-4-9"><a id="__codelineno-4-9" name="__codelineno-4-9" href="#__codelineno-4-9"></a>
+</span><span id="__span-4-10"><a id="__codelineno-4-10" name="__codelineno-4-10" href="#__codelineno-4-10"></a><span class="nt">image-api</span><span class="p">:</span><span class="w">                               </span><span class="c1"># ÉTAPE 2 : l'image</span>
+</span><span id="__span-4-11"><a id="__codelineno-4-11" name="__codelineno-4-11" href="#__codelineno-4-11"></a><span class="w">  </span><span class="nt">stage</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">image</span>
+</span><span id="__span-4-12"><a id="__codelineno-4-12" name="__codelineno-4-12" href="#__codelineno-4-12"></a><span class="w">  </span><span class="nt">image</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">docker:27-cli</span>
+</span><span id="__span-4-13"><a id="__codelineno-4-13" name="__codelineno-4-13" href="#__codelineno-4-13"></a><span class="w">  </span><span class="nt">script</span><span class="p">:</span>
+</span><span id="__span-4-14"><a id="__codelineno-4-14" name="__codelineno-4-14" href="#__codelineno-4-14"></a><span class="w">    </span><span class="c1"># IDENTIFIANTS : fournis par GitLab à chaque job, rien à ranger</span>
+</span><span id="__span-4-15"><a id="__codelineno-4-15" name="__codelineno-4-15" href="#__codelineno-4-15"></a><span class="w">    </span><span class="p p-Indicator">-</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">echo "$CI_REGISTRY_PASSWORD" | docker login -u "$CI_REGISTRY_USER" --password-stdin "$CI_REGISTRY"</span>
+</span><span id="__span-4-16"><a id="__codelineno-4-16" name="__codelineno-4-16" href="#__codelineno-4-16"></a><span class="w">    </span><span class="c1"># TAG : le SHA court du commit, fourni par GitLab</span>
+</span><span id="__span-4-17"><a id="__codelineno-4-17" name="__codelineno-4-17" href="#__codelineno-4-17"></a><span class="w">    </span><span class="p p-Indicator">-</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">docker build -t $CI_REGISTRY_IMAGE/api:$CI_COMMIT_SHORT_SHA api/</span>
+</span><span id="__span-4-18"><a id="__codelineno-4-18" name="__codelineno-4-18" href="#__codelineno-4-18"></a><span class="w">    </span><span class="p p-Indicator">-</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">docker push $CI_REGISTRY_IMAGE/api:$CI_COMMIT_SHORT_SHA</span>
+</span></code></pre></div>
+<table>
+<thead>
+<tr>
+<th style="text-align: left;">Notion</th>
+<th style="text-align: left;">Jenkins</th>
+<th style="text-align: left;">GitLab CI</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td style="text-align: left;">Fichier</td>
+<td style="text-align: left;"><code>Jenkinsfile</code></td>
+<td style="text-align: left;"><code>.gitlab-ci.yml</code></td>
+</tr>
+<tr>
+<td style="text-align: left;">Une étape</td>
+<td style="text-align: left;"><code>stage('Tests') { … }</code></td>
+<td style="text-align: left;">un job (<code>tests:</code>) rattaché à un <code>stage</code></td>
+</tr>
+<tr>
+<td style="text-align: left;">Où s'exécute le travail</td>
+<td style="text-align: left;">un agent Jenkins (<code>agent</code>)</td>
+<td style="text-align: left;">un conteneur lancé par le runner (<code>image:</code>)</td>
+</tr>
+<tr>
+<td style="text-align: left;">Identifiants du registre</td>
+<td style="text-align: left;">rangés dans Jenkins, lus par <code>withCredentials</code></td>
+<td style="text-align: left;">fournis par GitLab : <code>$CI_REGISTRY_USER</code>, <code>$CI_REGISTRY_PASSWORD</code></td>
+</tr>
+<tr>
+<td style="text-align: left;">Tag de l'image</td>
+<td style="text-align: left;"><code>TAG</code>, tiré de <code>GIT_COMMIT</code></td>
+<td style="text-align: left;"><code>$CI_COMMIT_SHORT_SHA</code></td>
+</tr>
+</tbody>
+</table>
+<p>Le vrai <code>Jenkinsfile</code> du dépôt contient d'autres étapes (qualité, scan, signature, déploiement). Pour les voir, si vous êtes curieux : <code>grep -n "stage('" Jenkinsfile</code>. Vous ajouterez le <strong>scan</strong> à votre pipeline GitLab à l'exercice 4.</p>
+<div class="admonition question">
+<p class="admonition-title"><strong>À vous de répondre</strong></p>
+<ol>
+<li>Dans les deux pipelines, quelle étape passe <strong>avant</strong> l'image ? Pourquoi cet ordre ?</li>
+<li>Les deux nomment l'image d'après le <strong>commit</strong>. Quel avantage par rapport à <code>latest</code> ?</li>
+<li>Pour se connecter au registre, que faut-il préparer dans Jenkins ? Et dans GitLab ?</li>
+</ol>
+</div>
+<hr />
+<h2 id="exercice-2-ecrire-le-pipeline-de-padel365">Exercice 2 : Écrire le pipeline de Padel365<a class="headerlink" href="#exercice-2-ecrire-le-pipeline-de-padel365" title="Permanent link">&para;</a></h2>
+<div class="admonition abstract">
+<p class="admonition-title"><strong>Ce que vous allez comprendre</strong></p>
+<ul>
+<li>Un pipeline enchaîne des <strong>stages</strong> ; les jobs d'un stage ne démarrent que si le stage précédent a réussi.</li>
+<li>GitLab fournit au job des <strong>variables prédéfinies</strong> (registre, identifiants temporaires, commit) : aucun secret n'est écrit dans le fichier.</li>
+</ul>
+</div>
+<h3 id="etape-1-completer-gitlab-ciyml">Étape 1 : Compléter <code>.gitlab-ci.yml</code><a class="headerlink" href="#etape-1-completer-gitlab-ciyml" title="Permanent link">&para;</a></h3>
+<p><strong>À faire :</strong> créez <code>.gitlab-ci.yml</code> à la racine du dépôt (<code>micro .gitlab-ci.yml</code>), collez-y le squelette ci-dessous, puis remplacez les <strong>6</strong> <code>???</code>, numérotés de ① à ⑥ en fin de ligne.</p>
+<div class="admonition tip">
+<p class="admonition-title"><strong>Toutes les réponses sont déjà sous vos yeux</strong></p>
+<p>Ce fichier est l'extrait GitLab de l'<strong>exercice 1</strong>, avec quelques lignes de plus, déjà écrites (cache, rapport de tests). Gardez l'exercice 1 ouvert à côté : chaque <code>???</code> s'y trouve.</p>
+</div>
+<div class="language-yaml highlight"><pre><span></span><code><span id="__span-5-1"><a id="__codelineno-5-1" name="__codelineno-5-1" href="#__codelineno-5-1"></a><span class="c1"># Pipeline Padel365 : tester l'API, puis construire et publier son image</span>
+</span><span id="__span-5-2"><a id="__codelineno-5-2" name="__codelineno-5-2" href="#__codelineno-5-2"></a><span class="nt">stages</span><span class="p">:</span><span class="w"> </span><span class="p p-Indicator">[???,</span><span class="w"> </span><span class="p p-Indicator">???]</span><span class="w">                    </span><span class="c1"># ① les deux stages, dans l'ordre</span>
+</span><span id="__span-5-3"><a id="__codelineno-5-3" name="__codelineno-5-3" href="#__codelineno-5-3"></a>
+</span><span id="__span-5-4"><a id="__codelineno-5-4" name="__codelineno-5-4" href="#__codelineno-5-4"></a><span class="nt">variables</span><span class="p">:</span>
+</span><span id="__span-5-5"><a id="__codelineno-5-5" name="__codelineno-5-5" href="#__codelineno-5-5"></a><span class="w">  </span><span class="nt">IMAGE_API</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">$CI_REGISTRY_IMAGE/api</span><span class="w">   </span><span class="c1"># le nom de l'image dans le registre du projet</span>
+</span><span id="__span-5-6"><a id="__codelineno-5-6" name="__codelineno-5-6" href="#__codelineno-5-6"></a><span class="w">  </span><span class="c1"># Le registre GitLab refuse les attestations ajoutées par défaut par Docker récent</span>
+</span><span id="__span-5-7"><a id="__codelineno-5-7" name="__codelineno-5-7" href="#__codelineno-5-7"></a><span class="w">  </span><span class="nt">BUILDX_NO_DEFAULT_ATTESTATIONS</span><span class="p">:</span><span class="w"> </span><span class="s">"1"</span>
+</span><span id="__span-5-8"><a id="__codelineno-5-8" name="__codelineno-5-8" href="#__codelineno-5-8"></a>
+</span><span id="__span-5-9"><a id="__codelineno-5-9" name="__codelineno-5-9" href="#__codelineno-5-9"></a><span class="nt">tests</span><span class="p">:</span>
+</span><span id="__span-5-10"><a id="__codelineno-5-10" name="__codelineno-5-10" href="#__codelineno-5-10"></a><span class="w">  </span><span class="nt">stage</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">???</span><span class="w">                          </span><span class="c1"># ② le stage de ce job</span>
+</span><span id="__span-5-11"><a id="__codelineno-5-11" name="__codelineno-5-11" href="#__codelineno-5-11"></a><span class="w">  </span><span class="nt">image</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">???</span><span class="w">                          </span><span class="c1"># ③ l'image qui contient Maven et Java 21</span>
+</span><span id="__span-5-12"><a id="__codelineno-5-12" name="__codelineno-5-12" href="#__codelineno-5-12"></a><span class="w">  </span><span class="nt">variables</span><span class="p">:</span>
+</span><span id="__span-5-13"><a id="__codelineno-5-13" name="__codelineno-5-13" href="#__codelineno-5-13"></a><span class="w">    </span><span class="nt">MAVEN_OPTS</span><span class="p">:</span><span class="w"> </span><span class="s">"-Dmaven.repo.local=$CI_PROJECT_DIR/.m2"</span>
+</span><span id="__span-5-14"><a id="__codelineno-5-14" name="__codelineno-5-14" href="#__codelineno-5-14"></a><span class="w">  </span><span class="nt">cache</span><span class="p">:</span><span class="w">                              </span><span class="c1"># les bibliothèques Maven gardées d'un pipeline à l'autre</span>
+</span><span id="__span-5-15"><a id="__codelineno-5-15" name="__codelineno-5-15" href="#__codelineno-5-15"></a><span class="w">    </span><span class="nt">key</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">maven</span>
+</span><span id="__span-5-16"><a id="__codelineno-5-16" name="__codelineno-5-16" href="#__codelineno-5-16"></a><span class="w">    </span><span class="nt">paths</span><span class="p">:</span><span class="w"> </span><span class="p p-Indicator">[</span><span class="nv">.m2/</span><span class="p p-Indicator">]</span>
+</span><span id="__span-5-17"><a id="__codelineno-5-17" name="__codelineno-5-17" href="#__codelineno-5-17"></a><span class="w">  </span><span class="nt">script</span><span class="p">:</span>
+</span><span id="__span-5-18"><a id="__codelineno-5-18" name="__codelineno-5-18" href="#__codelineno-5-18"></a><span class="w">    </span><span class="p p-Indicator">-</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">cd api</span>
+</span><span id="__span-5-19"><a id="__codelineno-5-19" name="__codelineno-5-19" href="#__codelineno-5-19"></a><span class="w">    </span><span class="p p-Indicator">-</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">mvn -B -q ???</span><span class="w">                   </span><span class="c1"># ④ la phase Maven qui compile et lance les tests</span>
+</span><span id="__span-5-20"><a id="__codelineno-5-20" name="__codelineno-5-20" href="#__codelineno-5-20"></a><span class="w">  </span><span class="nt">artifacts</span><span class="p">:</span><span class="w">                          </span><span class="c1"># le rapport des tests, affiché dans GitLab</span>
+</span><span id="__span-5-21"><a id="__codelineno-5-21" name="__codelineno-5-21" href="#__codelineno-5-21"></a><span class="w">    </span><span class="nt">when</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">always</span>
+</span><span id="__span-5-22"><a id="__codelineno-5-22" name="__codelineno-5-22" href="#__codelineno-5-22"></a><span class="w">    </span><span class="nt">reports</span><span class="p">:</span>
+</span><span id="__span-5-23"><a id="__codelineno-5-23" name="__codelineno-5-23" href="#__codelineno-5-23"></a><span class="w">      </span><span class="nt">junit</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">api/target/surefire-reports/TEST-*.xml</span>
+</span><span id="__span-5-24"><a id="__codelineno-5-24" name="__codelineno-5-24" href="#__codelineno-5-24"></a>
+</span><span id="__span-5-25"><a id="__codelineno-5-25" name="__codelineno-5-25" href="#__codelineno-5-25"></a><span class="nt">image-api</span><span class="p">:</span>
+</span><span id="__span-5-26"><a id="__codelineno-5-26" name="__codelineno-5-26" href="#__codelineno-5-26"></a><span class="w">  </span><span class="nt">stage</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">???</span><span class="w">                          </span><span class="c1"># ⑤ le stage de ce job</span>
+</span><span id="__span-5-27"><a id="__codelineno-5-27" name="__codelineno-5-27" href="#__codelineno-5-27"></a><span class="w">  </span><span class="nt">image</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">docker:27-cli</span>
+</span><span id="__span-5-28"><a id="__codelineno-5-28" name="__codelineno-5-28" href="#__codelineno-5-28"></a><span class="w">  </span><span class="nt">script</span><span class="p">:</span>
+</span><span id="__span-5-29"><a id="__codelineno-5-29" name="__codelineno-5-29" href="#__codelineno-5-29"></a><span class="w">    </span><span class="p p-Indicator">-</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">echo "$CI_REGISTRY_PASSWORD" | docker login -u "$CI_REGISTRY_USER" --password-stdin "$CI_REGISTRY"</span>
+</span><span id="__span-5-30"><a id="__codelineno-5-30" name="__codelineno-5-30" href="#__codelineno-5-30"></a><span class="w">    </span><span class="p p-Indicator">-</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">docker build --label org.opencontainers.image.revision=$CI_COMMIT_SHA -t ???:??? api/</span><span class="w">   </span><span class="c1"># ⑥</span>
+</span><span id="__span-5-31"><a id="__codelineno-5-31" name="__codelineno-5-31" href="#__codelineno-5-31"></a><span class="w">    </span><span class="p p-Indicator">-</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">docker push ???:???</span><span class="w">             </span><span class="c1"># ⑥ le même nom complet que dans build</span>
+</span></code></pre></div>
+<table>
+<thead>
+<tr>
+<th style="text-align: center;">N°</th>
+<th style="text-align: left;">Ce qu'il faut écrire</th>
+<th style="text-align: left;">Où le trouver dans l'exercice 1 (extrait GitLab)</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td style="text-align: center;">①</td>
+<td style="text-align: left;">les deux noms de stage, dans l'ordre</td>
+<td style="text-align: left;">la ligne <code>stages:</code></td>
+</tr>
+<tr>
+<td style="text-align: center;">②</td>
+<td style="text-align: left;">le stage des tests</td>
+<td style="text-align: left;"><code>stage:</code> du job <code>tests</code></td>
+</tr>
+<tr>
+<td style="text-align: center;">③</td>
+<td style="text-align: left;">l'image Maven + Java 21</td>
+<td style="text-align: left;"><code>image:</code> du job <code>tests</code></td>
+</tr>
+<tr>
+<td style="text-align: center;">④</td>
+<td style="text-align: left;">la phase Maven</td>
+<td style="text-align: left;">la commande <code>mvn -B …</code></td>
+</tr>
+<tr>
+<td style="text-align: center;">⑤</td>
+<td style="text-align: left;">le stage de l'image</td>
+<td style="text-align: left;"><code>stage:</code> du job <code>image-api</code></td>
+</tr>
+<tr>
+<td style="text-align: center;">⑥</td>
+<td style="text-align: left;">nom de l'image <code>:</code> tag du commit, <strong>4 fois le même texte</strong> (2 dans <code>build</code>, 2 dans <code>push</code>)</td>
+<td style="text-align: left;">la ligne <code>docker push</code> ; ici le nom de l'image est rangé dans <code>$IMAGE_API</code></td>
+</tr>
+</tbody>
+</table>
+<p>Pour finir, vérifiez qu'il ne reste aucun <code>???</code> (aucune ligne affichée = terminé) :</p>
+<div class="language-bash highlight"><pre><span></span><code><span id="__span-6-1"><a id="__codelineno-6-1" name="__codelineno-6-1" href="#__codelineno-6-1"></a><span class="c1"># Affiche les lignes qui contiennent encore ???</span>
+</span><span id="__span-6-2"><a id="__codelineno-6-2" name="__codelineno-6-2" href="#__codelineno-6-2"></a>grep<span class="w"> </span>-n<span class="w"> </span><span class="s2">"???"</span><span class="w"> </span>.gitlab-ci.yml
+</span></code></pre></div>
+<details class="tip">
+<summary><strong>Indice : ⑥, le nom complet de l'image</strong></summary>
+<p>Deux morceaux séparés par <code>:</code> : à gauche le nom de l'image, <code>$IMAGE_API</code> ; à droite le tag, la variable de GitLab qui donne le SHA court du commit, <code>$CI_COMMIT_SHORT_SHA</code>. Cela donne <code>$IMAGE_API:$CI_COMMIT_SHORT_SHA</code>, à l'identique dans <code>build</code> et dans <code>push</code>.</p>
+</details>
+<details class="success">
+<summary><strong>Réponse : les six <code>???</code></strong></summary>
+<table>
+<thead>
+<tr>
+<th style="text-align: center;">N°</th>
+<th style="text-align: left;">Réponse</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td style="text-align: center;">①</td>
+<td style="text-align: left;"><code>test, image</code></td>
+</tr>
+<tr>
+<td style="text-align: center;">②</td>
+<td style="text-align: left;"><code>test</code></td>
+</tr>
+<tr>
+<td style="text-align: center;">③</td>
+<td style="text-align: left;"><code>maven:3.9-eclipse-temurin-21</code></td>
+</tr>
+<tr>
+<td style="text-align: center;">④</td>
+<td style="text-align: left;"><code>verify</code></td>
+</tr>
+<tr>
+<td style="text-align: center;">⑤</td>
+<td style="text-align: left;"><code>image</code></td>
+</tr>
+<tr>
+<td style="text-align: center;">⑥</td>
+<td style="text-align: left;"><code>$IMAGE_API:$CI_COMMIT_SHORT_SHA</code> (dans <code>build</code> et dans <code>push</code>)</td>
+</tr>
+</tbody>
+</table>
+<p>Le fichier complet est en <a href="#annexe-gitlab-ci-complet">annexe, à la fin de l'atelier</a>.</p>
+</details>
+<h3 id="etape-2-pousser-et-suivre-le-pipeline">Étape 2 : Pousser et suivre le pipeline<a class="headerlink" href="#etape-2-pousser-et-suivre-le-pipeline" title="Permanent link">&para;</a></h3>
+<p><strong>À faire :</strong> vérifiez la syntaxe YAML, validez, puis poussez votre branche.</p>
+<p><strong>Terminal <code>bootstrap</code>, dossier <code>~/padel365</code></strong></p>
+<div class="language-bash highlight"><pre><span></span><code><span id="__span-7-1"><a id="__codelineno-7-1" name="__codelineno-7-1" href="#__codelineno-7-1"></a><span class="c1"># Vérifie que le fichier est du YAML valide (aucune sortie = valide)</span>
+</span><span id="__span-7-2"><a id="__codelineno-7-2" name="__codelineno-7-2" href="#__codelineno-7-2"></a>python3<span class="w"> </span>-c<span class="w"> </span><span class="s2">"import yaml,sys; yaml.safe_load(open('.gitlab-ci.yml'))"</span>
+</span><span id="__span-7-3"><a id="__codelineno-7-3" name="__codelineno-7-3" href="#__codelineno-7-3"></a><span class="c1"># Ajoute le pipeline au prochain commit</span>
+</span><span id="__span-7-4"><a id="__codelineno-7-4" name="__codelineno-7-4" href="#__codelineno-7-4"></a>git<span class="w"> </span>add<span class="w"> </span>.gitlab-ci.yml
+</span><span id="__span-7-5"><a id="__codelineno-7-5" name="__codelineno-7-5" href="#__codelineno-7-5"></a><span class="c1"># Enregistre le commit</span>
+</span><span id="__span-7-6"><a id="__codelineno-7-6" name="__codelineno-7-6" href="#__codelineno-7-6"></a>git<span class="w"> </span>commit<span class="w"> </span>-m<span class="w"> </span><span class="s2">"ci: tester l'API et publier son image"</span>
+</span><span id="__span-7-7"><a id="__codelineno-7-7" name="__codelineno-7-7" href="#__codelineno-7-7"></a><span class="c1"># Pousse votre branche : GitLab déclenche le pipeline (-f : remplace celle d'un essai précédent)</span>
+</span><span id="__span-7-8"><a id="__codelineno-7-8" name="__codelineno-7-8" href="#__codelineno-7-8"></a>git<span class="w"> </span>push<span class="w"> </span>-f<span class="w"> </span>-u<span class="w"> </span>origin<span class="w"> </span>ci/&lt;prenom&gt;
+</span></code></pre></div>
+<p><strong>À faire :</strong> dans GitLab, ouvrez votre pipeline, puis le journal du job <code>image-api</code>. Suivez les repères rouges des captures.</p>
+<p><strong>Trouver votre pipeline</strong> (projet <code>padel365/padel365</code>) :</p>
+<p><img alt="Pipeline réussi sur la branche ci/lea : repères 1 à 5, menu Build › Pipelines, branche, job tests, job image-api, onglet Tests" src="../img/atelier05-gitlab-pipeline-vert-annote.png" /></p>
+<table>
+<thead>
+<tr>
+<th style="text-align: center;">Repère</th>
+<th style="text-align: left;">Où cliquer, quoi regarder</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td style="text-align: center;">1</td>
+<td style="text-align: left;">Menu de gauche <strong>Build</strong> → <strong>Pipelines</strong> : la liste des pipelines. Ouvrez le plus récent de <strong>votre</strong> branche (son numéro <code>#…</code>).</td>
+</tr>
+<tr>
+<td style="text-align: center;">2</td>
+<td style="text-align: left;">Votre branche, <code>ci/&lt;prenom&gt;</code> : vérifiez que c'est bien la vôtre.</td>
+</tr>
+<tr>
+<td style="text-align: center;">3</td>
+<td style="text-align: left;">Le job <strong><code>tests</code></strong> (stage <code>test</code>) : cliquez dessus pour lire son journal.</td>
+</tr>
+<tr>
+<td style="text-align: center;">4</td>
+<td style="text-align: left;">Le job <strong><code>image-api</code></strong> (stage <code>image</code>) : il ne démarre qu'après <code>tests</code>. Cliquez dessus pour lire son journal.</td>
+</tr>
+<tr>
+<td style="text-align: center;">5</td>
+<td style="text-align: left;">L'onglet <strong>Tests</strong> : le nombre de tests exécutés et leur résultat.</td>
+</tr>
+</tbody>
+</table>
+<p><strong>Lire le journal d'un job</strong> (après un clic sur <code>image-api</code>) :</p>
+<p><img alt="Journal du job image-api : repères 1 à 5, menu Build › Jobs, nom du job, digest de l'image taguée par le commit, Job succeeded, commit" src="../img/atelier05-gitlab-job-image-annote.png" /></p>
+<table>
+<thead>
+<tr>
+<th style="text-align: center;">Repère</th>
+<th style="text-align: left;">Où cliquer, quoi regarder</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td style="text-align: center;">1</td>
+<td style="text-align: left;">Autre chemin : <strong>Build</strong> → <strong>Jobs</strong> liste tous les jobs ; cliquez sur le vôtre.</td>
+</tr>
+<tr>
+<td style="text-align: center;">2</td>
+<td style="text-align: left;">Le job ouvert et son statut (<strong>Passed</strong> en vert, <strong>Failed</strong> en rouge).</td>
+</tr>
+<tr>
+<td style="text-align: center;">3</td>
+<td style="text-align: left;">Fin du journal : le <strong>tag</strong> de l'image (votre SHA court) et son <strong>digest</strong>, l'empreinte unique de l'image publiée.</td>
+</tr>
+<tr>
+<td style="text-align: center;">4</td>
+<td style="text-align: left;"><strong>Job succeeded</strong> : la dernière ligne dit si le job a réussi.</td>
+</tr>
+<tr>
+<td style="text-align: center;">5</td>
+<td style="text-align: left;">Le <strong>commit</strong> qui a déclenché le job : le même SHA court que le tag.</td>
+</tr>
+</tbody>
+</table>
+<details class="tip">
+<summary><strong>Indice : le pipeline échoue ou n'apparaît pas</strong></summary>
+<ul>
+<li><strong>Aucun pipeline</strong> : le fichier ne s'appelle pas exactement <code>.gitlab-ci.yml</code>, ou n'est pas à la racine. <code>git show --stat HEAD</code>.</li>
+<li><strong><code>yaml invalid</code></strong> dans GitLab : une indentation est fausse ; <strong>Build</strong> → <strong>Pipeline editor</strong> montre la ligne en cause.</li>
+<li><strong><code>tests</code> échoue</strong> sur <code>Unknown lifecycle phase</code> : la phase Maven est mal écrite.</li>
+<li><strong><code>image-api</code> : <code>invalid reference format</code></strong> : le nom d'image est incomplet (<code>$IMAGE_API:</code> sans tag, ou espace en trop).</li>
+<li><strong><code>pending</code> longtemps</strong> : le runner partagé traite les pipelines de la salle ; patientez.</li>
+</ul>
+</details>
+<div class="admonition question">
+<p class="admonition-title"><strong>À vous de répondre</strong></p>
+<ol>
+<li>Combien de tests ont été exécutés ? Où GitLab les affiche-t-il (onglet <strong>Tests</strong> du pipeline) ?</li>
+<li>Combien de temps a duré chaque job (colonne de droite du pipeline) ? Lequel est le plus long ?</li>
+<li>Vous n'avez écrit aucun mot de passe dans le fichier. Qui fournit <code>CI_REGISTRY_USER</code> et <code>CI_REGISTRY_PASSWORD</code> au job ?</li>
+</ol>
+</div>
+<hr />
+<h2 id="exercice-3-tracer-limage-jusquau-commit">Exercice 3 : Tracer l'image jusqu'au commit<a class="headerlink" href="#exercice-3-tracer-limage-jusquau-commit" title="Permanent link">&para;</a></h2>
+<div class="admonition abstract">
+<p class="admonition-title"><strong>Ce que vous allez comprendre</strong></p>
+<ul>
+<li>Chaque version qui tournera en production est <strong>traçable</strong> jusqu'à son commit, donc jusqu'à son code, sa revue et son pipeline.</li>
+<li>Aucune commande n'a été tapée sur un serveur : l'image est un produit de la CI.</li>
+</ul>
+</div>
+<p><strong>À faire :</strong> retrouvez votre image dans le registre, téléchargez-la sur <code>bootstrap</code> et lisez l'étiquette posée par la CI.</p>
+<p><strong>Terminal <code>bootstrap</code>, dossier <code>~/padel365</code></strong></p>
+<div class="language-bash highlight"><pre><span></span><code><span id="__span-8-1"><a id="__codelineno-8-1" name="__codelineno-8-1" href="#__codelineno-8-1"></a><span class="c1"># SHA court de votre dernier commit (8 caractères, comme GitLab)</span>
+</span><span id="__span-8-2"><a id="__codelineno-8-2" name="__codelineno-8-2" href="#__codelineno-8-2"></a>git<span class="w"> </span>rev-parse<span class="w"> </span>--short<span class="o">=</span><span class="m">8</span><span class="w"> </span>HEAD
+</span><span id="__span-8-3"><a id="__codelineno-8-3" name="__codelineno-8-3" href="#__codelineno-8-3"></a><span class="c1"># Le range dans la variable TAG (remplacez &lt;sha&gt; par la valeur affichée)</span>
+</span><span id="__span-8-4"><a id="__codelineno-8-4" name="__codelineno-8-4" href="#__codelineno-8-4"></a><span class="nv">TAG</span><span class="o">=</span>&lt;sha&gt;
+</span><span id="__span-8-5"><a id="__codelineno-8-5" name="__codelineno-8-5" href="#__codelineno-8-5"></a><span class="c1"># Connexion au registre : identifiant GitLab et jeton (rien n'est demandé si c'est déjà fait)</span>
+</span><span id="__span-8-6"><a id="__codelineno-8-6" name="__codelineno-8-6" href="#__codelineno-8-6"></a>docker<span class="w"> </span>login<span class="w"> </span><span class="nv">$REGISTRE</span>
+</span><span id="__span-8-7"><a id="__codelineno-8-7" name="__codelineno-8-7" href="#__codelineno-8-7"></a><span class="c1"># Télécharge l'image construite par la CI</span>
+</span><span id="__span-8-8"><a id="__codelineno-8-8" name="__codelineno-8-8" href="#__codelineno-8-8"></a>docker<span class="w"> </span>pull<span class="w"> </span><span class="nv">$REGISTRE</span>/padel365/padel365/api:<span class="nv">$TAG</span>
+</span><span id="__span-8-9"><a id="__codelineno-8-9" name="__codelineno-8-9" href="#__codelineno-8-9"></a><span class="c1"># L'étiquette OCI posée par la CI : le commit complet</span>
+</span><span id="__span-8-10"><a id="__codelineno-8-10" name="__codelineno-8-10" href="#__codelineno-8-10"></a>docker<span class="w"> </span>inspect<span class="w"> </span><span class="nv">$REGISTRE</span>/padel365/padel365/api:<span class="nv">$TAG</span><span class="w"> </span><span class="p">|</span><span class="w"> </span>grep<span class="w"> </span>revision
+</span><span id="__span-8-11"><a id="__codelineno-8-11" name="__codelineno-8-11" href="#__codelineno-8-11"></a><span class="c1"># Le commit complet, côté Git</span>
+</span><span id="__span-8-12"><a id="__codelineno-8-12" name="__codelineno-8-12" href="#__codelineno-8-12"></a>git<span class="w"> </span>rev-parse<span class="w"> </span>HEAD
+</span></code></pre></div>
+<details class="tip">
+<summary><strong>Indice : <code>manifest unknown</code></strong></summary>
+<p>GitLab tronque <code>CI_COMMIT_SHORT_SHA</code> à 8 caractères. Vérifiez le tag exact dans <strong>Deploy</strong> → <strong>Container Registry</strong> → <code>api</code>.</p>
+</details>
+<p><strong>Retrouver l'image dans le registre</strong> :</p>
+<p><img alt="Registre GitLab, dépôt api : repères 1 à 4, menu Deploy › Container registry, dépôt api, tag publié par la CI, date de publication" src="../img/atelier05-gitlab-registre-sha-annote.png" /></p>
+<table>
+<thead>
+<tr>
+<th style="text-align: center;">Repère</th>
+<th style="text-align: left;">Où cliquer, quoi regarder</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td style="text-align: center;">1</td>
+<td style="text-align: left;">Menu de gauche <strong>Deploy</strong> → <strong>Container registry</strong> : la liste des dépôts d'images du projet.</td>
+</tr>
+<tr>
+<td style="text-align: center;">2</td>
+<td style="text-align: left;">Cliquez sur le dépôt <strong><code>api</code></strong> : les images de l'API.</td>
+</tr>
+<tr>
+<td style="text-align: center;">3</td>
+<td style="text-align: left;">Votre <strong>tag</strong> : le SHA court de votre commit (ici <code>bfaca882</code>), à côté des versions publiées à la main (<code>1.4.0</code>, <code>1.4.1</code>).</td>
+</tr>
+<tr>
+<td style="text-align: center;">4</td>
+<td style="text-align: left;">Quand l'image a été publiée, et le début de son <strong>digest</strong> : le même que dans le journal du job.</td>
+</tr>
+</tbody>
+</table>
+<div class="admonition question">
+<p class="admonition-title"><strong>À vous de répondre</strong></p>
+<ol>
+<li>Les deux commits affichés sont-ils identiques ? En cas d'incident en production, comment remonteriez-vous de l'image au code ?</li>
+<li>Dans <strong>Deploy</strong> → <strong>Container Registry</strong> → <code>api</code>, combien de tags voyez-vous ? Que se passerait-il si personne n'en supprimait jamais ?</li>
+</ol>
+</div>
+<hr />
+<h2 id="exercice-4-ajouter-la-securite-au-pipeline">Exercice 4 : Ajouter la sécurité au pipeline<a class="headerlink" href="#exercice-4-ajouter-la-securite-au-pipeline" title="Permanent link">&para;</a></h2>
+<div class="admonition abstract">
+<p class="admonition-title"><strong>Ce que vous allez comprendre</strong></p>
+<ul>
+<li>La sécurité fait partie du pipeline, comme les tests : à chaque commit, un outil <strong>analyse l'image</strong> et liste les <strong>vulnérabilités connues</strong> (CVE) de ses paquets et bibliothèques.</li>
+<li>On choisit ce qui <strong>bloque</strong> : ici, une faille <strong>critique</strong> corrigeable. Pour l'atelier, le job prévient sans bloquer (<code>allow_failure</code>).</li>
+<li>Le pipeline contient déjà deux règles de sécurité : <strong>aucun secret</strong> dans le fichier, et une image <strong>traçable</strong> jusqu'à son commit.</li>
+</ul>
+</div>
+<p><strong>À faire :</strong> ajoutez un stage <code>scan</code> et un job <code>scan-api</code> qui analyse l'image avec <strong>Trivy</strong>, puis poussez. Le job est expliqué ligne à ligne dans la diapositive « GitLab CI, pas à pas · la sécurité ».</p>
+<p><strong>Terminal <code>bootstrap</code>, dossier <code>~/padel365</code></strong></p>
+<div class="language-bash highlight"><pre><span></span><code><span id="__span-9-1"><a id="__codelineno-9-1" name="__codelineno-9-1" href="#__codelineno-9-1"></a><span class="c1"># Ouvre le pipeline dans l'éditeur</span>
+</span><span id="__span-9-2"><a id="__codelineno-9-2" name="__codelineno-9-2" href="#__codelineno-9-2"></a>micro<span class="w"> </span>.gitlab-ci.yml
+</span></code></pre></div>
+<p>Dans <code>micro</code> :</p>
+<ol>
+<li>Sur la ligne <code>stages: [test, image]</code> (en haut du fichier), ajoutez <code>, scan</code> avant le <code>]</code> : la ligne devient <code>stages: [test, image, scan]</code>.</li>
+<li>Allez à la toute fin du fichier (<code>Ctrl+Fin</code>), puis appuyez sur <code>Entrée</code> pour commencer une ligne vide.</li>
+<li>Collez le bloc ci-dessous <strong>en entier</strong> (clic droit ou <code>Ctrl+Maj+V</code>, pas <code>Ctrl+V</code>). <code>scan-api:</code> doit être collé tout à gauche, sans espace devant.</li>
+<li>Enregistrez (<code>Ctrl+S</code>), puis quittez (<code>Ctrl+Q</code>).</li>
+</ol>
+<div class="language-yaml highlight"><pre><span></span><code><span id="__span-10-1"><a id="__codelineno-10-1" name="__codelineno-10-1" href="#__codelineno-10-1"></a><span class="nt">scan-api</span><span class="p">:</span>
+</span><span id="__span-10-2"><a id="__codelineno-10-2" name="__codelineno-10-2" href="#__codelineno-10-2"></a><span class="w">  </span><span class="nt">stage</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">scan</span><span class="w">                                   </span><span class="c1"># après l'image : on analyse ce qui a été publié</span>
+</span><span id="__span-10-3"><a id="__codelineno-10-3" name="__codelineno-10-3" href="#__codelineno-10-3"></a><span class="w">  </span><span class="nt">image</span><span class="p">:</span><span class="w"> </span><span class="p p-Indicator">{</span><span class="nt"> name</span><span class="p">:</span><span class="w"> </span><span class="nv">aquasec/trivy</span><span class="p p-Indicator">:</span><span class="nv">0.76.2</span><span class="p p-Indicator">,</span><span class="nt"> entrypoint</span><span class="p">:</span><span class="w"> </span><span class="p p-Indicator">[</span><span class="s">""</span><span class="p p-Indicator">]</span><span class="w"> </span><span class="p p-Indicator">}</span>
+</span><span id="__span-10-4"><a id="__codelineno-10-4" name="__codelineno-10-4" href="#__codelineno-10-4"></a><span class="w">  </span><span class="nt">allow_failure</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">true</span><span class="w">                           </span><span class="c1"># atelier : le job prévient (orange) sans bloquer</span>
+</span><span id="__span-10-5"><a id="__codelineno-10-5" name="__codelineno-10-5" href="#__codelineno-10-5"></a><span class="w">  </span><span class="nt">variables</span><span class="p">:</span>
+</span><span id="__span-10-6"><a id="__codelineno-10-6" name="__codelineno-10-6" href="#__codelineno-10-6"></a><span class="w">    </span><span class="nt">TRIVY_USERNAME</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">$CI_REGISTRY_USER</span><span class="w">           </span><span class="c1"># Trivy lit le registre avec les identifiants du job</span>
+</span><span id="__span-10-7"><a id="__codelineno-10-7" name="__codelineno-10-7" href="#__codelineno-10-7"></a><span class="w">    </span><span class="nt">TRIVY_PASSWORD</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">$CI_REGISTRY_PASSWORD</span>
+</span><span id="__span-10-8"><a id="__codelineno-10-8" name="__codelineno-10-8" href="#__codelineno-10-8"></a><span class="w">  </span><span class="nt">script</span><span class="p">:</span>
+</span><span id="__span-10-9"><a id="__codelineno-10-9" name="__codelineno-10-9" href="#__codelineno-10-9"></a><span class="w">    </span><span class="c1"># Liste les failles HIGH et CRITICAL qui ont un correctif ; code 1 s'il y en a</span>
+</span><span id="__span-10-10"><a id="__codelineno-10-10" name="__codelineno-10-10" href="#__codelineno-10-10"></a><span class="w">    </span><span class="p p-Indicator">-</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">trivy image --exit-code 1 --severity HIGH,CRITICAL --ignore-unfixed $IMAGE_API:$CI_COMMIT_SHORT_SHA</span>
+</span></code></pre></div>
+<div class="language-bash highlight"><pre><span></span><code><span id="__span-11-1"><a id="__codelineno-11-1" name="__codelineno-11-1" href="#__codelineno-11-1"></a><span class="c1"># Vérifie : la liste des stages, puis le nouveau job</span>
+</span><span id="__span-11-2"><a id="__codelineno-11-2" name="__codelineno-11-2" href="#__codelineno-11-2"></a>grep<span class="w"> </span>-n<span class="w"> </span><span class="s2">"^stages\|scan"</span><span class="w"> </span>.gitlab-ci.yml
+</span><span id="__span-11-3"><a id="__codelineno-11-3" name="__codelineno-11-3" href="#__codelineno-11-3"></a><span class="c1"># Vérifie que le fichier est toujours du YAML valide (aucune sortie = valide)</span>
+</span><span id="__span-11-4"><a id="__codelineno-11-4" name="__codelineno-11-4" href="#__codelineno-11-4"></a>python3<span class="w"> </span>-c<span class="w"> </span><span class="s2">"import yaml,sys; yaml.safe_load(open('.gitlab-ci.yml'))"</span>
+</span><span id="__span-11-5"><a id="__codelineno-11-5" name="__codelineno-11-5" href="#__codelineno-11-5"></a><span class="c1"># Valide et pousse : un nouveau pipeline démarre, avec trois stages</span>
+</span><span id="__span-11-6"><a id="__codelineno-11-6" name="__codelineno-11-6" href="#__codelineno-11-6"></a>git<span class="w"> </span>commit<span class="w"> </span>-am<span class="w"> </span><span class="s2">"ci: analyser l'image avec Trivy"</span>
+</span><span id="__span-11-7"><a id="__codelineno-11-7" name="__codelineno-11-7" href="#__codelineno-11-7"></a>git<span class="w"> </span>push
+</span></code></pre></div>
+<p><strong>À faire :</strong> ouvrez le nouveau pipeline (<strong>Build</strong> → <strong>Pipelines</strong>, repère 1 de la première capture) : il a maintenant <strong>trois</strong> colonnes, <code>test</code>, <code>image</code> et <code>scan</code>. Quand <code>scan-api</code> est terminé, cliquez dessus et lisez la <strong>fin</strong> de son journal : un tableau par cible analysée (le système de l'image, puis les bibliothèques Java), avec pour chaque faille sa bibliothèque, son identifiant <code>CVE-…</code>, sa gravité et la version qui la corrige.</p>
+<table>
+<thead>
+<tr>
+<th style="text-align: left;">Ce que vous voyez</th>
+<th style="text-align: left;">Ce que cela veut dire</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td style="text-align: left;"><code>scan-api</code> <strong>vert</strong></td>
+<td style="text-align: left;">aucune faille HIGH ou CRITICAL corrigeable dans l'image</td>
+</tr>
+<tr>
+<td style="text-align: left;"><code>scan-api</code> <strong>orange</strong> (point d'exclamation), pipeline <strong>vert</strong></td>
+<td style="text-align: left;">des failles ont été trouvées ; <code>allow_failure: true</code> laisse passer le pipeline, mais l'équipe est prévenue</td>
+</tr>
+<tr>
+<td style="text-align: left;"><code>scan-api</code> en <code>pending</code> une à deux minutes</td>
+<td style="text-align: left;">Trivy télécharge d'abord sa base de vulnérabilités : c'est normal</td>
+</tr>
+</tbody>
+</table>
+<details class="tip">
+<summary><strong>Indice : le job ou le pipeline échoue</strong></summary>
+<ul>
+<li><strong><code>yaml invalid</code></strong> ou <strong>erreur de <code>python3</code></strong> : le bloc a été collé avec une indentation différente, ou pas tout à la fin du fichier. Rouvrez <code>micro .gitlab-ci.yml</code> : <code>scan-api:</code> doit commencer tout à gauche, comme <code>image-api:</code>, et chaque ligne du bloc garder ses espaces. Comparez avec l'<a href="#annexe-gitlab-ci-complet">annexe</a> ; en cas de doute, copiez l'annexe telle quelle.</li>
+<li><strong>Pas de colonne <code>scan</code></strong> : la ligne <code>stages:</code> n'a pas été modifiée. <code>grep -n "^stages" .gitlab-ci.yml</code> doit afficher <code>[test, image, scan]</code> ; sinon, rouvrez <code>micro .gitlab-ci.yml</code> et corrigez-la (étape 1).</li>
+<li><strong><code>UNAUTHORIZED</code></strong> dans le journal : les deux lignes <code>TRIVY_USERNAME</code> et <code>TRIVY_PASSWORD</code> manquent ou sont mal écrites.</li>
+</ul>
+</details>
+<div class="admonition question">
+<p class="admonition-title"><strong>À vous de répondre</strong></p>
+<ol>
+<li>Votre job <code>scan-api</code> est-il vert ou orange ? Combien de failles HIGH et CRITICAL indique la ligne <code>Total:</code> ?</li>
+<li>Que faudrait-il changer pour que le scan <strong>bloque</strong> vraiment le pipeline ?</li>
+</ol>
+</div>
+<hr />
+<h2 id="exercice-5-un-test-en-echec-bloque-la-livraison">Exercice 5 : Un test en échec bloque la livraison<a class="headerlink" href="#exercice-5-un-test-en-echec-bloque-la-livraison" title="Permanent link">&para;</a></h2>
+<div class="admonition abstract">
+<p class="admonition-title"><strong>Ce que vous allez comprendre</strong></p>
+<ul>
+<li>L'intégration continue ne sert que si elle <strong>arrête</strong> ce qui est cassé : pas de test vert, pas d'image.</li>
+</ul>
+</div>
+<p><strong>À faire :</strong> simulez une régression (un test attend désormais le mauvais vainqueur), poussez, et observez le pipeline.</p>
+<p><strong>Terminal <code>bootstrap</code>, dossier <code>~/padel365</code></strong></p>
+<div class="language-bash highlight"><pre><span></span><code><span id="__span-12-1"><a id="__codelineno-12-1" name="__codelineno-12-1" href="#__codelineno-12-1"></a><span class="c1"># Le test « victoire en deux sets » (ligne 15) : remplacez Equipe.A par Equipe.B, puis Ctrl+S et Ctrl+Q ; il échouera</span>
+</span><span id="__span-12-2"><a id="__codelineno-12-2" name="__codelineno-12-2" href="#__codelineno-12-2"></a>micro<span class="w"> </span>api/src/test/java/fr/padel365/match/ScoreTest.java
+</span><span id="__span-12-3"><a id="__codelineno-12-3" name="__codelineno-12-3" href="#__codelineno-12-3"></a><span class="c1"># Montre la modification</span>
+</span><span id="__span-12-4"><a id="__codelineno-12-4" name="__codelineno-12-4" href="#__codelineno-12-4"></a>git<span class="w"> </span>diff<span class="w"> </span>--stat
+</span><span id="__span-12-5"><a id="__codelineno-12-5" name="__codelineno-12-5" href="#__codelineno-12-5"></a><span class="c1"># Valide la régression</span>
+</span><span id="__span-12-6"><a id="__codelineno-12-6" name="__codelineno-12-6" href="#__codelineno-12-6"></a>git<span class="w"> </span>commit<span class="w"> </span>-am<span class="w"> </span><span class="s2">"test: régression volontaire"</span>
+</span><span id="__span-12-7"><a id="__codelineno-12-7" name="__codelineno-12-7" href="#__codelineno-12-7"></a><span class="c1"># Pousse la régression sur GitLab</span>
+</span><span id="__span-12-8"><a id="__codelineno-12-8" name="__codelineno-12-8" href="#__codelineno-12-8"></a>git<span class="w"> </span>push
+</span></code></pre></div>
+<p><strong>À faire :</strong> ouvrez le nouveau pipeline et repérez l'échec, en suivant les repères de la capture.</p>
+<p><img alt="Pipeline en échec : repères 1 à 4, statut Failed, onglet Tests, 1 test en échec, ligne du job tests" src="../img/atelier05-gitlab-tests-rouge-annote.png" /></p>
+<table>
+<thead>
+<tr>
+<th style="text-align: center;">Repère</th>
+<th style="text-align: left;">Où cliquer, quoi regarder</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td style="text-align: center;">1</td>
+<td style="text-align: left;">Le statut du pipeline : <strong>Failed</strong>, en rouge.</td>
+</tr>
+<tr>
+<td style="text-align: center;">2</td>
+<td style="text-align: left;">L'onglet <strong>Tests</strong> du pipeline.</td>
+</tr>
+<tr>
+<td style="text-align: center;">3</td>
+<td style="text-align: left;">Le nombre de tests en échec (<strong>failures</strong>).</td>
+</tr>
+<tr>
+<td style="text-align: center;">4</td>
+<td style="text-align: left;">Le job <code>tests</code> : cliquez sur la ligne pour voir <strong>quel</strong> test a échoué et la valeur attendue.</td>
+</tr>
+</tbody>
+</table>
+<p><strong>À faire :</strong> quand le pipeline est rouge, annulez la régression par un nouveau commit et poussez-le.</p>
+<p><strong>Terminal <code>bootstrap</code>, dossier <code>~/padel365</code></strong></p>
+<div class="language-bash highlight"><pre><span></span><code><span id="__span-13-1"><a id="__codelineno-13-1" name="__codelineno-13-1" href="#__codelineno-13-1"></a><span class="c1"># Crée un commit inverse du dernier : l'historique garde l'erreur et sa correction</span>
+</span><span id="__span-13-2"><a id="__codelineno-13-2" name="__codelineno-13-2" href="#__codelineno-13-2"></a>git<span class="w"> </span>revert<span class="w"> </span>HEAD<span class="w"> </span>--no-edit
+</span><span id="__span-13-3"><a id="__codelineno-13-3" name="__codelineno-13-3" href="#__codelineno-13-3"></a><span class="c1"># Pousse la correction : le pipeline redevient vert</span>
+</span><span id="__span-13-4"><a id="__codelineno-13-4" name="__codelineno-13-4" href="#__codelineno-13-4"></a>git<span class="w"> </span>push
+</span></code></pre></div>
+<div class="admonition question">
+<p class="admonition-title"><strong>À vous de répondre</strong></p>
+<ol>
+<li>Quel job a échoué ? Les jobs <code>image-api</code> et <code>scan-api</code> ont-ils été exécutés ? Une image a-t-elle été publiée pour ce commit ?</li>
+<li>Où lisez-vous le nom du test en échec et la valeur attendue ?</li>
+</ol>
+</div>
+<hr />
+<h2 id="exercice-6-proposer-son-travail-dans-une-merge-request">Exercice 6 : Proposer son travail dans une Merge Request<a class="headerlink" href="#exercice-6-proposer-son-travail-dans-une-merge-request" title="Permanent link">&para;</a></h2>
+<div class="admonition abstract">
+<p class="admonition-title"><strong>Ce que vous allez comprendre</strong></p>
+<ul>
+<li>Personne ne pousse sur <code>main</code> : on <strong>propose</strong> une modification, la machine vérifie, un collègue relit.</li>
+<li>La <em>Merge Request</em> réunit au même endroit le code, le résultat du pipeline et la discussion.</li>
+</ul>
+</div>
+<p><strong>À faire :</strong> quand votre pipeline est vert, ouvrez une Merge Request, puis échangez vos relectures en binôme.</p>
+<ol>
+<li>Dans GitLab : <strong>Code</strong> → <strong>Merge requests</strong> → <strong>New merge request</strong>.</li>
+<li>Branche source : <code>ci/&lt;prenom&gt;</code> ; branche cible : <code>main</code>. Cliquez sur <strong>Compare branches and continue</strong>.</li>
+<li>Titre : <code>CI : tester, construire et analyser l'API (&lt;prenom&gt;)</code>. Dans la description, dites en une phrase <strong>pourquoi</strong>.</li>
+<li>Choisissez votre binôme dans <strong>Reviewer</strong>, puis <strong>Create merge request</strong>.</li>
+<li>Chez votre binôme : onglet <strong>Changes</strong>, posez une question sur une ligne du pipeline, répondez à la sienne.</li>
+</ol>
+<p>Ne cherchez pas à fusionner : <code>main</code> est partagée par toute la salle, et seuls les responsables du projet fusionnent. C'est la règle que vous trouverez dans beaucoup d'entreprises.</p>
+<div class="admonition question">
+<p class="admonition-title"><strong>À vous de répondre</strong></p>
+<ol>
+<li>Qu'est-ce que la machine a déjà vérifié avant que votre binôme ouvre la Merge Request ? Que lui reste-t-il à regarder ?</li>
+<li>Et chez vous, qui relit une modification avant la production ? Où en reste-t-il une trace ?</li>
+</ol>
+</div>
+<hr />
+<div class="admonition example">
+<p class="admonition-title"><strong>Côté décision : que rapporte une usine logicielle ?</strong></p>
+<table>
+<thead>
+<tr>
+<th style="text-align: left;"></th>
+<th style="text-align: left;">Sans usine</th>
+<th style="text-align: left;">Avec usine</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td style="text-align: left;"><strong>Délai</strong></td>
+<td style="text-align: left;">version testable quand quelqu'un a le temps de la construire</td>
+<td style="text-align: left;">version testable quelques minutes après chaque modification</td>
+</tr>
+<tr>
+<td style="text-align: left;"><strong>Coût</strong></td>
+<td style="text-align: left;">invisible : temps perdu, défauts trouvés tard</td>
+<td style="text-align: left;">un serveur ou un abonnement, et une équipe qui entretient les pipelines et les tests</td>
+</tr>
+<tr>
+<td style="text-align: left;"><strong>Risque</strong></td>
+<td style="text-align: left;">failles et régressions découvertes par les clients</td>
+<td style="text-align: left;">arrêtées ou signalées avant la recette ; l'usine devient un service critique, à sauvegarder et à protéger</td>
+</tr>
+</tbody>
+</table>
+<p><strong>La question à poser à votre équipe :</strong> « Un test qui échoue empêche-t-il vraiment une mise en production chez nous ? »</p>
+</div>
+<hr />
+<h2 id="a-retenir">À retenir<a class="headerlink" href="#a-retenir" title="Permanent link">&para;</a></h2>
+<ul>
+<li>Jenkins, GitLab CI et GitHub Actions partagent les mêmes concepts : déclencheur, étapes, exécuteur, secrets, artefacts. Le pipeline est du <strong>code</strong>, versionné avec l'application.</li>
+<li>Le conteneur est l'<strong>artefact idéal</strong> du CI/CD : construit une fois par la CI, tagué par le <strong>commit</strong>, promu tel quel partout.</li>
+<li>Les identifiants du registre sont fournis au job par la plateforme, temporaires : <strong>aucun secret</strong> dans le fichier.</li>
+<li>Un test en échec <strong>arrête</strong> le pipeline : pas d'image, donc rien à déployer.</li>
+<li>La <strong>sécurité</strong> est une étape du pipeline : chaque image est analysée (Trivy) ; on décide quelles failles préviennent et lesquelles bloquent.</li>
+<li>Le pipeline devient un <strong>contrat</strong> entre équipes : le produit écrit le pipeline et le Dockerfile, la plateforme fournit les runners, le registre et ses règles.</li>
+</ul>
+<p>Le livrable est maintenant standard : testé, analysé, unique, traçable. Fin du jour 1 : vous savez créer des serveurs, un environnement complet et un livrable. Demain, on les réunit : préparer les serveurs sans rien taper dessus (Atelier 04), puis y déployer ce livrable (Atelier 05).</p>
+<hr />
+<h2 id="criteres-de-validation-checklist">Critères de Validation (Checklist)<a class="headerlink" href="#criteres-de-validation-checklist" title="Permanent link">&para;</a></h2>
+<ul class="task-list">
+<li class="task-list-item"><label class="task-list-control"><input type="checkbox" disabled/><span class="task-list-indicator"></span></label> Vous savez dire, pour Jenkins et pour GitLab CI, dans quel ordre passent les étapes et d'où viennent les identifiants du registre.</li>
+<li class="task-list-item"><label class="task-list-control"><input type="checkbox" disabled/><span class="task-list-indicator"></span></label> Le premier pipeline de <code>ci/&lt;prenom&gt;</code> est vert, avec ses tests dans l'onglet <strong>Tests</strong>.</li>
+<li class="task-list-item"><label class="task-list-control"><input type="checkbox" disabled/><span class="task-list-indicator"></span></label> L'image <code>api:&lt;SHA court&gt;</code> est dans le Container Registry, et son étiquette <code>org.opencontainers.image.revision</code> est égale à <code>git rev-parse HEAD</code>.</li>
+<li class="task-list-item"><label class="task-list-control"><input type="checkbox" disabled/><span class="task-list-indicator"></span></label> Le pipeline a trois stages, <code>test</code>, <code>image</code> et <code>scan</code>, et vous savez lire le tableau de Trivy dans le journal de <code>scan-api</code>.</li>
+<li class="task-list-item"><label class="task-list-control"><input type="checkbox" disabled/><span class="task-list-indicator"></span></label> Le pipeline de la régression est rouge sur <code>tests</code>, sans exécution de <code>image-api</code> ni de <code>scan-api</code> ; celui du <code>revert</code> est de nouveau vert.</li>
+<li class="task-list-item"><label class="task-list-control"><input type="checkbox" disabled/><span class="task-list-indicator"></span></label> Votre Merge Request est ouverte, et vous avez commenté celle de votre binôme.</li>
+</ul>
+<hr />
+<p>👉 Rendez-vous à l'<a href="../04-provisioning-ansible/">Atelier 04 : Préparer les serveurs avec Ansible</a>.</p>
+<hr />
+<h2 id="annexe-gitlab-ci-complet">Annexe : <code>.gitlab-ci.yml</code> complet<a class="headerlink" href="#annexe-gitlab-ci-complet" title="Permanent link">&para;</a></h2>
+<p>Le pipeline final : celui de l'exercice 2, tous les <code>???</code> remplacés, plus le stage <code>scan</code> de l'exercice 4. Comparez-le au vôtre ligne à ligne ; en cas de doute, copiez-le tel quel dans <code>.gitlab-ci.yml</code> (à la fin de l'exercice 2, retirez <code>scan</code> de la ligne <code>stages</code> et le job <code>scan-api</code>).</p>
+<div class="language-yaml highlight"><pre><span></span><code><span id="__span-14-1"><a id="__codelineno-14-1" name="__codelineno-14-1" href="#__codelineno-14-1"></a><span class="c1"># Pipeline Padel365 : tester l'API, construire et publier son image, puis l'analyser</span>
+</span><span id="__span-14-2"><a id="__codelineno-14-2" name="__codelineno-14-2" href="#__codelineno-14-2"></a><span class="nt">stages</span><span class="p">:</span><span class="w"> </span><span class="p p-Indicator">[</span><span class="nv">test</span><span class="p p-Indicator">,</span><span class="w"> </span><span class="nv">image</span><span class="p p-Indicator">,</span><span class="w"> </span><span class="nv">scan</span><span class="p p-Indicator">]</span>
+</span><span id="__span-14-3"><a id="__codelineno-14-3" name="__codelineno-14-3" href="#__codelineno-14-3"></a>
+</span><span id="__span-14-4"><a id="__codelineno-14-4" name="__codelineno-14-4" href="#__codelineno-14-4"></a><span class="nt">variables</span><span class="p">:</span>
+</span><span id="__span-14-5"><a id="__codelineno-14-5" name="__codelineno-14-5" href="#__codelineno-14-5"></a><span class="w">  </span><span class="nt">IMAGE_API</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">$CI_REGISTRY_IMAGE/api</span>
+</span><span id="__span-14-6"><a id="__codelineno-14-6" name="__codelineno-14-6" href="#__codelineno-14-6"></a><span class="w">  </span><span class="c1"># Le registre GitLab refuse les attestations ajoutées par défaut par Docker récent</span>
+</span><span id="__span-14-7"><a id="__codelineno-14-7" name="__codelineno-14-7" href="#__codelineno-14-7"></a><span class="w">  </span><span class="nt">BUILDX_NO_DEFAULT_ATTESTATIONS</span><span class="p">:</span><span class="w"> </span><span class="s">"1"</span>
+</span><span id="__span-14-8"><a id="__codelineno-14-8" name="__codelineno-14-8" href="#__codelineno-14-8"></a>
+</span><span id="__span-14-9"><a id="__codelineno-14-9" name="__codelineno-14-9" href="#__codelineno-14-9"></a><span class="nt">tests</span><span class="p">:</span>
+</span><span id="__span-14-10"><a id="__codelineno-14-10" name="__codelineno-14-10" href="#__codelineno-14-10"></a><span class="w">  </span><span class="nt">stage</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">test</span>
+</span><span id="__span-14-11"><a id="__codelineno-14-11" name="__codelineno-14-11" href="#__codelineno-14-11"></a><span class="w">  </span><span class="nt">image</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">maven:3.9-eclipse-temurin-21</span>
+</span><span id="__span-14-12"><a id="__codelineno-14-12" name="__codelineno-14-12" href="#__codelineno-14-12"></a><span class="w">  </span><span class="nt">variables</span><span class="p">:</span>
+</span><span id="__span-14-13"><a id="__codelineno-14-13" name="__codelineno-14-13" href="#__codelineno-14-13"></a><span class="w">    </span><span class="nt">MAVEN_OPTS</span><span class="p">:</span><span class="w"> </span><span class="s">"-Dmaven.repo.local=$CI_PROJECT_DIR/.m2"</span>
+</span><span id="__span-14-14"><a id="__codelineno-14-14" name="__codelineno-14-14" href="#__codelineno-14-14"></a><span class="w">  </span><span class="nt">cache</span><span class="p">:</span>
+</span><span id="__span-14-15"><a id="__codelineno-14-15" name="__codelineno-14-15" href="#__codelineno-14-15"></a><span class="w">    </span><span class="nt">key</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">maven</span>
+</span><span id="__span-14-16"><a id="__codelineno-14-16" name="__codelineno-14-16" href="#__codelineno-14-16"></a><span class="w">    </span><span class="nt">paths</span><span class="p">:</span><span class="w"> </span><span class="p p-Indicator">[</span><span class="nv">.m2/</span><span class="p p-Indicator">]</span>
+</span><span id="__span-14-17"><a id="__codelineno-14-17" name="__codelineno-14-17" href="#__codelineno-14-17"></a><span class="w">  </span><span class="nt">script</span><span class="p">:</span>
+</span><span id="__span-14-18"><a id="__codelineno-14-18" name="__codelineno-14-18" href="#__codelineno-14-18"></a><span class="w">    </span><span class="p p-Indicator">-</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">cd api</span>
+</span><span id="__span-14-19"><a id="__codelineno-14-19" name="__codelineno-14-19" href="#__codelineno-14-19"></a><span class="w">    </span><span class="p p-Indicator">-</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">mvn -B -q verify</span>
+</span><span id="__span-14-20"><a id="__codelineno-14-20" name="__codelineno-14-20" href="#__codelineno-14-20"></a><span class="w">  </span><span class="nt">artifacts</span><span class="p">:</span>
+</span><span id="__span-14-21"><a id="__codelineno-14-21" name="__codelineno-14-21" href="#__codelineno-14-21"></a><span class="w">    </span><span class="nt">when</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">always</span>
+</span><span id="__span-14-22"><a id="__codelineno-14-22" name="__codelineno-14-22" href="#__codelineno-14-22"></a><span class="w">    </span><span class="nt">reports</span><span class="p">:</span>
+</span><span id="__span-14-23"><a id="__codelineno-14-23" name="__codelineno-14-23" href="#__codelineno-14-23"></a><span class="w">      </span><span class="nt">junit</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">api/target/surefire-reports/TEST-*.xml</span>
+</span><span id="__span-14-24"><a id="__codelineno-14-24" name="__codelineno-14-24" href="#__codelineno-14-24"></a>
+</span><span id="__span-14-25"><a id="__codelineno-14-25" name="__codelineno-14-25" href="#__codelineno-14-25"></a><span class="nt">image-api</span><span class="p">:</span>
+</span><span id="__span-14-26"><a id="__codelineno-14-26" name="__codelineno-14-26" href="#__codelineno-14-26"></a><span class="w">  </span><span class="nt">stage</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">image</span>
+</span><span id="__span-14-27"><a id="__codelineno-14-27" name="__codelineno-14-27" href="#__codelineno-14-27"></a><span class="w">  </span><span class="nt">image</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">docker:27-cli</span>
+</span><span id="__span-14-28"><a id="__codelineno-14-28" name="__codelineno-14-28" href="#__codelineno-14-28"></a><span class="w">  </span><span class="nt">script</span><span class="p">:</span>
+</span><span id="__span-14-29"><a id="__codelineno-14-29" name="__codelineno-14-29" href="#__codelineno-14-29"></a><span class="w">    </span><span class="p p-Indicator">-</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">echo "$CI_REGISTRY_PASSWORD" | docker login -u "$CI_REGISTRY_USER" --password-stdin "$CI_REGISTRY"</span>
+</span><span id="__span-14-30"><a id="__codelineno-14-30" name="__codelineno-14-30" href="#__codelineno-14-30"></a><span class="w">    </span><span class="p p-Indicator">-</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">docker build --label org.opencontainers.image.revision=$CI_COMMIT_SHA -t $IMAGE_API:$CI_COMMIT_SHORT_SHA api/</span>
+</span><span id="__span-14-31"><a id="__codelineno-14-31" name="__codelineno-14-31" href="#__codelineno-14-31"></a><span class="w">    </span><span class="p p-Indicator">-</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">docker push $IMAGE_API:$CI_COMMIT_SHORT_SHA</span>
+</span><span id="__span-14-32"><a id="__codelineno-14-32" name="__codelineno-14-32" href="#__codelineno-14-32"></a>
+</span><span id="__span-14-33"><a id="__codelineno-14-33" name="__codelineno-14-33" href="#__codelineno-14-33"></a><span class="nt">scan-api</span><span class="p">:</span>
+</span><span id="__span-14-34"><a id="__codelineno-14-34" name="__codelineno-14-34" href="#__codelineno-14-34"></a><span class="w">  </span><span class="nt">stage</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">scan</span>
+</span><span id="__span-14-35"><a id="__codelineno-14-35" name="__codelineno-14-35" href="#__codelineno-14-35"></a><span class="w">  </span><span class="nt">image</span><span class="p">:</span><span class="w"> </span><span class="p p-Indicator">{</span><span class="nt"> name</span><span class="p">:</span><span class="w"> </span><span class="nv">aquasec/trivy</span><span class="p p-Indicator">:</span><span class="nv">0.76.2</span><span class="p p-Indicator">,</span><span class="nt"> entrypoint</span><span class="p">:</span><span class="w"> </span><span class="p p-Indicator">[</span><span class="s">""</span><span class="p p-Indicator">]</span><span class="w"> </span><span class="p p-Indicator">}</span>
+</span><span id="__span-14-36"><a id="__codelineno-14-36" name="__codelineno-14-36" href="#__codelineno-14-36"></a><span class="w">  </span><span class="nt">allow_failure</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">true</span>
+</span><span id="__span-14-37"><a id="__codelineno-14-37" name="__codelineno-14-37" href="#__codelineno-14-37"></a><span class="w">  </span><span class="nt">variables</span><span class="p">:</span>
+</span><span id="__span-14-38"><a id="__codelineno-14-38" name="__codelineno-14-38" href="#__codelineno-14-38"></a><span class="w">    </span><span class="nt">TRIVY_USERNAME</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">$CI_REGISTRY_USER</span>
+</span><span id="__span-14-39"><a id="__codelineno-14-39" name="__codelineno-14-39" href="#__codelineno-14-39"></a><span class="w">    </span><span class="nt">TRIVY_PASSWORD</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">$CI_REGISTRY_PASSWORD</span>
+</span><span id="__span-14-40"><a id="__codelineno-14-40" name="__codelineno-14-40" href="#__codelineno-14-40"></a><span class="w">  </span><span class="nt">script</span><span class="p">:</span>
+</span><span id="__span-14-41"><a id="__codelineno-14-41" name="__codelineno-14-41" href="#__codelineno-14-41"></a><span class="w">    </span><span class="p p-Indicator">-</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">trivy image --exit-code 1 --severity HIGH,CRITICAL --ignore-unfixed $IMAGE_API:$CI_COMMIT_SHORT_SHA</span>
+</span></code></pre></div>
+
+
+
+
+
+
+
+
+
+
+
+
+                
+              </article>
+            </div>
+          
+          
+<script>var target=document.getElementById(location.hash.slice(1));target&&target.name&&(target.checked=target.name.startsWith("__tabbed_"))</script>
+        </div>
+        
+          <button type="button" class="md-top md-icon" data-md-component="top" hidden>
+  
+  <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M13 20h-2V8l-5.5 5.5-1.42-1.42L12 4.16l7.92 7.92-1.42 1.42L13 8z"/></svg>
+  Retour en haut de la page
+</button>
+        
+      </main>
+      
+        <footer class="md-footer">
+  
+  <div class="md-footer-meta md-typeset">
+    <div class="md-footer-meta__inner md-grid">
+      <div class="md-copyright">
+  
+    <div class="md-copyright__highlight">
+      Copyright &copy; 2026 Rym Regaieg
+    </div>
+  
+  
+    Made with
+    <a href="https://squidfunk.github.io/mkdocs-material/" target="_blank" rel="noopener">
+      Material for MkDocs
+    </a>
+  
+</div>
+      
+    </div>
+  </div>
+</footer>
+      
+    </div>
+    <div class="md-dialog" data-md-component="dialog">
+      <div class="md-dialog__inner md-typeset"></div>
+    </div>
+    
+    
+    
+      
+      
+      <script id="__config" type="application/json">{"annotate": null, "base": "../..", "features": ["navigation.tabs", "navigation.tabs.sticky", "navigation.sections", "navigation.top", "navigation.indexes", "search.suggest", "search.highlight", "content.code.copy", "content.code.annotate"], "search": "../../assets/javascripts/workers/search.a7633da7.min.js", "tags": null, "translations": {"clipboard.copied": "Copi\u00e9 dans le presse-papier", "clipboard.copy": "Copier dans le presse-papier", "search.result.more.one": "1 de plus sur cette page", "search.result.more.other": "# de plus sur cette page", "search.result.none": "Aucun document trouv\u00e9", "search.result.one": "1 document trouv\u00e9", "search.result.other": "# documents trouv\u00e9s", "search.result.placeholder": "Taper pour d\u00e9marrer la recherche", "search.result.term.missing": "Non trouv\u00e9", "select.version": "S\u00e9lectionner la version"}, "version": null}</script>
+    
+    
+      <script src="../../assets/javascripts/bundle.a5f9d56c.min.js"></script>
+      
+        <script src="../../javascripts/slides.js"></script>
+      
+        <script src="../../javascripts/activites.js"></script>
+      
+    
+  </body>
+</html>
