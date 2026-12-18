@@ -1,0 +1,22 @@
+# Écrit par Ansible (collecte.yml)
+filebeat.inputs:
+  - type: filestream
+    id: conteneurs
+    paths: [/var/lib/docker/containers/*/*-json.log]
+    parsers:
+      - container: ~
+    fields_under_root: true
+    fields:
+      serveur: {{ inventory_hostname }}
+      environnement: {{ group_names | difference(['serveurs']) | first }}
+
+processors:
+  - add_docker_metadata: ~
+  # On ne collecte pas les journaux du collecteur lui-même
+  - drop_event:
+      when:
+        equals:
+          container.name: filebeat
+
+output.logstash:
+  hosts: ["{{ logstash }}"]

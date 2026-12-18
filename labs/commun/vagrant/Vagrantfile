@@ -1,0 +1,26 @@
+# Environnement de développement de Padel365
+#   vagrant up        crée et configure la machine
+#   vagrant ssh       ouvre un terminal dedans
+#   vagrant destroy   la supprime (le dossier du projet, lui, reste)
+Vagrant.configure("2") do |config|
+
+  # Le fournisseur : ici Docker. Sur un PC, ce serait VirtualBox, VMware ou Hyper-V.
+  config.vm.provider "docker" do |d|
+    d.image   = "padel365/poste"       # la machine de base, construite depuis le Dockerfile
+    d.has_ssh = true
+    d.remains_running = true
+  end
+
+  # Le socle commun, joué une fois à la création
+  config.vm.provision "shell", path: "socle.sh"
+
+  # Première machine : le poste de développement
+  config.vm.define "dev" do |dev|
+    dev.vm.hostname = "dev"
+  end
+
+  # Deuxième machine, identique : pour essayer sans risque
+  config.vm.define "essai" do |essai|
+    essai.vm.hostname = "essai"
+  end
+end

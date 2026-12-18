@@ -1,0 +1,52 @@
+# Écrit par Ansible (deployer.yml) : ne pas modifier sur le serveur
+name: padel365
+services:
+  db:
+    image: postgres:17-alpine
+    restart: unless-stopped
+    environment:
+      POSTGRES_DB: padel365
+      POSTGRES_PASSWORD: ${DB_PASSWORD}
+    volumes: [pgdata:/var/lib/postgresql/data]
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U postgres -d padel365"]
+      interval: 5s
+      retries: 10
+
+  api:
+    image: {{ registre }}/padel365/padel365/api:{{ version }}
+    restart: unless-stopped
+    depends_on:
+      db: { condition: service_healthy }
+    environment:
+      SPRING_DATASOURCE_URL: jdbc:postgresql://db:5432/padel365
+      SPRING_DATASOURCE_USERNAME: postgres
+      SPRING_DATASOURCE_PASSWORD: ${DB_PASSWORD}
+      GIT_COMMIT: "{{ version }}"
+      PADEL365_DEMO_TAUXERREURS: "{{ taux_erreurs }}"
+
+  web:
+    image: {{ registre }}/padel365/padel365/web:{{ version_web }}
+    restart: unless-stopped
+    depends_on: [api]
+    environment:
+      API_URL: http://api:8080
+    ports: ["80:8080"]
+
+  # Outil lancé à la demande par migrer.yml : docker compose run --rm liquibase update
+  liquibase:
+    image: liquibase/liquibase:4.33.0
+    profiles: [outils]
+    depends_on:
+      db: { condition: service_healthy }
+    environment:
+      LIQUIBASE_COMMAND_URL: jdbc:postgresql://db:5432/padel365
+      LIQUIBASE_COMMAND_USERNAME: postgres
+      LIQUIBASE_COMMAND_PASSWORD: ${DB_PASSWORD}
+      LIQUIBASE_COMMAND_CHANGELOG_FILE: changelog.sql
+      LIQUIBASE_SEARCH_PATH: /liquibase/changelog
+      LIQUIBASE_SHOW_BANNER: "false"
+    volumes: [./liquibase:/liquibase/changelog:ro]
+
+volumes:
+  pgdata:

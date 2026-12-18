@@ -1,0 +1,38 @@
+# Installe Filebeat : il lit les journaux des conteneurs et les envoie à Logstash
+#   ansible-playbook collecte.yml
+- name: Collecter les journaux de Padel365
+  hosts: serveurs
+  become: true
+  vars:
+    logstash: "{{ lookup('pipe', 'hostname -I').split() | first }}:5044"   # bootstrap, où tourne ELK
+
+  tasks:
+    - name: Dossier de Filebeat
+      ansible.builtin.file:
+        path: /opt/filebeat
+        state: directory
+        mode: "0755"
+
+    - name: Réglages de Filebeat
+      ansible.builtin.template:
+        src: modeles/filebeat.yml.j2
+        dest: /opt/filebeat/filebeat.yml
+        mode: "0644"
+      register: reglages
+
+    - name: Filebeat démarré
+      ansible.builtin.command:
+        cmd: >-
+          docker run -d --name filebeat --restart unless-stopped --user root
+          -v /opt/filebeat/filebeat.yml:/usr/share/filebeat/filebeat.yml:ro
+          -v /var/lib/docker/containers:/var/lib/docker/containers:ro
+          -v /var/run/docker.sock:/var/run/docker.sock:ro
+          -v filebeat:/usr/share/filebeat/data
+          elastic/filebeat:8.19.26 filebeat -e --strict.perms=false
+      register: lancement
+      changed_when: lancement.rc == 0
+      failed_when: lancement.rc != 0 and 'already in use' not in lancement.stderr
+
+    - name: Filebeat relancé si ses réglages ont changé
+      ansible.builtin.command: docker restart filebeat
+      when: reglages is changed and lancement is not changed

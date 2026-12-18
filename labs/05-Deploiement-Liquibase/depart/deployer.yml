@@ -1,0 +1,60 @@
+# Déploie Padel365 sur un environnement
+#   ansible-playbook deployer.yml -e cible=recette -e version=1.4.1
+# Revenir en arrière : la même commande, avec l'ancienne version
+- name: Déployer Padel365
+  hosts: "{{ ??? }}"               # ① la variable donnée au lancement : -e cible=recette. Obligatoire : aucun déploiement « partout » par erreur
+  become: true
+  vars_files: [secrets.yml]        # chiffré par Ansible Vault
+  vars:
+    dossier: /opt/padel365
+    registre: "{{ lookup('env', 'REGISTRE') }}"
+    version_web: "1.4.0"
+    taux_erreurs: 0                # 0.3 = 30 % d'erreurs simulées (Atelier 06)
+
+  tasks:
+    - name: Dossier de l'application
+      ansible.builtin.file:
+        path: "{{ dossier }}/liquibase"
+        state: directory
+        mode: "0755"
+
+    - name: Description de l'application (Docker Compose)
+      ansible.builtin.template:
+        src: modeles/compose.yaml.j2
+        dest: "{{ dossier }}/compose.yaml"
+        mode: "0640"
+
+    - name: Réglages et mot de passe de la base
+      ansible.builtin.template:
+        src: modeles/env.j2
+        dest: "{{ dossier }}/.env"
+        mode: "???"                # ② lisible et modifiable par le propriétaire seulement
+      no_log: true                 # rien de secret dans le journal
+
+    - name: Connexion au registre d'images
+      ansible.builtin.command:
+        cmd: docker login {{ registre }} -u {{ registre_utilisateur }} --password-stdin
+        stdin: "{{ registre_jeton }}"
+      no_log: true
+      changed_when: false
+
+    - name: Application démarrée dans la version demandée
+      community.docker.docker_compose_v2:
+        project_src: "{{ dossier }}"
+        state: present
+        pull: missing
+      register: demarrage
+      # « Waiting » : Compose attend la base, rien n'a été modifié
+      changed_when: demarrage.actions | rejectattr('status', 'equalto', 'Waiting') | list | length > 0
+
+    - name: L'API répond, dans la bonne version
+      ansible.builtin.uri:
+        url: http://127.0.0.1/api/version
+      register: reponse
+      until: reponse.status == 200 and reponse.json.commit == ???   # ③ la version demandée au lancement
+      retries: 40
+      delay: 3
+
+    - name: Résultat
+      ansible.builtin.debug:
+        msg: "Padel365 {{ reponse.json.commit }} tourne en {{ cible }}."

@@ -1,0 +1,55 @@
+# ELK pour la formation : Elasticsearch (stocke), Logstash (transforme), Kibana (montre)
+# Seul le port 8080 (Kibana, derrière un mot de passe) est ouvert au navigateur.
+name: elk
+services:
+  elasticsearch:
+    image: elasticsearch:8.19.26
+    restart: unless-stopped
+    environment:
+      discovery.type: single-node
+      xpack.security.enabled: "false"     # formation : réseau interne seulement. Jamais en production.
+      ES_JAVA_OPTS: -Xms1g -Xmx1g
+    volumes: [esdata:/usr/share/elasticsearch/data]
+    healthcheck:
+      test: ["CMD-SHELL", "curl -s localhost:9200/_cluster/health | grep -qE 'green|yellow'"]
+      interval: 5s
+      retries: 60
+
+  logstash:
+    image: logstash:8.19.26
+    restart: unless-stopped
+    depends_on:
+      elasticsearch: { condition: service_healthy }
+    environment:
+      LS_JAVA_OPTS: -Xms512m -Xmx512m
+      XPACK_MONITORING_ENABLED: "false"
+    volumes: [./logstash/padel365.conf:/usr/share/logstash/pipeline/logstash.conf:ro]
+    ports: ["5044:5044"]                  # les Filebeat des serveurs arrivent ici
+
+  kibana:
+    image: kibana:8.19.26
+    restart: unless-stopped
+    depends_on:
+      elasticsearch: { condition: service_healthy }
+    environment:
+      ELASTICSEARCH_HOSTS: http://elasticsearch:9200
+      I18N_LOCALE: fr-FR
+      TELEMETRY_ENABLED: "false"
+      XPACK_ENCRYPTEDSAVEDOBJECTS_ENCRYPTIONKEY: formation-mg708-formation-mg708-cle
+    healthcheck:
+      test: ["CMD-SHELL", "curl -s localhost:5601/api/status | grep -q 'available'"]
+      interval: 5s
+      retries: 60
+
+  acces:                                  # demande un identifiant avant Kibana
+    image: nginx:1.29-alpine
+    restart: unless-stopped
+    depends_on:
+      kibana: { condition: service_healthy }
+    volumes:
+      - ./acces/nginx.conf:/etc/nginx/conf.d/default.conf:ro
+      - ./acces/mots-de-passe:/etc/nginx/mots-de-passe:ro
+    ports: ["8080:8080"]
+
+volumes:
+  esdata:

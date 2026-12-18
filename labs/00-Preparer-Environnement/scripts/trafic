@@ -1,0 +1,10 @@
+#!/bin/bash
+# trafic <adresse> [nombre] : envoie des requêtes à Padel365, comme le feraient des visiteurs
+# Exemple : trafic 172.31.10.20 100
+set -euo pipefail
+[ $# -ge 1 ] || { sed -n '2,3p' "$(readlink -f "$0")" | sed 's/^# //'; exit 1; }
+A="${1#http://}"; N="${2:-100}"
+CHEMINS=(/ /api/classement /api/classement /api/joueurs /api/matchs /api/version /page-inconnue /api/tournois)
+for ((i = 0; i < N; i++)); do
+  curl -s -m 5 -o /dev/null -w '%{http_code}\n' "http://$A${CHEMINS[i % ${#CHEMINS[@]}]}" || true
+done | sort | uniq -c | awk '{printf "    code %s : %s requêtes\n", $2, $1}'

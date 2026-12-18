@@ -1,0 +1,150 @@
+#!/bin/bash
+# ==============================================================================
+# serveurs : les deux serveurs EC2 de Padel365 (recette et production)
+#
+#   serveurs liste       nom, état, type, IP privée et adresse publique
+#   serveurs creer       crée ce qui manque : clé SSH, pare-feu, serveurs
+#   serveurs ami         affiche l'image Ubuntu 24.04 la plus récente
+#   serveurs inventaire  écrit un inventaire Ansible (sortie standard)
+#   serveurs demarrer | arreter
+#   serveurs supprimer   supprime serveurs, pare-feu et clé (-y : sans question)
+#
+# À lancer sur bootstrap : le rôle IAM de l'instance donne les droits, aucune clé AWS à copier.
+# ==============================================================================
+set -euo pipefail
+export AWS_DEFAULT_REGION=us-east-1 AWS_PAGER=""
+CLE=padel365
+PAREFEU=padel365-sg
+TYPE="${TYPE:-t3.medium}"
+FICHIER_CLE="$HOME/.ssh/padel365"
+aws_ec2() { aws ec2 "$@" --output text; }
+
+ids() { # états séparés par des virgules
+  aws_ec2 describe-instances --filters "Name=tag:Projet,Values=padel365" "Name=instance-state-name,Values=$1" \
+    --query 'Reservations[].Instances[].InstanceId'
+}
+ids_dev() { # les machines de l'Atelier 01, créées par Terraform (étiquette « projet », en minuscules)
+  aws_ec2 describe-instances --filters "Name=tag:projet,Values=padel365" "Name=tag:gere_par,Values=terraform" "Name=instance-state-name,Values=$1" \
+    --query 'Reservations[].Instances[].InstanceId'
+}
+existe() {
+  [ -n "$(aws_ec2 describe-instances --filters "Name=tag:Name,Values=$1" "Name=tag:Projet,Values=padel365" \
+    "Name=instance-state-name,Values=pending,running,stopping,stopped" --query 'Reservations[].Instances[].InstanceId')" ]
+}
+vpc() { aws_ec2 describe-vpcs --filters Name=is-default,Values=true --query 'Vpcs[0].VpcId'; }
+id_parefeu() { aws_ec2 describe-security-groups --filters "Name=group-name,Values=$PAREFEU" --query 'SecurityGroups[].GroupId'; }
+ami() {
+  aws_ec2 describe-images --owners 099720109477 \
+    --filters "Name=name,Values=ubuntu/images/hvm-ssd-gp3/ubuntu-noble-24.04-amd64-server-*" "Name=state,Values=available" \
+    --query 'sort_by(Images,&CreationDate)[-1].ImageId'
+}
+liste() {
+  local l
+  l="$(aws_ec2 describe-instances --filters "Name=tag:Projet,Values=padel365" \
+    "Name=instance-state-name,Values=pending,running,stopping,stopped" \
+    --query "Reservations[].Instances[].[Tags[?Key=='Name']|[0].Value,State.Name,InstanceType,PrivateIpAddress,PublicIpAddress]" | sort)"
+  [ -n "$l" ] || { echo "Aucun serveur Padel365."; return 0; }
+  printf '%-22s %-9s %-10s %-16s %s\n' NOM ETAT TYPE "IP PRIVEE" "ADRESSE DANS LE NAVIGATEUR"
+  while read -r nom etat type privee publique; do
+    [ "$publique" = None ] && publique="-" || publique="http://$publique"
+    printf '%-22s %-9s %-10s %-16s %s\n' "$nom" "$etat" "$type" "$privee" "$publique"
+  done <<<"$l"
+}
+regle() { # port cidr : ouvre un port, sans erreur s'il l'est déjà
+  local sortie
+  sortie="$(aws_ec2 authorize-security-group-ingress --group-id "$1" --protocol tcp --port "$2" --cidr "$3" 2>&1)" \
+    || grep -q InvalidPermission.Duplicate <<<"$sortie" || { echo "$sortie" >&2; return 1; }
+}
+creer() {
+  local v cidr sg nom manque=()
+  for nom in padel365-recette padel365-production; do existe "$nom" || manque+=("$nom"); done
+  v="$(vpc)"; cidr="$(aws_ec2 describe-vpcs --vpc-ids "$v" --query 'Vpcs[0].CidrBlock')"
+  # 1. Clé SSH
+  if [ ! -f "$FICHIER_CLE" ]; then
+    mkdir -p "$HOME/.ssh"; ssh-keygen -q -t ed25519 -f "$FICHIER_CLE" -N "" -C padel365
+    aws_ec2 delete-key-pair --key-name "$CLE" >/dev/null 2>&1 || true
+  fi
+  aws_ec2 describe-key-pairs --key-names "$CLE" >/dev/null 2>&1 \
+    || aws_ec2 import-key-pair --key-name "$CLE" --public-key-material "fileb://$FICHIER_CLE.pub" >/dev/null
+  # 2. Pare-feu : SSH depuis le réseau privé seulement, HTTP pour tous
+  sg="$(id_parefeu)"
+  [ -n "$sg" ] || sg="$(aws_ec2 create-security-group --group-name "$PAREFEU" --vpc-id "$v" \
+    --description "Serveurs Padel365" --query GroupId)"
+  regle "$sg" 22 "$cidr"; regle "$sg" 80 0.0.0.0/0
+  # 3. Serveurs
+  if [ "${#manque[@]}" -gt 0 ]; then
+    local image; image="$(ami)"
+    for nom in "${manque[@]}"; do
+      aws_ec2 run-instances --image-id "$image" --instance-type "$TYPE" --key-name "$CLE" --security-group-ids "$sg" \
+        --block-device-mappings 'DeviceName=/dev/sda1,Ebs={VolumeSize=16,VolumeType=gp3,DeleteOnTermination=true}' \
+        --metadata-options HttpTokens=required,HttpEndpoint=enabled \
+        --tag-specifications "ResourceType=instance,Tags=[{Key=Name,Value=$nom},{Key=Projet,Value=padel365},{Key=Environnement,Value=${nom#padel365-}}]" \
+        --query 'Instances[0].InstanceId' >/dev/null
+      echo "    $nom : création demandée ($TYPE)."
+    done
+  fi
+  demarrer
+}
+attendre_ssh() {
+  local nom ip n
+  while read -r nom ip; do
+    [ -n "$nom" ] || continue
+    for n in $(seq 1 40); do
+      ssh -n -i "$FICHIER_CLE" -o BatchMode=yes -o ConnectTimeout=3 -o StrictHostKeyChecking=no -o UserKnownHostsFile=/dev/null \
+        -o LogLevel=ERROR "ubuntu@$ip" true 2>/dev/null && { echo "    $nom répond en SSH."; continue 2; }
+      sleep 3
+    done
+    echo "    $nom ne répond pas en SSH : relancez la commande ; si cela dure, demandez au formateur." >&2; return 1
+  done < <(aws_ec2 describe-instances --filters "Name=tag:Projet,Values=padel365" "Name=instance-state-name,Values=running" \
+    --query "Reservations[].Instances[].[Tags[?Key=='Name']|[0].Value,PrivateIpAddress]" | sort)
+}
+demarrer() {
+  local i; i="$(ids_dev stopped)"
+  [ -z "$i" ] || { aws_ec2 start-instances --instance-ids $i >/dev/null; echo "Machines de l'Atelier 01 redémarrées."; }
+  i="$(ids stopping)"
+  [ -z "$i" ] || aws ec2 wait instance-stopped --instance-ids $i
+  i="$(ids stopped)"
+  [ -z "$i" ] || aws_ec2 start-instances --instance-ids $i >/dev/null
+  i="$(ids pending,running)"
+  [ -n "$i" ] || { echo "Aucun serveur Padel365."; return 0; }
+  aws ec2 wait instance-running --instance-ids $i
+  if [ -f "$FICHIER_CLE" ]; then attendre_ssh; fi
+  liste
+}
+inventaire() {
+  local env
+  for env in recette production; do
+    echo "[$env]"
+    aws_ec2 describe-instances --filters "Name=tag:Name,Values=padel365-$env" "Name=tag:Projet,Values=padel365" \
+      "Name=instance-state-name,Values=running" \
+      --query "Reservations[].Instances[].[Tags[?Key=='Name']|[0].Value,PrivateIpAddress]" | awk 'NF {print $1 " ansible_host=" $2}'
+    echo
+  done
+  printf '[serveurs:children]\nrecette\nproduction\n'
+}
+case "${1:-}" in
+  liste) liste ;;
+  creer) creer ;;
+  ami) ami ;;
+  inventaire) inventaire ;;
+  demarrer) demarrer ;;
+  arreter)
+    i="$(ids pending,running) $(ids_dev pending,running)"
+    if [ -n "${i// /}" ]; then aws_ec2 stop-instances --instance-ids $i >/dev/null; fi
+    echo "Serveurs Padel365 arrêtés." ;;
+  supprimer)
+    if [ "${2:-}" != -y ]; then read -rp "Supprimer les serveurs Padel365 et leurs données ? (o/N) " r; [ "$r" = o ] || exit 0; fi
+    # Machines de l'Atelier 01 encore là : Terraform les supprime avec leur réseau
+    if [ -n "$(ids_dev pending,running,stopping,stopped)" ] && [ -f ~/padel365/terraform/terraform.tfstate ]; then
+      w="$(mktemp -d)"; git -C ~/padel365 archive origin/pratique-ansible-depart terraform | tar -x -C "$w"
+      TF_VAR_cle_ssh_publique="$(cat "$FICHIER_CLE.pub")" TF_VAR_cidr_admin=127.0.0.1/32 TF_DATA_DIR="$HOME/padel365/terraform/.terraform" \
+        terraform -chdir="$w/terraform" destroy -auto-approve -input=false -var-file=formation.tfvars -state="$HOME/padel365/terraform/terraform.tfstate" >/dev/null
+      rm -rf "$w"; echo "Machines de l'Atelier 01 supprimées."
+    fi
+    i="$(ids pending,running,stopping,stopped)"
+    if [ -n "$i" ]; then aws_ec2 terminate-instances --instance-ids $i >/dev/null; aws ec2 wait instance-terminated --instance-ids $i; fi
+    sg="$(id_parefeu)"; [ -z "$sg" ] || aws_ec2 delete-security-group --group-id "$sg" >/dev/null
+    aws_ec2 delete-key-pair --key-name "$CLE" >/dev/null 2>&1 || true
+    echo "Serveurs, pare-feu et clé Padel365 supprimés." ;;
+  *) sed -n '4,11p' "$(readlink -f "$0")" | sed 's/^# \{0,1\}//'; exit 1 ;;
+esac

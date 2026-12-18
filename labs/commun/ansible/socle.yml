@@ -1,0 +1,58 @@
+# Socle des serveurs Padel365 : le même pour la recette et la production
+#   ansible-playbook socle.yml --syntax-check   vérifie la syntaxe
+#   ansible-playbook socle.yml --check --diff   simule, sans rien modifier
+#   ansible-playbook socle.yml                  applique (relancé : changed=0)
+- name: Socle des serveurs Padel365
+  hosts: serveurs                  # le groupe de l'inventaire
+  become: true                     # avec les droits administrateur (sudo)
+  vars:
+    paquets: [curl, jq, docker.io, docker-compose-v2]
+    fuseau: Europe/Paris
+
+  tasks:
+    - name: Paquets du socle
+      ansible.builtin.apt:
+        name: "{{ paquets }}"
+        state: present             # présents : installés seulement s'ils manquent
+        update_cache: true
+        cache_valid_time: 3600
+        lock_timeout: 300
+
+    - name: Fuseau horaire
+      community.general.timezone:
+        name: "{{ fuseau }}"
+
+    - name: Docker démarré, maintenant et à chaque redémarrage
+      ansible.builtin.service:
+        name: docker
+        state: started
+        enabled: true
+
+    - name: Compte ubuntu dans le groupe docker
+      ansible.builtin.user:
+        name: ubuntu
+        groups: docker
+        append: true
+
+    - name: SSH sans mot de passe ni connexion root
+      ansible.builtin.copy:
+        dest: /etc/ssh/sshd_config.d/10-padel365.conf
+        content: |
+          PasswordAuthentication no
+          PermitRootLogin no
+        mode: "0644"
+      notify: Redémarrer SSH       # prévient le handler, seulement si le fichier a changé
+
+    - name: Message d'accueil
+      ansible.builtin.copy:
+        dest: /etc/motd
+        content: |
+          Serveur {{ inventory_hostname }}, géré par Ansible.
+          Toute modification à la main sera écrasée.
+        mode: "0644"
+
+  handlers:
+    - name: Redémarrer SSH
+      ansible.builtin.service:
+        name: ssh
+        state: restarted

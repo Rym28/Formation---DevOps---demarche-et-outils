@@ -1,0 +1,12 @@
+{
+  "name": "padelbot",
+  "version": "1.0.0",
+  "private": true,
+  "type": "module",
+  "description": "Robot ChatOps de l'équipe Padel365",
+  "scripts": {
+    "prestart": "mkdir -p configuration src/scripts && touch .hubot_history",
+    "start": "HUBOT_LOG_LEVEL=error hubot --name padelbot --adapter Shell --disable-httpd"
+  },
+  "dependencies": { "hubot": "14.1.1" }
+}

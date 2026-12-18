@@ -1,0 +1,32 @@
+# Système et IDE
+.idea/
+.vscode/
+.DS_Store
+Thumbs.db
+site/
+__pycache__/
+node_modules/
+~$*
+
+# RÉSERVÉ AU FORMATEUR : ce dépôt est PUBLIC, ces fichiers ne doivent jamais être poussés
+/audits/
+/corrections/
+/pgm/
+/supports/
+/scripts/
+/lien.txt
+.agents/
+AGENTS.md
+CLAUDE.md
+*.pptx
+*.xlsx
+comptes-*.csv
+
+# Secrets
+*.pem
+*.key
+.env
+.vault-pass
+*.tfstate
+*.tfstate.*
+.vagrant/

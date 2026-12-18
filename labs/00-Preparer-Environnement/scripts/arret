@@ -1,0 +1,6 @@
+#!/bin/bash
+# arret : le soir, arrête les serveurs Padel365, puis bootstrap une minute plus tard
+set -euo pipefail
+serveurs arreter
+echo "bootstrap s'arrête dans une minute. Demain matin : la commande de l'Atelier 00, dans CloudShell."
+sudo shutdown -h +1 >/dev/null 2>&1

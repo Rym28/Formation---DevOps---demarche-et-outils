@@ -1,0 +1,29 @@
+# Fait évoluer la base de données avec Liquibase
+#   ansible-playbook migrer.yml -e cible=recette                                  applique ce qui manque
+#   ansible-playbook migrer.yml -e cible=recette -e commande=update-sql             montre le SQL, sans rien exécuter
+#   ansible-playbook migrer.yml -e cible=recette -e commande=history                ce qui a été appliqué
+#   ansible-playbook migrer.yml -e cible=recette -e "commande='rollback-count 1'"   annule la dernière évolution
+- name: Faire évoluer la base de Padel365
+  hosts: "{{ cible }}"
+  become: true
+  vars:
+    dossier: /opt/padel365
+    commande: update
+
+  tasks:
+    - name: Journal des évolutions (changelog)
+      ansible.builtin.copy:
+        src: liquibase/changelog.sql
+        dest: "{{ dossier }}/liquibase/changelog.sql"
+        mode: "0644"
+
+    - name: Liquibase
+      ansible.builtin.command:
+        cmd: docker compose --progress quiet run --rm -T liquibase {{ commande }}
+        chdir: "{{ dossier }}"
+      register: liquibase
+      changed_when: "'Running Changeset' in (liquibase.stdout + liquibase.stderr) or 'Rolling Back' in (liquibase.stdout + liquibase.stderr)"
+
+    - name: Résultat
+      ansible.builtin.debug:
+        msg: "{{ (liquibase.stdout_lines + liquibase.stderr_lines) | reject('search', '^ ?(Container|Network)|^$|^###|Starting Liquibase|Liquibase Version|Liquibase Open|Changelog file') | list }}"

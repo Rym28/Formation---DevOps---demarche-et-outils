@@ -1,0 +1,99 @@
+site_name: "DevOps : démarche et outils (MG708)"
+site_description: "Ateliers pratiques de la formation ib Cegos MG708 : DevOps, démarche et outils."
+site_author: "Rym Regaieg"
+copyright: "Copyright &copy; 2026 Rym Regaieg"
+site_url: "https://rym28.github.io/Formation---DevOps---demarche-et-outils/"
+repo_url: "https://github.com/Rym28/Formation---DevOps---demarche-et-outils"
+repo_name: "Rym28/Formation---DevOps---demarche-et-outils"
+
+theme:
+  name: material
+  language: fr
+  palette:
+    # Mode Clair
+    - media: "(prefers-color-scheme: light)"
+      scheme: default
+      primary: indigo
+      accent: deep purple
+      toggle:
+        icon: material/weather-night
+        name: "Passer au mode sombre"
+    # Mode Sombre
+    - media: "(prefers-color-scheme: dark)"
+      scheme: slate
+      primary: indigo
+      accent: cyan
+      toggle:
+        icon: material/weather-sunny
+        name: "Passer au mode clair"
+  font:
+    text: Inter
+    code: JetBrains Mono
+  features:
+    - navigation.tabs
+    - navigation.tabs.sticky
+    - navigation.sections
+    - navigation.top
+    - navigation.indexes
+    - search.suggest
+    - search.highlight
+    - content.code.copy
+    - content.code.annotate
+
+extra_javascript:
+  - javascripts/slides.js
+  - javascripts/activites.js
+
+extra_css:
+  - stylesheets/extra.css
+
+markdown_extensions:
+  - admonition
+  - pymdownx.details
+  - pymdownx.superfences:
+      custom_fences:
+        - name: mermaid
+          class: mermaid
+          format: !!python/name:pymdownx.superfences.fence_code_format
+  - pymdownx.highlight:
+      anchor_linenums: true
+      line_spans: __span
+      pygments_lang_class: true
+  - pymdownx.inlinehilite
+  - pymdownx.snippets
+  - pymdownx.tabbed:
+      alternate_style: true
+  - pymdownx.tasklist:
+      custom_checkbox: true
+  - pymdownx.emoji:
+      emoji_index: !!python/name:material.extensions.emoji.twemoji
+      emoji_generator: !!python/name:material.extensions.emoji.to_svg
+  - md_in_html
+  - attr_list
+  - def_list
+  - tables
+  - toc:
+      permalink: true
+
+nav:
+  - Accueil: index.md
+  - "Support de cours": cours.md
+  - "Activités": activites.md
+  - Ateliers Pratiques:
+      - Vue d'Ensemble: labs/index.md
+      - "Atelier 00 : Préparer l'environnement": labs/00-preparer-environnement.md
+      - "Jour 1":
+          - "Atelier 01 : Terraform": labs/01-cloud-terraform.md
+          - "Atelier 02, partie 1 : Vagrant": labs/02-1-vagrant.md
+          - "Atelier 02, partie 2 : Docker Compose": labs/02-2-docker-compose.md
+          - "Atelier 02, partie 3 : Images Docker (facultative)": labs/02-3-images-docker.md
+          - "Atelier 03 : Usine logicielle": labs/03-usine-logicielle-ci.md
+          - "Atelier 03 bis : Git (facultatif)": labs/03-bis-git-remise-a-niveau.md
+      - "Jour 2":
+          - "Atelier 04 : Ansible": labs/04-provisioning-ansible.md
+          - "Atelier 05 : Déployer, Liquibase": labs/05-deploiement-liquibase.md
+          - "Atelier 06 : Journaux avec ELK": labs/06-logs-elk.md
+          - "Atelier 07 : ChatOps": labs/07-chatops-hubot.md
+  - "Usine : adresses et comptes": usine.md
+  - Glossaire: glossaire.md
+  - Évaluation des Acquis: evaluation.md
