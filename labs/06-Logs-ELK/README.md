@@ -109,7 +109,7 @@ micro elk/logstash/padel365.conf
 **Terminal `bootstrap`, dossier `~/atelier-06`**
 
 ```bash
-# Démarre les quatre conteneurs et attend qu'ils soient prêts (une à deux minutes)
+# Démarre les quatre conteneurs et attend qu'ils soient prêts (deux à quatre minutes la première fois)
 docker compose up -d --wait
 # Installe l'agent de collecte sur la recette et la production
 ansible-playbook collecte.yml

@@ -9,7 +9,7 @@
 <div class="admonition note" markdown>
 <p class="admonition-title"><strong>Prérequis et modalités</strong></p>
 
-* **Objectif de la formation :** 3 · connaître les composants d'une usine logicielle (chapitre 2, remise à niveau facultative).
+* **Objectif de la formation :** 3 · connaître les composants d'une usine logicielle (chapitre 3, remise à niveau facultative).
 * **Environnement :** celui de l'[Atelier 00](00-preparer-environnement.md). **Créé à l'Atelier 00 :** votre jeton d'accès GitLab. Les commandes se tapent dans le **Terminal `bootstrap`** (ouvert depuis AWS CloudShell avec `ssh bootstrap`), où Git est installé ; GitLab s'ouvre dans votre navigateur. Rien ne s'installe sur votre poste.
 * **Fournis par le formateur :** votre identifiant GitLab, le nom de votre **relecteur** (il relira votre Merge Request) et celui de la personne dont vous relirez la Merge Request. À deux, c'est la même personne ; à trois, les relectures tournent (A relit B, B relit C, C relit A) et, si le serveur utilise un certificat interne, le fichier de ce certificat.
 * Les adresses de l'usine (`$GITLAB_URL`, `$REGISTRE`) ont été enregistrées à l'[Atelier 00](00-preparer-environnement.md) ; si `echo $GITLAB_URL` n'affiche rien, fermez puis rouvrez le terminal `bootstrap`.

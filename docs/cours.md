@@ -5,7 +5,7 @@ Le support de présentation de la formation **DevOps : démarche et outils** (MG
 <div class="admonition tip" markdown>
 <p class="admonition-title"><strong>Télécharger</strong></p>
 
-* [Support de cours, PDF (120 diapositives, 2 Mo)](assets/MG708_support_de_cours.pdf){ download }
+* [Support de cours, PDF (119 diapositives, 2 Mo)](assets/MG708_support_de_cours.pdf){ download }
 
 </div>
 
@@ -18,12 +18,12 @@ Le support de présentation de la formation **DevOps : démarche et outils** (MG
 
 </div>
 
-<div id="slide-viewer" class="slide-viewer" tabindex="0" data-total="120" data-base="../assets/cours-mg708/">
+<div id="slide-viewer" class="slide-viewer" tabindex="0" data-total="119" data-base="../assets/cours-mg708/">
   <div class="sv-stage"><img class="sv-img" src="../assets/cours-mg708/slide-001.webp" alt="Diapositive 1" draggable="false"></div>
   <div class="sv-bar">
     <button type="button" class="sv-first md-button" title="Première diapositive">⏮</button>
     <button type="button" class="sv-prev md-button" title="Précédente">◀ Précédente</button>
-    <span class="sv-count"><input class="sv-input" type="number" min="1" value="1" aria-label="Numéro de diapositive"> / <span class="sv-total">120</span></span>
+    <span class="sv-count"><input class="sv-input" type="number" min="1" value="1" aria-label="Numéro de diapositive"> / <span class="sv-total">119</span></span>
     <button type="button" class="sv-next md-button" title="Suivante">Suivante ▶</button>
     <button type="button" class="sv-full md-button" title="Plein écran">⛶</button>
   </div>
@@ -33,16 +33,17 @@ Le support de présentation de la formation **DevOps : démarche et outils** (MG
 
 ## Plan du support
 
+Les chapitres suivent l'ordre des ateliers. Tout le programme officiel est couvert : voir la [correspondance](labs/index.md#couverture-du-programme).
+
 | Partie | Diapositives | Ateliers et activités |
 | :--- | :---: | :--- |
 | Ouverture et environnement | 1 à 10 | [Atelier 00](labs/00-preparer-environnement.md) |
 | Chapitre 1 : la problématique DevOps | 11 à 21 | [Activités flash 1 à 3, Activité 1](activites.md) |
-| Chapitre 2 : industrialiser les déploiements | 22 à 28 | [Activité flash 4](activites.md), suite après le chapitre 4 |
-| Chapitre 3 : le cloud et la virtualisation | 29 à 42 | [Activité flash 5](activites.md), [Atelier 03](labs/03-cloud-terraform.md) |
-| Chapitre 4 : virtualiser les environnements | 43 à 54 | [Atelier 01, partie 1](labs/01-1-vagrant.md), [partie 2](labs/01-2-docker-compose.md) |
-| Chapitre 2, suite : l'usine logicielle | 55 à 66 | [Atelier 02](labs/02-usine-logicielle-ci.md) |
-| Chapitre 5 : automatiser le provisioning | 67 à 82 | [Atelier 04](labs/04-provisioning-ansible.md) |
-| Chapitre 6 : automatiser les déploiements | 83 à 93 | [Atelier 05](labs/05-deploiement-liquibase.md) |
-| Chapitre 7 : le monitoring applicatif | 94 à 100 | [Atelier 06](labs/06-logs-elk.md) |
-| Chapitre 8 : la collaboration entre les équipes | 101 à 108 | [Atelier 07](labs/07-chatops-hubot.md), [Activité 2](activites.md) |
-| Chapitre 9 : bilan et conclusion | 109 à 120 | [Activité 3](activites.md), [évaluation](evaluation.md) |
+| Chapitre 2 : virtualiser les environnements | 22 à 35 | [Atelier 01, partie 1](labs/01-1-vagrant.md), [partie 2](labs/01-2-docker-compose.md) |
+| Chapitre 3 : industrialiser les déploiements | 36 à 51 | [Activité flash 4](activites.md), [Atelier 02](labs/02-usine-logicielle-ci.md) |
+| Chapitre 4 : le cloud et la virtualisation | 52 à 66 | [Activité flash 5](activites.md), [Atelier 03](labs/03-cloud-terraform.md) |
+| Chapitre 5 : automatiser le provisioning | 67 à 81 | [Atelier 04](labs/04-provisioning-ansible.md) |
+| Chapitre 6 : automatiser les déploiements | 82 à 92 | [Atelier 05](labs/05-deploiement-liquibase.md) |
+| Chapitre 7 : le monitoring applicatif | 93 à 99 | [Atelier 06](labs/06-logs-elk.md) |
+| Chapitre 8 : la collaboration entre les équipes | 100 à 107 | [Atelier 07](labs/07-chatops-hubot.md), [Activité 2](activites.md) |
+| Chapitre 9 : bilan et conclusion | 108 à 119 | [Activité 3](activites.md), [évaluation](evaluation.md) |

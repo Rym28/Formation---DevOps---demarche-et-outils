@@ -9,7 +9,7 @@
 <div class="admonition note" markdown>
 <p class="admonition-title"><strong>Prérequis et modalités</strong></p>
 
-* **Objectif de la formation :** 6 · standardiser les livrables (chapitres 4 et 5, virtualisation et Dockerfile).
+* **Objectif de la formation :** 6 · standardiser les livrables (chapitres 2 et 5, virtualisation et Dockerfile).
 * **Environnement :** celui de l'[Atelier 00](00-preparer-environnement.md). Docker est installé sur `bootstrap`.
 * **Créé à l'Atelier 00 :** votre jeton d'accès GitLab (portées `read_registry` et `write_registry` comprises).
 * **Branche de départ :** `pratique-3.1-depart` : l'API n'y a pas encore de Dockerfile.

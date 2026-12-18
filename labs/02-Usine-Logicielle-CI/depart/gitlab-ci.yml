@@ -27,5 +27,5 @@ image-api:
   image: docker:27-cli
   script:
     - echo "$CI_REGISTRY_PASSWORD" | docker login -u "$CI_REGISTRY_USER" --password-stdin "$CI_REGISTRY"
-    - docker build --label org.opencontainers.image.revision=$CI_COMMIT_SHA -t ???:??? api/   # ⑥
+    - docker build -t ???:??? api/   # ⑥
     - docker push ???:???             # ⑥ le même nom complet que dans build

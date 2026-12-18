@@ -13,7 +13,7 @@ Formez des groupes qui réunissent des profils différents : développement, arc
 
 ## Activités flash : le cours en pratique
 
-Cinq activités courtes, pour manipuler les idées des chapitres 1 à 3 juste après les avoir vues. Répondez d'abord seul ou en binôme, puis cliquez sur **Vérifier** : les bonnes réponses passent en vert, les autres en rouge.
+Cinq activités courtes, pour manipuler les idées des chapitres 1, 3 et 4 juste après les avoir vues. Répondez d'abord seul ou en binôme, puis cliquez sur **Vérifier** : les bonnes réponses passent en vert, les autres en rouge.
 
 ### Flash 1 : DevOps ou pas DevOps ?
 
@@ -141,7 +141,7 @@ La version 1.2.1, petite et livrée en un jour, n'a rien cassé. Les deux versio
 
 ### Flash 4 : Quel poste de l'usine manquait ?
 
-**Chapitre 2 · en binôme.**
+**Chapitre 3 · en binôme.**
 
 **À faire :** reliez chaque problème au poste de l'usine logicielle qui l'aurait évité. Chaque poste sert une seule fois.
 
@@ -178,7 +178,7 @@ La version 1.2.1, petite et livrée en un jour, n'a rien cassé. Les deux versio
 
 ### Flash 5 : Qui gère quoi ?
 
-**Chapitre 3 · en binôme.**
+**Chapitre 4 · en binôme.**
 
 **À faire :** retrouvez le modèle de cloud de chaque situation.
 

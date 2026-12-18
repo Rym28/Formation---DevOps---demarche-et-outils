@@ -5,7 +5,7 @@ Comme le prévoit le programme **MG708 « DevOps : démarche et outils »**, vos
 | Moment | Support |
 | :--- | :--- |
 | Avant la formation | questionnaire de positionnement, envoyé par le formateur |
-| Chapitres 1 à 3 | les [activités flash](activites.md), corrigées tout de suite |
+| Chapitres 1, 3 et 4 | les [activités flash](activites.md), corrigées tout de suite |
 | Chaque atelier | critères de validation en fin d'énoncé, questions « À vous de répondre » |
 | Trois mises en situation | les [activités](activites.md) : chaîne de valeur, collaboration, feuille de route |
 | Fin du jour 2 | QCM ci-dessous, puis le même questionnaire de positionnement, pour mesurer votre progression |

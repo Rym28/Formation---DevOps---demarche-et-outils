@@ -12,7 +12,7 @@
 <div class="admonition note" markdown>
 <p class="admonition-title"><strong>Prérequis et modalités</strong></p>
 
-* **Objectif de la formation :** 3 · connaître les composants d'une usine logicielle ; 6 · standardiser les livrables (chapitre 2, l'industrialisation des déploiements).
+* **Objectif de la formation :** 3 · connaître les composants d'une usine logicielle ; 6 · standardiser les livrables (chapitre 3, l'industrialisation des déploiements).
 * **Environnement :** celui de l'[Atelier 00](00-preparer-environnement.md), et l'usine du formateur : GitLab, son registre et un **GitLab Runner** partagé qui exécute les pipelines de toute la salle.
 * **Créé à l'Atelier 00 :** votre jeton d'accès GitLab.
 * **Branche de départ :** `main`. Vous créez votre branche `ci/<prenom>` : `main` est protégée, personne n'y pousse directement.
@@ -241,7 +241,7 @@ image-api:
   image: docker:27-cli
   script:
     - echo "$CI_REGISTRY_PASSWORD" | docker login -u "$CI_REGISTRY_USER" --password-stdin "$CI_REGISTRY"
-    - docker build --label org.opencontainers.image.revision=$CI_COMMIT_SHA -t ???:??? api/   # ⑥
+    - docker build -t ???:??? api/   # ⑥
     - docker push ???:???             # ⑥ le même nom complet que dans build
 ```
 
@@ -613,7 +613,7 @@ image-api:
   image: docker:27-cli
   script:
     - echo "$CI_REGISTRY_PASSWORD" | docker login -u "$CI_REGISTRY_USER" --password-stdin "$CI_REGISTRY"
-    - docker build --label org.opencontainers.image.revision=$CI_COMMIT_SHA -t $IMAGE_API:$CI_COMMIT_SHORT_SHA api/
+    - docker build -t $IMAGE_API:$CI_COMMIT_SHORT_SHA api/
     - docker push $IMAGE_API:$CI_COMMIT_SHORT_SHA
 
 scan-api:

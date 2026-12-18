@@ -9,7 +9,7 @@
 <div class="admonition note" markdown>
 <p class="admonition-title"><strong>Prérequis et modalités</strong></p>
 
-* **Objectif de la formation :** 6 · standardiser les livrables (chapitre 4, la virtualisation des environnements).
+* **Objectif de la formation :** 6 · standardiser les livrables (chapitre 2, la virtualisation des environnements).
 * **Environnement :** celui de l'[Atelier 00](../../00-Preparer-Environnement/README.md). Docker est installé sur `bootstrap`.
 * **Créé à l'Atelier 00 :** votre jeton d'accès GitLab.
 * Cette partie ne dépend pas de la partie 1.

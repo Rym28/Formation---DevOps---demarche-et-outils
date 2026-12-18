@@ -9,7 +9,7 @@
 <div class="admonition note" markdown>
 <p class="admonition-title"><strong>Prérequis et modalités</strong></p>
 
-* **Objectif de la formation :** 6 · standardiser les livrables (chapitre 4, la virtualisation des environnements).
+* **Objectif de la formation :** 6 · standardiser les livrables (chapitre 2, la virtualisation des environnements).
 * **Environnement :** celui de l'[Atelier 00](../../00-Preparer-Environnement/README.md). Vagrant et Docker sont installés sur `bootstrap`.
 * Le libellé en gras au-dessus de chaque bloc indique le terminal et le **dossier** où vous placer.
 

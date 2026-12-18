@@ -9,7 +9,7 @@
 <div class="admonition note" markdown>
 <p class="admonition-title"><strong>Prérequis et modalités</strong></p>
 
-* **Objectif de la formation :** 4 · connaître les outils de gestion de configuration ; 2 · mesurer les enjeux (délais, coûts) (chapitres 3 et 5, le cloud et l'automatisation du provisioning).
+* **Objectif de la formation :** 4 · connaître les outils de gestion de configuration ; 2 · mesurer les enjeux (délais, coûts) (chapitres 4 et 5, le cloud et l'automatisation du provisioning).
 * **Environnement :** celui de l'[Atelier 00](00-preparer-environnement.md). Terraform, Ansible, Docker et l'AWS CLI sont installés sur `bootstrap`, qui agit dans **votre** Learner Lab grâce à son rôle IAM : aucun identifiant AWS à copier.
 * **Créé à l'Atelier 00 :** votre jeton d'accès GitLab.
 * **Branche de départ :** `pratique-iac-depart`. Le dossier `terraform/` est à compléter ici ; le dossier `ansible/` le sera à l'[Atelier 04](04-provisioning-ansible.md).

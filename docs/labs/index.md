@@ -52,17 +52,19 @@ L'ordre suit la vie d'une application : le **poste** du développeur, l'**usine*
 
 ## Couverture du programme
 
-| Chapitre du programme | En pratique |
-| :--- | :--- |
-| **1 · La problématique DevOps** : métiers, écarts, conflits | Activités flash 1 à 3, Activité 1 |
-| **2 · Industrialisation des déploiements** : standardiser les livrables, usine logicielle, intégration continue | Atelier 02 |
-| **3 · Le Cloud et la virtualisation** : IaaS, PaaS, nouveaux outils | Atelier 03 |
-| **4 · La virtualisation des environnements** : Vagrant, Docker | Atelier 01 |
-| **5 · Automatisation du provisioning** : Dockerfile, Ansible | Ateliers 03 et 04, partie 3 de l'Atelier 01 |
-| **6 · Automatisation des déploiements applicatifs** : Ansible, Liquibase | Atelier 05 |
-| **7 · Monitoring applicatif** : ELK, plan de monitoring | Atelier 06 |
-| **8 · Collaboration entre les équipes** : organisation, user stories de production, cérémonies, ChatOps | Atelier 07, Activité 2 |
-| **9 · Bilan et conclusion** : sécurité, DevSecFinOps, transformation | Activité 3 ; sécurité présente dans les Ateliers 02, 05, 06 et 07 |
+Les chapitres du [support de cours](../cours.md) suivent l'ordre des ateliers : on voit d'abord ce qu'est un conteneur, puis l'usine qui le fabrique, puis les serveurs qui l'accueillent. Les chapitres 2, 3 et 4 du programme officiel sont donc présentés dans un autre ordre ; leur contenu est complet.
+
+| Chapitre du support | Programme officiel | En pratique |
+| :--- | :---: | :--- |
+| **1 · La problématique DevOps** : métiers, écarts, conflits | 1 | Activités flash 1 à 3, Activité 1 |
+| **2 · La virtualisation des environnements** : Vagrant, Docker | 4 | Atelier 01 |
+| **3 · Industrialisation des déploiements** : standardiser les livrables, usine logicielle, intégration continue | 2 | Atelier 02, Activité flash 4 |
+| **4 · Le cloud et la virtualisation** : IaaS, PaaS, nouveaux outils | 3 | Atelier 03, Activité flash 5 |
+| **5 · Automatisation du provisioning** : Dockerfile, Ansible | 5 | Ateliers 03 et 04, partie 3 de l'Atelier 01 |
+| **6 · Automatisation des déploiements applicatifs** : Ansible, Liquibase | 6 | Atelier 05 |
+| **7 · Monitoring applicatif** : ELK, plan de monitoring | 7 | Atelier 06 |
+| **8 · Collaboration entre les équipes** : organisation, user stories de production, cérémonies, ChatOps | 8 | Atelier 07, Activité 2 |
+| **9 · Bilan et conclusion** : sécurité, DevSecFinOps, transformation | 9 | Activité 3 ; sécurité présente dans les Ateliers 02, 05, 06 et 07 |
 
 ---
 
