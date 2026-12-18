@@ -1578,7 +1578,7 @@
 </details>
 <p><strong>À faire :</strong> démarrez ELK, puis installez Filebeat sur les deux serveurs avec Ansible.</p>
 <p><strong>Terminal <code>bootstrap</code>, dossier <code>~/atelier-06</code></strong></p>
-<div class="language-bash highlight"><pre><span></span><code><span id="__span-5-1"><a id="__codelineno-5-1" name="__codelineno-5-1" href="#__codelineno-5-1"></a><span class="c1"># Démarre les quatre conteneurs et attend qu'ils soient prêts (une à deux minutes)</span>
+<div class="language-bash highlight"><pre><span></span><code><span id="__span-5-1"><a id="__codelineno-5-1" name="__codelineno-5-1" href="#__codelineno-5-1"></a><span class="c1"># Démarre les quatre conteneurs et attend qu'ils soient prêts (deux à quatre minutes la première fois)</span>
 </span><span id="__span-5-2"><a id="__codelineno-5-2" name="__codelineno-5-2" href="#__codelineno-5-2"></a>docker<span class="w"> </span>compose<span class="w"> </span>up<span class="w"> </span>-d<span class="w"> </span>--wait
 </span><span id="__span-5-3"><a id="__codelineno-5-3" name="__codelineno-5-3" href="#__codelineno-5-3"></a><span class="c1"># Installe l'agent de collecte sur la recette et la production</span>
 </span><span id="__span-5-4"><a id="__codelineno-5-4" name="__codelineno-5-4" href="#__codelineno-5-4"></a>ansible-playbook<span class="w"> </span>collecte.yml

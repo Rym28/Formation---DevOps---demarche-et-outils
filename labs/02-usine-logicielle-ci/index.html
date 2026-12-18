@@ -1541,7 +1541,7 @@
 <div class="admonition note">
 <p class="admonition-title"><strong>Prérequis et modalités</strong></p>
 <ul>
-<li><strong>Objectif de la formation :</strong> 3 · connaître les composants d'une usine logicielle ; 6 · standardiser les livrables (chapitre 2, l'industrialisation des déploiements).</li>
+<li><strong>Objectif de la formation :</strong> 3 · connaître les composants d'une usine logicielle ; 6 · standardiser les livrables (chapitre 3, l'industrialisation des déploiements).</li>
 <li><strong>Environnement :</strong> celui de l'<a href="../00-preparer-environnement/">Atelier 00</a>, et l'usine du formateur : GitLab, son registre et un <strong>GitLab Runner</strong> partagé qui exécute les pipelines de toute la salle.</li>
 <li><strong>Créé à l'Atelier 00 :</strong> votre jeton d'accès GitLab.</li>
 <li><strong>Branche de départ :</strong> <code>main</code>. Vous créez votre branche <code>ci/&lt;prenom&gt;</code> : <code>main</code> est protégée, personne n'y pousse directement.</li>
@@ -1780,7 +1780,7 @@
 </span><span id="__span-6-27"><a id="__codelineno-6-27" name="__codelineno-6-27" href="#__codelineno-6-27"></a><span class="w">  </span><span class="nt">image</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">docker:27-cli</span>
 </span><span id="__span-6-28"><a id="__codelineno-6-28" name="__codelineno-6-28" href="#__codelineno-6-28"></a><span class="w">  </span><span class="nt">script</span><span class="p">:</span>
 </span><span id="__span-6-29"><a id="__codelineno-6-29" name="__codelineno-6-29" href="#__codelineno-6-29"></a><span class="w">    </span><span class="p p-Indicator">-</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">echo "$CI_REGISTRY_PASSWORD" | docker login -u "$CI_REGISTRY_USER" --password-stdin "$CI_REGISTRY"</span>
-</span><span id="__span-6-30"><a id="__codelineno-6-30" name="__codelineno-6-30" href="#__codelineno-6-30"></a><span class="w">    </span><span class="p p-Indicator">-</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">docker build --label org.opencontainers.image.revision=$CI_COMMIT_SHA -t ???:??? api/</span><span class="w">   </span><span class="c1"># ⑥</span>
+</span><span id="__span-6-30"><a id="__codelineno-6-30" name="__codelineno-6-30" href="#__codelineno-6-30"></a><span class="w">    </span><span class="p p-Indicator">-</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">docker build -t ???:??? api/</span><span class="w">   </span><span class="c1"># ⑥</span>
 </span><span id="__span-6-31"><a id="__codelineno-6-31" name="__codelineno-6-31" href="#__codelineno-6-31"></a><span class="w">    </span><span class="p p-Indicator">-</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">docker push ???:???</span><span class="w">             </span><span class="c1"># ⑥ le même nom complet que dans build</span>
 </span></code></pre></div>
 <table>
@@ -2252,7 +2252,7 @@
 </span><span id="__span-13-27"><a id="__codelineno-13-27" name="__codelineno-13-27" href="#__codelineno-13-27"></a><span class="w">  </span><span class="nt">image</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">docker:27-cli</span>
 </span><span id="__span-13-28"><a id="__codelineno-13-28" name="__codelineno-13-28" href="#__codelineno-13-28"></a><span class="w">  </span><span class="nt">script</span><span class="p">:</span>
 </span><span id="__span-13-29"><a id="__codelineno-13-29" name="__codelineno-13-29" href="#__codelineno-13-29"></a><span class="w">    </span><span class="p p-Indicator">-</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">echo "$CI_REGISTRY_PASSWORD" | docker login -u "$CI_REGISTRY_USER" --password-stdin "$CI_REGISTRY"</span>
-</span><span id="__span-13-30"><a id="__codelineno-13-30" name="__codelineno-13-30" href="#__codelineno-13-30"></a><span class="w">    </span><span class="p p-Indicator">-</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">docker build --label org.opencontainers.image.revision=$CI_COMMIT_SHA -t $IMAGE_API:$CI_COMMIT_SHORT_SHA api/</span>
+</span><span id="__span-13-30"><a id="__codelineno-13-30" name="__codelineno-13-30" href="#__codelineno-13-30"></a><span class="w">    </span><span class="p p-Indicator">-</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">docker build -t $IMAGE_API:$CI_COMMIT_SHORT_SHA api/</span>
 </span><span id="__span-13-31"><a id="__codelineno-13-31" name="__codelineno-13-31" href="#__codelineno-13-31"></a><span class="w">    </span><span class="p p-Indicator">-</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">docker push $IMAGE_API:$CI_COMMIT_SHORT_SHA</span>
 </span><span id="__span-13-32"><a id="__codelineno-13-32" name="__codelineno-13-32" href="#__codelineno-13-32"></a>
 </span><span id="__span-13-33"><a id="__codelineno-13-33" name="__codelineno-13-33" href="#__codelineno-13-33"></a><span class="nt">scan-api</span><span class="p">:</span>
