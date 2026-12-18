@@ -671,14 +671,14 @@
   
   
     <li class="md-nav__item">
-      <a href="01-cloud-terraform/" class="md-nav__link">
+      <a href="01-1-vagrant/" class="md-nav__link">
         
   
   
   <span class="md-ellipsis">
     
   
-    Atelier 01 : Terraform
+    Atelier 01, partie 1 : Vagrant
   
 
     
@@ -699,14 +699,14 @@
   
   
     <li class="md-nav__item">
-      <a href="02-1-vagrant/" class="md-nav__link">
+      <a href="01-2-docker-compose/" class="md-nav__link">
         
   
   
   <span class="md-ellipsis">
     
   
-    Atelier 02, partie 1 : Vagrant
+    Atelier 01, partie 2 : Docker Compose
   
 
     
@@ -727,14 +727,14 @@
   
   
     <li class="md-nav__item">
-      <a href="02-2-docker-compose/" class="md-nav__link">
+      <a href="01-3-images-docker/" class="md-nav__link">
         
   
   
   <span class="md-ellipsis">
     
   
-    Atelier 02, partie 2 : Docker Compose
+    Atelier 01, partie 3 : Images Docker (facultative)
   
 
     
@@ -755,14 +755,14 @@
   
   
     <li class="md-nav__item">
-      <a href="02-3-images-docker/" class="md-nav__link">
+      <a href="02-usine-logicielle-ci/" class="md-nav__link">
         
   
   
   <span class="md-ellipsis">
     
   
-    Atelier 02, partie 3 : Images Docker (facultative)
+    Atelier 02 : Usine logicielle
   
 
     
@@ -783,14 +783,14 @@
   
   
     <li class="md-nav__item">
-      <a href="03-usine-logicielle-ci/" class="md-nav__link">
+      <a href="02-bis-git-remise-a-niveau/" class="md-nav__link">
         
   
   
   <span class="md-ellipsis">
     
   
-    Atelier 03 : Usine logicielle
+    Atelier 02 bis : Git (facultatif)
   
 
     
@@ -811,14 +811,14 @@
   
   
     <li class="md-nav__item">
-      <a href="03-bis-git-remise-a-niveau/" class="md-nav__link">
+      <a href="03-cloud-terraform/" class="md-nav__link">
         
   
   
   <span class="md-ellipsis">
     
   
-    Atelier 03 bis : Git (facultatif)
+    Atelier 03 : Terraform
   
 
     
@@ -1151,6 +1151,17 @@
 </li>
       
         <li class="md-nav__item">
+  <a href="#les-objectifs-de-la-formation-atelier-par-atelier" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Les objectifs de la formation, atelier par atelier
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
   <a href="#couverture-du-programme" class="md-nav__link">
     <span class="md-ellipsis">
       
@@ -1223,29 +1234,29 @@
 <td style="text-align: center;"><strong><a href="../activites/">Activité 1</a></strong></td>
 <td style="text-align: left;">Trois semaines pour une petite modification</td>
 <td style="text-align: left;">mesurer la chaîne de valeur, trouver la plus longue attente</td>
-<td style="text-align: left;">la recette manque de serveurs</td>
+<td style="text-align: left;">chacun travaille sur un poste différent</td>
 </tr>
 <tr>
-<td style="text-align: center;"><strong><a href="01-cloud-terraform/">01</a></strong></td>
-<td style="text-align: left;">Des serveurs que personne ne sait refaire</td>
-<td style="text-align: left;">les créer dans le cloud, en code (Terraform)</td>
-<td style="text-align: left;">faut-il un serveur par développeur ?</td>
-</tr>
-<tr>
-<td style="text-align: center;"><strong>02</strong></td>
+<td style="text-align: center;"><strong>01</strong></td>
 <td style="text-align: left;">« Chez moi, ça marche »</td>
-<td style="text-align: left;">un poste identique pour tous : <a href="02-1-vagrant/">Vagrant</a>, puis <a href="02-2-docker-compose/">Docker Compose</a></td>
+<td style="text-align: left;">un poste identique pour tous avec <a href="01-1-vagrant/">Vagrant</a>, puis l'application complète avec <a href="01-2-docker-compose/">Docker Compose</a></td>
 <td style="text-align: left;">qui construit les images ?</td>
 </tr>
 <tr>
-<td style="text-align: center;"><strong><a href="03-usine-logicielle-ci/">03</a></strong></td>
+<td style="text-align: center;"><strong><a href="02-usine-logicielle-ci/">02</a></strong></td>
 <td style="text-align: left;">Des versions construites à la main, sans tests</td>
 <td style="text-align: left;">tester, construire, analyser à chaque modification (GitLab CI, Trivy), proposer une Merge Request</td>
 <td style="text-align: left;">où faire tourner ce livrable ?</td>
 </tr>
 <tr>
+<td style="text-align: center;"><strong><a href="03-cloud-terraform/">03</a></strong></td>
+<td style="text-align: left;">Des serveurs que personne ne sait refaire</td>
+<td style="text-align: left;">les créer dans le cloud, en code (Terraform)</td>
+<td style="text-align: left;">ces serveurs sont vides</td>
+</tr>
+<tr>
 <td style="text-align: center;"><strong><a href="04-provisioning-ansible/">04</a></strong></td>
-<td style="text-align: left;">Des serveurs vides, configurés un par un</td>
+<td style="text-align: left;">Des serveurs configurés un par un</td>
 <td style="text-align: left;">un socle commun, rejouable (Ansible)</td>
 <td style="text-align: left;">la mise en production reste une soirée</td>
 </tr>
@@ -1275,7 +1286,44 @@
 </tr>
 </tbody>
 </table>
-<p><strong>Facultatifs :</strong> <a href="02-3-images-docker/">02, partie 3 : construire les images Docker</a>, pour les groupes en avance ; <a href="03-bis-git-remise-a-niveau/">03 bis : remise à niveau Git</a>, si vous découvrez Git.</p>
+<p>L'ordre suit la vie d'une application : le <strong>poste</strong> du développeur, l'<strong>usine</strong> qui fabrique la version, les <strong>serveurs</strong> qui l'accueillent, le <strong>déploiement</strong>, la <strong>surveillance</strong>, puis le <strong>travail en équipe</strong>.</p>
+<p><strong>Facultatifs :</strong> <a href="01-3-images-docker/">01, partie 3 : construire les images Docker</a>, pour les groupes en avance ; <a href="02-bis-git-remise-a-niveau/">02 bis : remise à niveau Git</a>, si vous découvrez Git.</p>
+<hr />
+<h2 id="les-objectifs-de-la-formation-atelier-par-atelier">Les objectifs de la formation, atelier par atelier<a class="headerlink" href="#les-objectifs-de-la-formation-atelier-par-atelier" title="Permanent link">&para;</a></h2>
+<table>
+<thead>
+<tr>
+<th style="text-align: left;">Objectif officiel</th>
+<th style="text-align: left;">Où on l'atteint</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td style="text-align: left;"><strong>1.</strong> Comprendre les principes et les bénéfices de DevOps</td>
+<td style="text-align: left;">Activités flash, Activité 1, Atelier 07</td>
+</tr>
+<tr>
+<td style="text-align: left;"><strong>2.</strong> Mesurer les enjeux de la démarche</td>
+<td style="text-align: left;">Activité 1, Ateliers 03 et 06, encadrés « Côté décision »</td>
+</tr>
+<tr>
+<td style="text-align: left;"><strong>3.</strong> Connaître les composants d'une usine logicielle</td>
+<td style="text-align: left;">Ateliers 00 et 02</td>
+</tr>
+<tr>
+<td style="text-align: left;"><strong>4.</strong> Connaître les outils de gestion de configuration</td>
+<td style="text-align: left;">Ateliers 03 et 04</td>
+</tr>
+<tr>
+<td style="text-align: left;"><strong>5.</strong> Identifier les étapes de mise en œuvre et les risques</td>
+<td style="text-align: left;">Ateliers 05, 06 et 07, Activité 3</td>
+</tr>
+<tr>
+<td style="text-align: left;"><strong>6.</strong> Standardiser les livrables</td>
+<td style="text-align: left;">Ateliers 01, 02 et 05</td>
+</tr>
+</tbody>
+</table>
 <hr />
 <h2 id="couverture-du-programme">Couverture du programme<a class="headerlink" href="#couverture-du-programme" title="Permanent link">&para;</a></h2>
 <table>
@@ -1292,19 +1340,19 @@
 </tr>
 <tr>
 <td style="text-align: left;"><strong>2 · Industrialisation des déploiements</strong> : standardiser les livrables, usine logicielle, intégration continue</td>
-<td style="text-align: left;">Atelier 03</td>
-</tr>
-<tr>
-<td style="text-align: left;"><strong>3 · Le Cloud et la virtualisation</strong> : IaaS, PaaS, nouveaux outils</td>
-<td style="text-align: left;">Atelier 01</td>
-</tr>
-<tr>
-<td style="text-align: left;"><strong>4 · La virtualisation des environnements</strong> : Vagrant, Docker</td>
 <td style="text-align: left;">Atelier 02</td>
 </tr>
 <tr>
+<td style="text-align: left;"><strong>3 · Le Cloud et la virtualisation</strong> : IaaS, PaaS, nouveaux outils</td>
+<td style="text-align: left;">Atelier 03</td>
+</tr>
+<tr>
+<td style="text-align: left;"><strong>4 · La virtualisation des environnements</strong> : Vagrant, Docker</td>
+<td style="text-align: left;">Atelier 01</td>
+</tr>
+<tr>
 <td style="text-align: left;"><strong>5 · Automatisation du provisioning</strong> : Dockerfile, Ansible</td>
-<td style="text-align: left;">Ateliers 02 et 04</td>
+<td style="text-align: left;">Ateliers 03 et 04, partie 3 de l'Atelier 01</td>
 </tr>
 <tr>
 <td style="text-align: left;"><strong>6 · Automatisation des déploiements applicatifs</strong> : Ansible, Liquibase</td>
@@ -1320,11 +1368,10 @@
 </tr>
 <tr>
 <td style="text-align: left;"><strong>9 · Bilan et conclusion</strong> : sécurité, DevSecFinOps, transformation</td>
-<td style="text-align: left;">Activité 3 ; sécurité présente dans les Ateliers 03, 05, 06 et 07</td>
+<td style="text-align: left;">Activité 3 ; sécurité présente dans les Ateliers 02, 05, 06 et 07</td>
 </tr>
 </tbody>
 </table>
-<p>L'Atelier 03 vient après les Ateliers 01 et 02 : on construit plus facilement un livrable quand on sait où il va tourner.</p>
 <hr />
 <h2 id="comment-utiliser-les-encadres">Comment utiliser les encadrés ?<a class="headerlink" href="#comment-utiliser-les-encadres" title="Permanent link">&para;</a></h2>
 <ul>

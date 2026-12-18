@@ -12,13 +12,13 @@
         <meta name="author" content="Rym Regaieg">
       
       
-        <link rel="canonical" href="https://rym28.github.io/Formation---DevOps---demarche-et-outils/labs/03-bis-git-remise-a-niveau/">
+        <link rel="canonical" href="https://rym28.github.io/Formation---DevOps---demarche-et-outils/labs/02-bis-git-remise-a-niveau/">
       
       
-        <link rel="prev" href="../03-usine-logicielle-ci/">
+        <link rel="prev" href="../02-usine-logicielle-ci/">
       
       
-        <link rel="next" href="../04-provisioning-ansible/">
+        <link rel="next" href="../03-cloud-terraform/">
       
       
         
@@ -29,7 +29,7 @@
     
     
       
-        <title>Atelier 03 bis : Git (facultatif) - DevOps : démarche et outils (MG708)</title>
+        <title>Atelier 02 bis : Git (facultatif) - DevOps : démarche et outils (MG708)</title>
       
     
     
@@ -82,7 +82,7 @@
     <div data-md-component="skip">
       
         
-        <a href="#atelier-03-bis-facultatif-remise-a-niveau-git" class="md-skip">
+        <a href="#atelier-02-bis-facultatif-remise-a-niveau-git" class="md-skip">
           Aller au contenu
         </a>
       
@@ -118,7 +118,7 @@
         <div class="md-header__topic" data-md-component="header-topic">
           <span class="md-ellipsis">
             
-              Atelier 03 bis : Git (facultatif)
+              Atelier 02 bis : Git (facultatif)
             
           </span>
         </div>
@@ -673,14 +673,14 @@
   
   
     <li class="md-nav__item">
-      <a href="../01-cloud-terraform/" class="md-nav__link">
+      <a href="../01-1-vagrant/" class="md-nav__link">
         
   
   
   <span class="md-ellipsis">
     
   
-    Atelier 01 : Terraform
+    Atelier 01, partie 1 : Vagrant
   
 
     
@@ -701,14 +701,14 @@
   
   
     <li class="md-nav__item">
-      <a href="../02-1-vagrant/" class="md-nav__link">
+      <a href="../01-2-docker-compose/" class="md-nav__link">
         
   
   
   <span class="md-ellipsis">
     
   
-    Atelier 02, partie 1 : Vagrant
+    Atelier 01, partie 2 : Docker Compose
   
 
     
@@ -729,14 +729,14 @@
   
   
     <li class="md-nav__item">
-      <a href="../02-2-docker-compose/" class="md-nav__link">
+      <a href="../01-3-images-docker/" class="md-nav__link">
         
   
   
   <span class="md-ellipsis">
     
   
-    Atelier 02, partie 2 : Docker Compose
+    Atelier 01, partie 3 : Images Docker (facultative)
   
 
     
@@ -757,42 +757,14 @@
   
   
     <li class="md-nav__item">
-      <a href="../02-3-images-docker/" class="md-nav__link">
+      <a href="../02-usine-logicielle-ci/" class="md-nav__link">
         
   
   
   <span class="md-ellipsis">
     
   
-    Atelier 02, partie 3 : Images Docker (facultative)
-  
-
-    
-  </span>
-  
-  
-
-      </a>
-    </li>
-  
-
-              
-            
-              
-                
-  
-  
-  
-  
-    <li class="md-nav__item">
-      <a href="../03-usine-logicielle-ci/" class="md-nav__link">
-        
-  
-  
-  <span class="md-ellipsis">
-    
-  
-    Atelier 03 : Usine logicielle
+    Atelier 02 : Usine logicielle
   
 
     
@@ -829,7 +801,7 @@
   <span class="md-ellipsis">
     
   
-    Atelier 03 bis : Git (facultatif)
+    Atelier 02 bis : Git (facultatif)
   
 
     
@@ -847,7 +819,7 @@
   <span class="md-ellipsis">
     
   
-    Atelier 03 bis : Git (facultatif)
+    Atelier 02 bis : Git (facultatif)
   
 
     
@@ -1136,6 +1108,34 @@
   
 </nav>
       
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../03-cloud-terraform/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Atelier 03 : Terraform
+  
+
+    
+  </span>
+  
+  
+
+      </a>
     </li>
   
 
@@ -1728,7 +1728,7 @@
   
 
 
-<h1 id="atelier-03-bis-facultatif-remise-a-niveau-git">Atelier 03 bis (facultatif) : Remise à niveau Git<a class="headerlink" href="#atelier-03-bis-facultatif-remise-a-niveau-git" title="Permanent link">&para;</a></h1>
+<h1 id="atelier-02-bis-facultatif-remise-a-niveau-git">Atelier 02 bis (facultatif) : Remise à niveau Git<a class="headerlink" href="#atelier-02-bis-facultatif-remise-a-niveau-git" title="Permanent link">&para;</a></h1>
 <h3 id="objectifs-pedagogiques">Objectifs Pédagogiques :<a class="headerlink" href="#objectifs-pedagogiques" title="Permanent link">&para;</a></h3>
 <ul>
 <li><strong>Cloner</strong> le dépôt du projet fil rouge Padel365 et <strong>explorer</strong> son historique, ses branches et son arborescence.</li>
@@ -1739,6 +1739,7 @@
 <div class="admonition note">
 <p class="admonition-title"><strong>Prérequis et modalités</strong></p>
 <ul>
+<li><strong>Objectif de la formation :</strong> 3 · connaître les composants d'une usine logicielle (chapitre 2, remise à niveau facultative).</li>
 <li><strong>Environnement :</strong> celui de l'<a href="../00-preparer-environnement/">Atelier 00</a>. <strong>Créé à l'Atelier 00 :</strong> votre jeton d'accès GitLab. Les commandes se tapent dans le <strong>Terminal <code>bootstrap</code></strong> (ouvert depuis AWS CloudShell avec <code>ssh bootstrap</code>), où Git est installé ; GitLab s'ouvre dans votre navigateur. Rien ne s'installe sur votre poste.</li>
 <li><strong>Fournis par le formateur :</strong> votre identifiant GitLab, le nom de votre <strong>relecteur</strong> (il relira votre Merge Request) et celui de la personne dont vous relirez la Merge Request. À deux, c'est la même personne ; à trois, les relectures tournent (A relit B, B relit C, C relit A) et, si le serveur utilise un certificat interne, le fichier de ce certificat.</li>
 <li>Les adresses de l'usine (<code>$GITLAB_URL</code>, <code>$REGISTRE</code>) ont été enregistrées à l'<a href="../00-preparer-environnement/">Atelier 00</a> ; si <code>echo $GITLAB_URL</code> n'affiche rien, fermez puis rouvrez le terminal <code>bootstrap</code>.</li>
@@ -1762,7 +1763,7 @@
 <li>Les encadrés <strong>« Résultat attendu »</strong> montrent ce que votre terminal doit afficher : ouvrez-les <strong>après</strong> avoir lancé les commandes et répondu aux questions, pour vérifier.</li>
 <li><strong>C'est vous qui écrivez.</strong> Un tableau vous dit ce qu'il faut obtenir ; les encadrés <strong>« Indice »</strong> vous aident par paliers. Toutes les commandes sont données, dans le texte ou dans un encadré replié.</li>
 <li>Remplacez partout <code>&lt;prenom&gt;</code> par votre prénom en minuscules, sans accent (exemple : <code>lea</code>).</li>
-<li>Pour recommencer l'atelier à tout moment : <code>atelier 03-bis</code>, puis reprenez à l'étape 2. Votre ancien dossier est mis de côté, rien n'est perdu.</li>
+<li>Pour recommencer l'atelier à tout moment : <code>atelier 02-bis</code>, puis reprenez à l'étape 2. Votre ancien dossier est mis de côté, rien n'est perdu.</li>
 <li>Les captures suivent <strong>Léa</strong>, qui travaille à deux avec <strong>Hugo</strong> (ils se relisent mutuellement), sur un serveur de démonstration en HTTP (<code>http://gitlab.local</code>). Vos numéros de commit et l'adresse de votre serveur seront différents.</li>
 <li>Dans les captures de GitLab, la Merge Request vise encore <code>pratique-2.1-depart</code> : chez vous, elle vise <strong>votre</strong> branche <code>integration-&lt;prenom&gt;</code>.</li>
 </ul>
@@ -1820,7 +1821,7 @@
 </span></code></pre></div>
 <details class="tip">
 <summary><strong>Le clone échoue : <code>destination path 'padel365' already exists</code></strong></summary>
-<p>Le dossier existe déjà (essai précédent ou autre atelier). Lancez <code>atelier 03-bis</code> : il le met de côté, sans rien supprimer. Puis relancez le bloc de clone.</p>
+<p>Le dossier existe déjà (essai précédent ou autre atelier). Lancez <code>atelier 02-bis</code> : il le met de côté, sans rien supprimer. Puis relancez le bloc de clone.</p>
 </details>
 <details class="warning">
 <summary><strong>Le clone échoue : <code>certificate subject name (...) does not match target host name</code></strong></summary>
@@ -1902,7 +1903,7 @@
 <p>C'est l'<strong>étiquette de l'application</strong> : elle dit quelle version tourne et de quel commit Git elle vient. <code>GET</code> est une requête HTTP de lecture (elle ne modifie rien) ; <code>/api/version</code> est l'adresse à interroger. Exemple de réponse :</p>
 <div class="language-json highlight"><pre><span></span><code><span id="__span-8-1"><a id="__codelineno-8-1" name="__codelineno-8-1" href="#__codelineno-8-1"></a><span class="p">{</span><span class="nt">"application"</span><span class="p">:</span><span class="s2">"padel365-api"</span><span class="p">,</span><span class="nt">"version"</span><span class="p">:</span><span class="s2">"1.4.0"</span><span class="p">,</span><span class="nt">"commit"</span><span class="p">:</span><span class="s2">"ae664ed"</span><span class="p">}</span>
 </span></code></pre></div>
-<p>En cas d'incident, une requête suffit pour retrouver le code exact en service. Après une livraison, elle prouve que la nouvelle version est bien déployée : vous vous en servirez aux Ateliers 02, 05, 06 et 07.</p>
+<p>En cas d'incident, une requête suffit pour retrouver le code exact en service. Après une livraison, elle prouve que la nouvelle version est bien déployée : vous vous en servirez aux Ateliers 01, 05, 06 et 07.</p>
 </div>
 <div class="admonition question">
 <p class="admonition-title"><strong>À vous de répondre</strong></p>
@@ -1924,7 +1925,7 @@
 <summary><strong>Indice : le push est refusé (« rejected »)</strong></summary>
 <p>Une branche <code>integration-&lt;prenom&gt;</code> existe déjà sur GitLab, laissée par un essai précédent. Repartez de zéro (votre prénom vous est demandé), puis reprenez à l'étape 2 :</p>
 <div class="language-bash highlight"><pre><span></span><code><span id="__span-10-1"><a id="__codelineno-10-1" name="__codelineno-10-1" href="#__codelineno-10-1"></a><span class="c1"># Met l'ancien dossier de côté et supprime vos branches de l'essai précédent sur GitLab</span>
-</span><span id="__span-10-2"><a id="__codelineno-10-2" name="__codelineno-10-2" href="#__codelineno-10-2"></a>atelier<span class="w"> </span><span class="m">03</span>-bis
+</span><span id="__span-10-2"><a id="__codelineno-10-2" name="__codelineno-10-2" href="#__codelineno-10-2"></a>atelier<span class="w"> </span><span class="m">02</span>-bis
 </span></code></pre></div>
 </details>
 <hr />
@@ -2219,7 +2220,7 @@
 </div>
 <div class="admonition info">
 <p class="admonition-title"><strong>Git et intégration continue</strong></p>
-<p>À l'Atelier 03, chaque <code>git push</code> sur une branche déclenchera automatiquement un <strong>pipeline GitLab CI</strong> (tests, puis image Docker taguée par le commit). Son résultat s'affichera dans la MR : le reviewer ne relira plus que du code qui compile et dont les tests passent. Sur un vrai projet, la branche principale est <strong>protégée</strong> : personne ne peut y pousser directement, et la fusion exige une approbation et un pipeline vert.</p>
+<p>À l'Atelier 02, chaque <code>git push</code> sur une branche déclenchera automatiquement un <strong>pipeline GitLab CI</strong> (tests, puis image Docker taguée par le commit). Son résultat s'affichera dans la MR : le reviewer ne relira plus que du code qui compile et dont les tests passent. Sur un vrai projet, la branche principale est <strong>protégée</strong> : personne ne peut y pousser directement, et la fusion exige une approbation et un pipeline vert.</p>
 </div>
 <div class="admonition question">
 <p class="admonition-title"><strong>À vous de répondre</strong></p>
@@ -2233,9 +2234,9 @@
 <li>Un <code>git clone</code> rapatrie tout l'historique ; <code>origin/…</code> désigne l'état d'une branche sur le serveur lors du dernier échange.</li>
 <li>Une évolution = une <strong>branche de fonctionnalité</strong> courte, des commits au message explicite (<code>type(périmètre): description</code>).</li>
 <li>La <strong>Merge Request</strong> est le lieu de la revue ; un nouveau push la met à jour, on n'en recrée pas une.</li>
-<li>La branche principale est <strong>protégée</strong> : personne n'y pousse directement, la fusion exige une revue (et un pipeline vert, Atelier 03). Ici, <code>integration-&lt;prenom&gt;</code> joue ce rôle : votre code n'y entre que par la MR fusionnée par votre relecteur.</li>
+<li>La branche principale est <strong>protégée</strong> : personne n'y pousse directement, la fusion exige une revue (et un pipeline vert, Atelier 02). Ici, <code>integration-&lt;prenom&gt;</code> joue ce rôle : votre code n'y entre que par la MR fusionnée par votre relecteur.</li>
 </ul>
-<p>Votre code passe désormais par une branche, une Merge Request et une revue : tout ce qu'il faut pour suivre l'Atelier 03.</p>
+<p>Votre code passe désormais par une branche, une Merge Request et une revue : tout ce qu'il faut pour suivre l'Atelier 02.</p>
 <hr />
 <h2 id="criteres-de-validation-checklist">Critères de Validation (Checklist)<a class="headerlink" href="#criteres-de-validation-checklist" title="Permanent link">&para;</a></h2>
 <ul class="task-list">
@@ -2252,7 +2253,7 @@
 <p><img alt="Vérification : la branche distante existe et contient les 2 commits de la MR" src="../img/atelier01-10-git-checklist.png" /></p>
 </details>
 <hr />
-<p>👉 Rendez-vous à l'<a href="../03-usine-logicielle-ci/">Atelier 03 : L'usine logicielle teste, construit et analyse</a>.</p>
+<p>👉 Rendez-vous à l'<a href="../02-usine-logicielle-ci/">Atelier 02 : L'usine logicielle teste, construit et analyse</a>.</p>
 
 
 

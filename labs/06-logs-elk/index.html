@@ -671,14 +671,14 @@
   
   
     <li class="md-nav__item">
-      <a href="../01-cloud-terraform/" class="md-nav__link">
+      <a href="../01-1-vagrant/" class="md-nav__link">
         
   
   
   <span class="md-ellipsis">
     
   
-    Atelier 01 : Terraform
+    Atelier 01, partie 1 : Vagrant
   
 
     
@@ -699,14 +699,14 @@
   
   
     <li class="md-nav__item">
-      <a href="../02-1-vagrant/" class="md-nav__link">
+      <a href="../01-2-docker-compose/" class="md-nav__link">
         
   
   
   <span class="md-ellipsis">
     
   
-    Atelier 02, partie 1 : Vagrant
+    Atelier 01, partie 2 : Docker Compose
   
 
     
@@ -727,14 +727,14 @@
   
   
     <li class="md-nav__item">
-      <a href="../02-2-docker-compose/" class="md-nav__link">
+      <a href="../01-3-images-docker/" class="md-nav__link">
         
   
   
   <span class="md-ellipsis">
     
   
-    Atelier 02, partie 2 : Docker Compose
+    Atelier 01, partie 3 : Images Docker (facultative)
   
 
     
@@ -755,14 +755,14 @@
   
   
     <li class="md-nav__item">
-      <a href="../02-3-images-docker/" class="md-nav__link">
+      <a href="../02-usine-logicielle-ci/" class="md-nav__link">
         
   
   
   <span class="md-ellipsis">
     
   
-    Atelier 02, partie 3 : Images Docker (facultative)
+    Atelier 02 : Usine logicielle
   
 
     
@@ -783,14 +783,14 @@
   
   
     <li class="md-nav__item">
-      <a href="../03-usine-logicielle-ci/" class="md-nav__link">
+      <a href="../02-bis-git-remise-a-niveau/" class="md-nav__link">
         
   
   
   <span class="md-ellipsis">
     
   
-    Atelier 03 : Usine logicielle
+    Atelier 02 bis : Git (facultatif)
   
 
     
@@ -811,14 +811,14 @@
   
   
     <li class="md-nav__item">
-      <a href="../03-bis-git-remise-a-niveau/" class="md-nav__link">
+      <a href="../03-cloud-terraform/" class="md-nav__link">
         
   
   
   <span class="md-ellipsis">
     
   
-    Atelier 03 bis : Git (facultatif)
+    Atelier 03 : Terraform
   
 
     
@@ -1473,6 +1473,7 @@
 <div class="admonition note">
 <p class="admonition-title"><strong>Prérequis et modalités</strong></p>
 <ul>
+<li><strong>Objectif de la formation :</strong> 2 · mesurer les enjeux ; 5 · identifier les étapes de mise en œuvre et les risques (chapitre 7, le monitoring applicatif).</li>
 <li><strong>Environnement :</strong> celui de l'<a href="../00-preparer-environnement/">Atelier 00</a>.</li>
 <li><strong><a href="../05-deploiement-liquibase/">Atelier 05</a> :</strong> pas obligatoire. La commande <code>atelier 06</code> crée les serveurs et déploie Padel365 si besoin (elle demande alors votre identifiant et votre jeton GitLab).</li>
 <li>Le libellé en gras au-dessus de chaque bloc indique le terminal et le <strong>dossier</strong> où vous placer.</li>
@@ -1527,10 +1528,8 @@
 <p><strong>Terminal <code>bootstrap</code>, dossier <code>~</code></strong></p>
 <div class="language-bash highlight"><pre><span></span><code><span id="__span-2-1"><a id="__codelineno-2-1" name="__codelineno-2-1" href="#__codelineno-2-1"></a><span class="c1"># Prépare les serveurs, Padel365 et les fichiers ELK ; affiche vos accès à Kibana</span>
 </span><span id="__span-2-2"><a id="__codelineno-2-2" name="__codelineno-2-2" href="#__codelineno-2-2"></a>atelier<span class="w"> </span><span class="m">06</span>
-</span><span id="__span-2-3"><a id="__codelineno-2-3" name="__codelineno-2-3" href="#__codelineno-2-3"></a><span class="c1"># Télécharge les images d'ELK en arrière-plan, pour gagner du temps</span>
-</span><span id="__span-2-4"><a id="__codelineno-2-4" name="__codelineno-2-4" href="#__codelineno-2-4"></a>docker<span class="w"> </span>compose<span class="w"> </span>-f<span class="w"> </span>elk/compose.yaml<span class="w"> </span>pull<span class="w"> </span>--quiet<span class="w"> </span><span class="p">&amp;</span>
 </span></code></pre></div>
-<p>Notez l'adresse, l'identifiant et le mot de passe de Kibana (à relire avec <code>cat kibana.txt</code>). Le téléchargement continue pendant l'exercice 1.</p>
+<p><strong>Notez</strong> l'adresse, l'identifiant et le mot de passe de Kibana. Pour les relire : <code>cat kibana.txt</code>.</p>
 <hr />
 <h2 id="exercice-1-decouper-une-ligne-de-journal">Exercice 1 : Découper une ligne de journal<a class="headerlink" href="#exercice-1-decouper-une-ligne-de-journal" title="Permanent link">&para;</a></h2>
 <div class="admonition abstract">
@@ -1568,8 +1567,6 @@
 <p><strong>Terminal <code>bootstrap</code>, dossier <code>~/atelier-06</code></strong></p>
 <div class="language-bash highlight"><pre><span></span><code><span id="__span-4-1"><a id="__codelineno-4-1" name="__codelineno-4-1" href="#__codelineno-4-1"></a><span class="c1"># Remplacez les trois ???</span>
 </span><span id="__span-4-2"><a id="__codelineno-4-2" name="__codelineno-4-2" href="#__codelineno-4-2"></a>micro<span class="w"> </span>elk/logstash/padel365.conf
-</span><span id="__span-4-3"><a id="__codelineno-4-3" name="__codelineno-4-3" href="#__codelineno-4-3"></a><span class="c1"># Aucune ligne affichée : il ne reste aucun ???</span>
-</span><span id="__span-4-4"><a id="__codelineno-4-4" name="__codelineno-4-4" href="#__codelineno-4-4"></a>grep<span class="w"> </span>-n<span class="w"> </span><span class="s2">"???"</span><span class="w"> </span>elk/logstash/padel365.conf
 </span></code></pre></div>
 <details class="tip">
 <summary><strong>Indice : les familles de codes HTTP</strong></summary>
@@ -1582,17 +1579,17 @@
 <p><strong>À faire :</strong> démarrez ELK, puis installez Filebeat sur les deux serveurs avec Ansible.</p>
 <p><strong>Terminal <code>bootstrap</code>, dossier <code>~/atelier-06</code></strong></p>
 <div class="language-bash highlight"><pre><span></span><code><span id="__span-5-1"><a id="__codelineno-5-1" name="__codelineno-5-1" href="#__codelineno-5-1"></a><span class="c1"># Démarre les quatre conteneurs et attend qu'ils soient prêts (une à deux minutes)</span>
-</span><span id="__span-5-2"><a id="__codelineno-5-2" name="__codelineno-5-2" href="#__codelineno-5-2"></a>docker<span class="w"> </span>compose<span class="w"> </span>-f<span class="w"> </span>elk/compose.yaml<span class="w"> </span>up<span class="w"> </span>-d<span class="w"> </span>--wait
+</span><span id="__span-5-2"><a id="__codelineno-5-2" name="__codelineno-5-2" href="#__codelineno-5-2"></a>docker<span class="w"> </span>compose<span class="w"> </span>up<span class="w"> </span>-d<span class="w"> </span>--wait
 </span><span id="__span-5-3"><a id="__codelineno-5-3" name="__codelineno-5-3" href="#__codelineno-5-3"></a><span class="c1"># Installe l'agent de collecte sur la recette et la production</span>
 </span><span id="__span-5-4"><a id="__codelineno-5-4" name="__codelineno-5-4" href="#__codelineno-5-4"></a>ansible-playbook<span class="w"> </span>collecte.yml
 </span><span id="__span-5-5"><a id="__codelineno-5-5" name="__codelineno-5-5" href="#__codelineno-5-5"></a><span class="c1"># Envoie des visiteurs sur les deux environnements</span>
-</span><span id="__span-5-6"><a id="__codelineno-5-6" name="__codelineno-5-6" href="#__codelineno-5-6"></a>trafic<span class="w"> </span><span class="k">$(</span>adresse<span class="w"> </span>recette<span class="k">)</span><span class="w"> </span><span class="m">40</span>
-</span><span id="__span-5-7"><a id="__codelineno-5-7" name="__codelineno-5-7" href="#__codelineno-5-7"></a>trafic<span class="w"> </span><span class="k">$(</span>adresse<span class="w"> </span>production<span class="k">)</span><span class="w"> </span><span class="m">40</span>
+</span><span id="__span-5-6"><a id="__codelineno-5-6" name="__codelineno-5-6" href="#__codelineno-5-6"></a>trafic<span class="w"> </span>recette<span class="w"> </span><span class="m">40</span>
+</span><span id="__span-5-7"><a id="__codelineno-5-7" name="__codelineno-5-7" href="#__codelineno-5-7"></a>trafic<span class="w"> </span>production<span class="w"> </span><span class="m">40</span>
 </span></code></pre></div>
 <details class="tip">
 <summary><strong>Indice : un conteneur ne démarre pas</strong></summary>
 <ul>
-<li><strong><code>logstash</code></strong> redémarre en boucle : une erreur dans <code>padel365.conf</code>. <code>docker compose -f elk/compose.yaml logs --tail 20 logstash</code> donne la ligne ; corrigez, puis <code>docker compose -f elk/compose.yaml restart logstash</code>.</li>
+<li><strong><code>logstash</code></strong> redémarre en boucle : une erreur dans <code>padel365.conf</code>. <code>docker compose logs --tail 20 logstash</code> donne la ligne ; corrigez, puis <code>docker compose restart logstash</code>.</li>
 <li><strong><code>port is already allocated</code></strong> sur 8080 : une autre application l'occupe. Relancez <code>atelier 06</code>, qui libère le port.</li>
 </ul>
 </details>
@@ -1620,8 +1617,8 @@
 <div class="language-bash highlight"><pre><span></span><code><span id="__span-6-1"><a id="__codelineno-6-1" name="__codelineno-6-1" href="#__codelineno-6-1"></a><span class="c1"># La même version, mais trois requêtes sur dix échouent</span>
 </span><span id="__span-6-2"><a id="__codelineno-6-2" name="__codelineno-6-2" href="#__codelineno-6-2"></a>ansible-playbook<span class="w"> </span>deployer.yml<span class="w"> </span>-e<span class="w"> </span><span class="nv">cible</span><span class="o">=</span>production<span class="w"> </span>-e<span class="w"> </span><span class="nv">version</span><span class="o">=</span><span class="m">1</span>.4.0<span class="w"> </span>-e<span class="w"> </span><span class="nv">taux_erreurs</span><span class="o">=</span><span class="m">0</span>.3
 </span><span id="__span-6-3"><a id="__codelineno-6-3" name="__codelineno-6-3" href="#__codelineno-6-3"></a><span class="c1"># Du trafic sur les deux environnements</span>
-</span><span id="__span-6-4"><a id="__codelineno-6-4" name="__codelineno-6-4" href="#__codelineno-6-4"></a>trafic<span class="w"> </span><span class="k">$(</span>adresse<span class="w"> </span>production<span class="k">)</span><span class="w"> </span><span class="m">200</span>
-</span><span id="__span-6-5"><a id="__codelineno-6-5" name="__codelineno-6-5" href="#__codelineno-6-5"></a>trafic<span class="w"> </span><span class="k">$(</span>adresse<span class="w"> </span>recette<span class="k">)</span><span class="w"> </span><span class="m">200</span>
+</span><span id="__span-6-4"><a id="__codelineno-6-4" name="__codelineno-6-4" href="#__codelineno-6-4"></a>trafic<span class="w"> </span>production<span class="w"> </span><span class="m">200</span>
+</span><span id="__span-6-5"><a id="__codelineno-6-5" name="__codelineno-6-5" href="#__codelineno-6-5"></a>trafic<span class="w"> </span>recette<span class="w"> </span><span class="m">200</span>
 </span></code></pre></div>
 <p><strong>À faire :</strong> dans Discover, menez l'enquête. Votre seule source : Kibana.</p>
 <ol>
@@ -1645,7 +1642,7 @@
 <div class="language-bash highlight"><pre><span></span><code><span id="__span-7-1"><a id="__codelineno-7-1" name="__codelineno-7-1" href="#__codelineno-7-1"></a><span class="c1"># Redéploie sans les erreurs simulées</span>
 </span><span id="__span-7-2"><a id="__codelineno-7-2" name="__codelineno-7-2" href="#__codelineno-7-2"></a>ansible-playbook<span class="w"> </span>deployer.yml<span class="w"> </span>-e<span class="w"> </span><span class="nv">cible</span><span class="o">=</span>production<span class="w"> </span>-e<span class="w"> </span><span class="nv">version</span><span class="o">=</span><span class="m">1</span>.4.0
 </span><span id="__span-7-3"><a id="__codelineno-7-3" name="__codelineno-7-3" href="#__codelineno-7-3"></a><span class="c1"># De nouveaux visiteurs</span>
-</span><span id="__span-7-4"><a id="__codelineno-7-4" name="__codelineno-7-4" href="#__codelineno-7-4"></a>trafic<span class="w"> </span><span class="k">$(</span>adresse<span class="w"> </span>production<span class="k">)</span><span class="w"> </span><span class="m">100</span>
+</span><span id="__span-7-4"><a id="__codelineno-7-4" name="__codelineno-7-4" href="#__codelineno-7-4"></a>trafic<span class="w"> </span>production<span class="w"> </span><span class="m">100</span>
 </span></code></pre></div>
 <hr />
 <h2 id="exercice-3-ecrire-le-plan-de-monitoring">Exercice 3 : Écrire le plan de monitoring<a class="headerlink" href="#exercice-3-ecrire-le-plan-de-monitoring" title="Permanent link">&para;</a></h2>
@@ -1656,7 +1653,7 @@
 <li>On surveille d'abord ce que vit l'utilisateur, ensuite la machine.</li>
 </ul>
 </div>
-<p><strong>À faire :</strong> en binôme, complétez le plan de monitoring de Padel365. La première ligne est un exemple.</p>
+<p><strong>À faire :</strong> en binôme, choisissez <strong>deux</strong> lignes du plan et complétez-les. La première ligne est un exemple.</p>
 <table>
 <thead>
 <tr>
@@ -1778,7 +1775,7 @@
 <p><strong>À faire :</strong> libérez la mémoire de <code>bootstrap</code>.</p>
 <p><strong>Terminal <code>bootstrap</code>, dossier <code>~/atelier-06</code></strong></p>
 <div class="language-bash highlight"><pre><span></span><code><span id="__span-8-1"><a id="__codelineno-8-1" name="__codelineno-8-1" href="#__codelineno-8-1"></a><span class="c1"># Arrête ELK ; vos journaux sont conservés dans son volume</span>
-</span><span id="__span-8-2"><a id="__codelineno-8-2" name="__codelineno-8-2" href="#__codelineno-8-2"></a>docker<span class="w"> </span>compose<span class="w"> </span>-f<span class="w"> </span>elk/compose.yaml<span class="w"> </span>stop
+</span><span id="__span-8-2"><a id="__codelineno-8-2" name="__codelineno-8-2" href="#__codelineno-8-2"></a>docker<span class="w"> </span>compose<span class="w"> </span>stop
 </span></code></pre></div>
 <hr />
 <h2 id="a-retenir">À retenir<a class="headerlink" href="#a-retenir" title="Permanent link">&para;</a></h2>
@@ -1797,7 +1794,7 @@
 <li class="task-list-item"><label class="task-list-control"><input type="checkbox" disabled/><span class="task-list-indicator"></span></label> La vue de données <code>padel365-*</code> montre des journaux des <strong>deux</strong> environnements.</li>
 <li class="task-list-item"><label class="task-list-control"><input type="checkbox" disabled/><span class="task-list-indicator"></span></label> Vous avez trouvé, sans ouvrir un serveur, l'environnement et les pages touchés par l'incident.</li>
 <li class="task-list-item"><label class="task-list-control"><input type="checkbox" disabled/><span class="task-list-indicator"></span></label> Après la réparation, plus aucune nouvelle erreur n'apparaît.</li>
-<li class="task-list-item"><label class="task-list-control"><input type="checkbox" disabled/><span class="task-list-indicator"></span></label> Votre plan de monitoring a un seuil et une première action sur chaque ligne.</li>
+<li class="task-list-item"><label class="task-list-control"><input type="checkbox" disabled/><span class="task-list-indicator"></span></label> Votre plan de monitoring a un seuil, une personne à prévenir et une première action sur deux lignes.</li>
 </ul>
 <hr />
 <p>👉 Rendez-vous à l'<a href="../07-chatops-hubot/">Atelier 07 : Déployer depuis la messagerie avec un robot ChatOps</a>.</p>

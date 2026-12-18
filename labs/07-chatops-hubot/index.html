@@ -671,14 +671,14 @@
   
   
     <li class="md-nav__item">
-      <a href="../01-cloud-terraform/" class="md-nav__link">
+      <a href="../01-1-vagrant/" class="md-nav__link">
         
   
   
   <span class="md-ellipsis">
     
   
-    Atelier 01 : Terraform
+    Atelier 01, partie 1 : Vagrant
   
 
     
@@ -699,14 +699,14 @@
   
   
     <li class="md-nav__item">
-      <a href="../02-1-vagrant/" class="md-nav__link">
+      <a href="../01-2-docker-compose/" class="md-nav__link">
         
   
   
   <span class="md-ellipsis">
     
   
-    Atelier 02, partie 1 : Vagrant
+    Atelier 01, partie 2 : Docker Compose
   
 
     
@@ -727,14 +727,14 @@
   
   
     <li class="md-nav__item">
-      <a href="../02-2-docker-compose/" class="md-nav__link">
+      <a href="../01-3-images-docker/" class="md-nav__link">
         
   
   
   <span class="md-ellipsis">
     
   
-    Atelier 02, partie 2 : Docker Compose
+    Atelier 01, partie 3 : Images Docker (facultative)
   
 
     
@@ -755,14 +755,14 @@
   
   
     <li class="md-nav__item">
-      <a href="../02-3-images-docker/" class="md-nav__link">
+      <a href="../02-usine-logicielle-ci/" class="md-nav__link">
         
   
   
   <span class="md-ellipsis">
     
   
-    Atelier 02, partie 3 : Images Docker (facultative)
+    Atelier 02 : Usine logicielle
   
 
     
@@ -783,14 +783,14 @@
   
   
     <li class="md-nav__item">
-      <a href="../03-usine-logicielle-ci/" class="md-nav__link">
+      <a href="../02-bis-git-remise-a-niveau/" class="md-nav__link">
         
   
   
   <span class="md-ellipsis">
     
   
-    Atelier 03 : Usine logicielle
+    Atelier 02 bis : Git (facultatif)
   
 
     
@@ -811,14 +811,14 @@
   
   
     <li class="md-nav__item">
-      <a href="../03-bis-git-remise-a-niveau/" class="md-nav__link">
+      <a href="../03-cloud-terraform/" class="md-nav__link">
         
   
   
   <span class="md-ellipsis">
     
   
-    Atelier 03 bis : Git (facultatif)
+    Atelier 03 : Terraform
   
 
     
@@ -1102,10 +1102,10 @@
 </li>
       
         <li class="md-nav__item">
-  <a href="#exercice-2-ecrire-une-commande" class="md-nav__link">
+  <a href="#exercice-2-completer-une-commande" class="md-nav__link">
     <span class="md-ellipsis">
       
-        Exercice 2 : Écrire une commande
+        Exercice 2 : Compléter une commande
       
     </span>
   </a>
@@ -1321,10 +1321,10 @@
 </li>
       
         <li class="md-nav__item">
-  <a href="#exercice-2-ecrire-une-commande" class="md-nav__link">
+  <a href="#exercice-2-completer-une-commande" class="md-nav__link">
     <span class="md-ellipsis">
       
-        Exercice 2 : Écrire une commande
+        Exercice 2 : Compléter une commande
       
     </span>
   </a>
@@ -1388,13 +1388,14 @@
 <h3 id="objectifs-pedagogiques">Objectifs Pédagogiques :<a class="headerlink" href="#objectifs-pedagogiques" title="Permanent link">&para;</a></h3>
 <ul>
 <li><strong>Lancer</strong> un robot Hubot et lui parler comme à un collègue.</li>
-<li><strong>Écrire</strong> une commande du robot, branchée sur l'application.</li>
+<li><strong>Compléter</strong> une commande du robot, branchée sur l'application.</li>
 <li><strong>Décider</strong> qui a le droit de déployer en production, et l'écrire dans le code.</li>
 <li><strong>Lire</strong> le journal : qui a demandé quoi, quand, avec quel résultat.</li>
 </ul>
 <div class="admonition note">
 <p class="admonition-title"><strong>Prérequis et modalités</strong></p>
 <ul>
+<li><strong>Objectif de la formation :</strong> 1 · comprendre les principes et les bénéfices de DevOps ; 5 · identifier les risques (chapitre 8, la collaboration entre les équipes).</li>
 <li><strong>Environnement :</strong> celui de l'<a href="../00-preparer-environnement/">Atelier 00</a>.</li>
 <li><strong><a href="../05-deploiement-liquibase/">Atelier 05</a> :</strong> pas obligatoire. La commande <code>atelier 07</code> crée les serveurs et déploie Padel365 si besoin (elle demande alors votre identifiant et votre jeton GitLab).</li>
 <li>Ici, la « messagerie » est votre terminal : le robot répond dans la même fenêtre. En entreprise, seul l'<strong>adaptateur</strong> change (Slack, Microsoft Teams, Mattermost…) ; les commandes restent les mêmes.</li>
@@ -1418,8 +1419,6 @@
 <p><strong>Terminal <code>bootstrap</code>, dossier <code>~</code></strong></p>
 <div class="language-bash highlight"><pre><span></span><code><span id="__span-2-1"><a id="__codelineno-2-1" name="__codelineno-2-1" href="#__codelineno-2-1"></a><span class="c1"># Prépare les serveurs, Padel365 et les fichiers du robot</span>
 </span><span id="__span-2-2"><a id="__codelineno-2-2" name="__codelineno-2-2" href="#__codelineno-2-2"></a>atelier<span class="w"> </span><span class="m">07</span>
-</span><span id="__span-2-3"><a id="__codelineno-2-3" name="__codelineno-2-3" href="#__codelineno-2-3"></a><span class="c1"># Installe Hubot, dans la version écrite dans package.json</span>
-</span><span id="__span-2-4"><a id="__codelineno-2-4" name="__codelineno-2-4" href="#__codelineno-2-4"></a>npm<span class="w"> </span>install
 </span></code></pre></div>
 <hr />
 <h2 id="exercice-1-parler-au-robot">Exercice 1 : Parler au robot<a class="headerlink" href="#exercice-1-parler-au-robot" title="Permanent link">&para;</a></h2>
@@ -1431,10 +1430,8 @@
 </div>
 <p><strong>À faire :</strong> démarrez le robot sous votre nom, demandez-lui de l'aide, puis la version en recette.</p>
 <p><strong>Terminal <code>bootstrap</code>, dossier <code>~/atelier-07</code></strong></p>
-<div class="language-bash highlight"><pre><span></span><code><span id="__span-3-1"><a id="__codelineno-3-1" name="__codelineno-3-1" href="#__codelineno-3-1"></a><span class="c1"># Votre nom dans la messagerie</span>
-</span><span id="__span-3-2"><a id="__codelineno-3-2" name="__codelineno-3-2" href="#__codelineno-3-2"></a><span class="nb">export</span><span class="w"> </span><span class="nv">HUBOT_SHELL_USER_NAME</span><span class="o">=</span>&lt;prenom&gt;
-</span><span id="__span-3-3"><a id="__codelineno-3-3" name="__codelineno-3-3" href="#__codelineno-3-3"></a><span class="c1"># Démarre le robot (pour en sortir : tapez exit)</span>
-</span><span id="__span-3-4"><a id="__codelineno-3-4" name="__codelineno-3-4" href="#__codelineno-3-4"></a>npm<span class="w"> </span>start<span class="w"> </span>-s
+<div class="language-bash highlight"><pre><span></span><code><span id="__span-3-1"><a id="__codelineno-3-1" name="__codelineno-3-1" href="#__codelineno-3-1"></a><span class="c1"># Démarre le robot ; vous lui parlez sous votre prénom (pour sortir : tapez exit)</span>
+</span><span id="__span-3-2"><a id="__codelineno-3-2" name="__codelineno-3-2" href="#__codelineno-3-2"></a>./robot<span class="w"> </span>&lt;prenom&gt;
 </span></code></pre></div>
 <p><strong>Robot</strong> (l'invite affiche <code>padelbot&gt;</code>)</p>
 <div class="language-text highlight"><pre><span></span><code><span id="__span-4-1"><a id="__codelineno-4-1" name="__codelineno-4-1" href="#__codelineno-4-1"></a>padelbot aide
@@ -1444,34 +1441,30 @@
 </span></code></pre></div>
 <p>Résultat attendu : <code>recette : 1.4.1</code>, <code>production : 1.4.0</code>.</p>
 <hr />
-<h2 id="exercice-2-ecrire-une-commande">Exercice 2 : Écrire une commande<a class="headerlink" href="#exercice-2-ecrire-une-commande" title="Permanent link">&para;</a></h2>
+<h2 id="exercice-2-completer-une-commande">Exercice 2 : Compléter une commande<a class="headerlink" href="#exercice-2-completer-une-commande" title="Permanent link">&para;</a></h2>
 <div class="admonition abstract">
 <p class="admonition-title"><strong>Ce que vous allez comprendre</strong></p>
 <ul>
-<li>Une commande tient en trois lignes : la phrase à reconnaître, l'action, la réponse.</li>
+<li>Une commande du robot, c'est une phrase à reconnaître, une action et une réponse.</li>
 </ul>
 </div>
 <p>Léa veut l'état des deux environnements en une seule question.</p>
-<p><strong>À faire :</strong> dans <code>scripts/padel365.mjs</code>, à la place du commentaire ①, ajoutez la commande <code>etat</code>. Inspirez-vous de la commande <code>version</code>, juste au-dessus.</p>
+<p><strong>À faire :</strong> dans <code>scripts/padel365.mjs</code>, trouvez la commande <code>etat</code>, marquée ①. Elle donne la version de la recette ; complétez la deuxième ligne pour qu'elle donne aussi celle de la production.</p>
 <p><strong>Terminal <code>bootstrap</code>, dossier <code>~/atelier-07</code></strong></p>
-<div class="language-bash highlight"><pre><span></span><code><span id="__span-5-1"><a id="__codelineno-5-1" name="__codelineno-5-1" href="#__codelineno-5-1"></a><span class="c1"># Ajoutez la commande à la place du commentaire ①</span>
+<div class="language-bash highlight"><pre><span></span><code><span id="__span-5-1"><a id="__codelineno-5-1" name="__codelineno-5-1" href="#__codelineno-5-1"></a><span class="c1"># Complétez la commande ① (Ctrl+F pour chercher « etat »)</span>
 </span><span id="__span-5-2"><a id="__codelineno-5-2" name="__codelineno-5-2" href="#__codelineno-5-2"></a>micro<span class="w"> </span>scripts/padel365.mjs
-</span><span id="__span-5-3"><a id="__codelineno-5-3" name="__codelineno-5-3" href="#__codelineno-5-3"></a><span class="c1"># Vérifie la syntaxe (aucune sortie = valide)</span>
-</span><span id="__span-5-4"><a id="__codelineno-5-4" name="__codelineno-5-4" href="#__codelineno-5-4"></a>node<span class="w"> </span>--check<span class="w"> </span>scripts/padel365.mjs
-</span><span id="__span-5-5"><a id="__codelineno-5-5" name="__codelineno-5-5" href="#__codelineno-5-5"></a><span class="c1"># Relance le robot, puis essayez : padelbot etat</span>
-</span><span id="__span-5-6"><a id="__codelineno-5-6" name="__codelineno-5-6" href="#__codelineno-5-6"></a>npm<span class="w"> </span>start<span class="w"> </span>-s
+</span><span id="__span-5-3"><a id="__codelineno-5-3" name="__codelineno-5-3" href="#__codelineno-5-3"></a><span class="c1"># Démarre le robot, puis essayez : padelbot etat</span>
+</span><span id="__span-5-4"><a id="__codelineno-5-4" name="__codelineno-5-4" href="#__codelineno-5-4"></a>./robot<span class="w"> </span>&lt;prenom&gt;
 </span></code></pre></div>
-<details class="tip">
-<summary><strong>Indice : par où commencer ?</strong></summary>
-<p><code>robot.respond(/etat$/i, async res =&gt; { … })</code> reconnaît la phrase. À l'intérieur, une boucle <code>for</code> passe sur <code>'recette'</code> et <code>'production'</code> ; <code>await version(e)</code> donne la version, <code>await res.send(…)</code> envoie la réponse.</p>
-</details>
 <details class="success">
 <summary><strong>Réponse : ①</strong></summary>
-<div class="language-javascript highlight"><pre><span></span><code><span id="__span-6-1"><a id="__codelineno-6-1" name="__codelineno-6-1" href="#__codelineno-6-1"></a><span class="w">  </span><span class="nx">robot</span><span class="p">.</span><span class="nx">respond</span><span class="p">(</span><span class="sr">/etat$/i</span><span class="p">,</span><span class="w"> </span><span class="k">async</span><span class="w"> </span><span class="nx">res</span><span class="w"> </span><span class="p">=&gt;</span><span class="w"> </span><span class="p">{</span>
-</span><span id="__span-6-2"><a id="__codelineno-6-2" name="__codelineno-6-2" href="#__codelineno-6-2"></a><span class="w">    </span><span class="k">for</span><span class="w"> </span><span class="p">(</span><span class="kd">const</span><span class="w"> </span><span class="nx">e</span><span class="w"> </span><span class="k">of</span><span class="w"> </span><span class="p">[</span><span class="s1">'recette'</span><span class="p">,</span><span class="w"> </span><span class="s1">'production'</span><span class="p">])</span><span class="w"> </span><span class="k">await</span><span class="w"> </span><span class="nx">res</span><span class="p">.</span><span class="nx">send</span><span class="p">(</span><span class="sb">`</span><span class="si">${</span><span class="nx">e</span><span class="si">}</span><span class="sb"> : </span><span class="si">${</span><span class="k">await</span><span class="w"> </span><span class="nx">version</span><span class="p">(</span><span class="nx">e</span><span class="p">)</span><span class="si">}</span><span class="sb">`</span><span class="p">)</span>
-</span><span id="__span-6-3"><a id="__codelineno-6-3" name="__codelineno-6-3" href="#__codelineno-6-3"></a><span class="w">  </span><span class="p">})</span>
+<div class="language-javascript highlight"><pre><span></span><code><span id="__span-6-1"><a id="__codelineno-6-1" name="__codelineno-6-1" href="#__codelineno-6-1"></a><span class="w">  </span><span class="nx">robot</span><span class="p">.</span><span class="nx">respond</span><span class="p">(</span><span class="sr">/etat$/i</span><span class="p">,</span><span class="w"> </span><span class="k">async</span><span class="w"> </span><span class="nx">res</span><span class="w"> </span><span class="p">=&gt;</span><span class="w"> </span><span class="p">{</span><span class="w">                                </span><span class="c1">// la phrase à reconnaître</span>
+</span><span id="__span-6-2"><a id="__codelineno-6-2" name="__codelineno-6-2" href="#__codelineno-6-2"></a><span class="w">    </span><span class="k">await</span><span class="w"> </span><span class="nx">res</span><span class="p">.</span><span class="nx">send</span><span class="p">(</span><span class="sb">`recette : </span><span class="si">${</span><span class="k">await</span><span class="w"> </span><span class="nx">version</span><span class="p">(</span><span class="s1">'recette'</span><span class="p">)</span><span class="si">}</span><span class="sb">`</span><span class="p">)</span><span class="w">             </span><span class="c1">// l'action, puis la réponse</span>
+</span><span id="__span-6-3"><a id="__codelineno-6-3" name="__codelineno-6-3" href="#__codelineno-6-3"></a><span class="w">    </span><span class="k">await</span><span class="w"> </span><span class="nx">res</span><span class="p">.</span><span class="nx">send</span><span class="p">(</span><span class="sb">`production : </span><span class="si">${</span><span class="k">await</span><span class="w"> </span><span class="nx">version</span><span class="p">(</span><span class="s1">'production'</span><span class="p">)</span><span class="si">}</span><span class="sb">`</span><span class="p">)</span>
+</span><span id="__span-6-4"><a id="__codelineno-6-4" name="__codelineno-6-4" href="#__codelineno-6-4"></a><span class="w">  </span><span class="p">})</span>
 </span></code></pre></div>
 </details>
+<p>Résultat attendu : <code>recette : 1.4.1</code>, puis <code>production : 1.4.0</code>.</p>
 <hr />
 <h2 id="exercice-3-qui-a-le-droit-de-deployer">Exercice 3 : Qui a le droit de déployer ?<a class="headerlink" href="#exercice-3-qui-a-le-droit-de-deployer" title="Permanent link">&para;</a></h2>
 <div class="admonition abstract">
@@ -1480,17 +1473,31 @@
 <li>Le robot a les clés de la production : tout ce qu'il accepte est une porte ouverte. La règle d'accès fait partie du code, elle est relue comme lui.</li>
 </ul>
 </div>
-<p>La règle de l'équipe : <strong>tout le monde</strong> déploie en recette ; <strong>seules</strong> les personnes de la liste <code>AUTORISES_PRODUCTION</code> déploient en production.</p>
-<p><strong>À faire :</strong> à l'endroit marqué ②, remplacez <code>false</code> par la condition qui <strong>refuse</strong> la demande.</p>
+<p>La règle de l'équipe : <strong>tout le monde</strong> déploie en recette ; <strong>seul Hugo</strong> déploie en production.</p>
+<p><strong>À faire :</strong> écrivez cette règle dans le code, aux endroits marqués ② et ③.</p>
+<table>
+<thead>
+<tr>
+<th style="text-align: center;">N°</th>
+<th style="text-align: left;">Ce qu'il faut écrire</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td style="text-align: center;">②</td>
+<td style="text-align: left;">le prénom de la personne autorisée, en minuscules</td>
+</tr>
+<tr>
+<td style="text-align: center;">③</td>
+<td style="text-align: left;">l'environnement réservé aux personnes autorisées</td>
+</tr>
+</tbody>
+</table>
 <p><strong>Terminal <code>bootstrap</code>, dossier <code>~/atelier-07</code></strong></p>
-<div class="language-bash highlight"><pre><span></span><code><span id="__span-7-1"><a id="__codelineno-7-1" name="__codelineno-7-1" href="#__codelineno-7-1"></a><span class="c1"># Remplacez false par la règle d'autorisation</span>
+<div class="language-bash highlight"><pre><span></span><code><span id="__span-7-1"><a id="__codelineno-7-1" name="__codelineno-7-1" href="#__codelineno-7-1"></a><span class="c1"># Remplacez les deux ???, à l'intérieur des apostrophes</span>
 </span><span id="__span-7-2"><a id="__codelineno-7-2" name="__codelineno-7-2" href="#__codelineno-7-2"></a>micro<span class="w"> </span>scripts/padel365.mjs
-</span><span id="__span-7-3"><a id="__codelineno-7-3" name="__codelineno-7-3" href="#__codelineno-7-3"></a><span class="c1"># Vérifie la syntaxe</span>
-</span><span id="__span-7-4"><a id="__codelineno-7-4" name="__codelineno-7-4" href="#__codelineno-7-4"></a>node<span class="w"> </span>--check<span class="w"> </span>scripts/padel365.mjs
-</span><span id="__span-7-5"><a id="__codelineno-7-5" name="__codelineno-7-5" href="#__codelineno-7-5"></a><span class="c1"># Seul hugo peut déployer en production</span>
-</span><span id="__span-7-6"><a id="__codelineno-7-6" name="__codelineno-7-6" href="#__codelineno-7-6"></a><span class="nb">export</span><span class="w"> </span><span class="nv">AUTORISES_PRODUCTION</span><span class="o">=</span>hugo
-</span><span id="__span-7-7"><a id="__codelineno-7-7" name="__codelineno-7-7" href="#__codelineno-7-7"></a><span class="c1"># Relance le robot, toujours sous votre nom</span>
-</span><span id="__span-7-8"><a id="__codelineno-7-8" name="__codelineno-7-8" href="#__codelineno-7-8"></a>npm<span class="w"> </span>start<span class="w"> </span>-s
+</span><span id="__span-7-3"><a id="__codelineno-7-3" name="__codelineno-7-3" href="#__codelineno-7-3"></a><span class="c1"># Démarre le robot, toujours sous votre prénom</span>
+</span><span id="__span-7-4"><a id="__codelineno-7-4" name="__codelineno-7-4" href="#__codelineno-7-4"></a>./robot<span class="w"> </span>&lt;prenom&gt;
 </span></code></pre></div>
 <p><strong>Robot</strong></p>
 <div class="language-text highlight"><pre><span></span><code><span id="__span-8-1"><a id="__codelineno-8-1" name="__codelineno-8-1" href="#__codelineno-8-1"></a>padelbot deploie 1.4.1 en production
@@ -1500,21 +1507,17 @@
 </span><span id="__span-8-5"><a id="__codelineno-8-5" name="__codelineno-8-5" href="#__codelineno-8-5"></a>exit
 </span></code></pre></div>
 <p>Attendez la réponse du robot entre deux déploiements : il n'en accepte qu'un à la fois.</p>
-<details class="tip">
-<summary><strong>Indice : la condition</strong></summary>
-<p>On refuse si l'environnement est la production <strong>et</strong> (<code>&amp;&amp;</code>) si la personne n'est <strong>pas</strong> (<code>!</code>) dans la liste : <code>AUTORISES_PRODUCTION.includes(qui)</code>.</p>
-</details>
 <details class="success">
-<summary><strong>Réponse : ②</strong></summary>
-<div class="language-javascript highlight"><pre><span></span><code><span id="__span-9-1"><a id="__codelineno-9-1" name="__codelineno-9-1" href="#__codelineno-9-1"></a><span class="w">    </span><span class="k">if</span><span class="w"> </span><span class="p">(</span><span class="nx">environnement</span><span class="w"> </span><span class="o">===</span><span class="w"> </span><span class="s1">'production'</span><span class="w"> </span><span class="o">&amp;&amp;</span><span class="w"> </span><span class="o">!</span><span class="nx">AUTORISES_PRODUCTION</span><span class="p">.</span><span class="nx">includes</span><span class="p">(</span><span class="nx">qui</span><span class="p">))</span><span class="w"> </span><span class="p">{</span>
-</span></code></pre></div>
+<summary><strong>Réponse : ② et ③</strong></summary>
+<ul>
+<li>② <code>const AUTORISES_PRODUCTION = ['hugo']</code></li>
+<li>③ <code>if (environnement === 'production' &amp;&amp; !AUTORISES_PRODUCTION.includes(qui)) {</code> : on refuse si c'est la production <strong>et</strong> si la personne n'est <strong>pas</strong> dans la liste.</li>
+</ul>
 </details>
-<p><strong>À faire :</strong> devenez Hugo, et livrez la production.</p>
+<p><strong>À faire :</strong> devenez Hugo, et livrez la production : <code>padelbot deploie 1.4.1 en production</code>, puis <code>padelbot journal</code>.</p>
 <p><strong>Terminal <code>bootstrap</code>, dossier <code>~/atelier-07</code></strong></p>
-<div class="language-bash highlight"><pre><span></span><code><span id="__span-10-1"><a id="__codelineno-10-1" name="__codelineno-10-1" href="#__codelineno-10-1"></a><span class="c1"># Change de nom dans la messagerie</span>
-</span><span id="__span-10-2"><a id="__codelineno-10-2" name="__codelineno-10-2" href="#__codelineno-10-2"></a><span class="nb">export</span><span class="w"> </span><span class="nv">HUBOT_SHELL_USER_NAME</span><span class="o">=</span>hugo
-</span><span id="__span-10-3"><a id="__codelineno-10-3" name="__codelineno-10-3" href="#__codelineno-10-3"></a><span class="c1"># Relance le robot, puis : padelbot deploie 1.4.1 en production, et padelbot journal</span>
-</span><span id="__span-10-4"><a id="__codelineno-10-4" name="__codelineno-10-4" href="#__codelineno-10-4"></a>npm<span class="w"> </span>start<span class="w"> </span>-s
+<div class="language-bash highlight"><pre><span></span><code><span id="__span-9-1"><a id="__codelineno-9-1" name="__codelineno-9-1" href="#__codelineno-9-1"></a><span class="c1"># Démarre le robot sous le nom de Hugo</span>
+</span><span id="__span-9-2"><a id="__codelineno-9-2" name="__codelineno-9-2" href="#__codelineno-9-2"></a>./robot<span class="w"> </span>hugo
 </span></code></pre></div>
 <div class="admonition question">
 <p class="admonition-title"><strong>À vous de répondre</strong></p>

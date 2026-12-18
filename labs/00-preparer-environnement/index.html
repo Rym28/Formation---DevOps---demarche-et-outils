@@ -18,7 +18,7 @@
         <link rel="prev" href="../">
       
       
-        <link rel="next" href="../01-cloud-terraform/">
+        <link rel="next" href="../01-1-vagrant/">
       
       
         
@@ -895,14 +895,14 @@
   
   
     <li class="md-nav__item">
-      <a href="../01-cloud-terraform/" class="md-nav__link">
+      <a href="../01-1-vagrant/" class="md-nav__link">
         
   
   
   <span class="md-ellipsis">
     
   
-    Atelier 01 : Terraform
+    Atelier 01, partie 1 : Vagrant
   
 
     
@@ -923,14 +923,14 @@
   
   
     <li class="md-nav__item">
-      <a href="../02-1-vagrant/" class="md-nav__link">
+      <a href="../01-2-docker-compose/" class="md-nav__link">
         
   
   
   <span class="md-ellipsis">
     
   
-    Atelier 02, partie 1 : Vagrant
+    Atelier 01, partie 2 : Docker Compose
   
 
     
@@ -951,14 +951,14 @@
   
   
     <li class="md-nav__item">
-      <a href="../02-2-docker-compose/" class="md-nav__link">
+      <a href="../01-3-images-docker/" class="md-nav__link">
         
   
   
   <span class="md-ellipsis">
     
   
-    Atelier 02, partie 2 : Docker Compose
+    Atelier 01, partie 3 : Images Docker (facultative)
   
 
     
@@ -979,14 +979,14 @@
   
   
     <li class="md-nav__item">
-      <a href="../02-3-images-docker/" class="md-nav__link">
+      <a href="../02-usine-logicielle-ci/" class="md-nav__link">
         
   
   
   <span class="md-ellipsis">
     
   
-    Atelier 02, partie 3 : Images Docker (facultative)
+    Atelier 02 : Usine logicielle
   
 
     
@@ -1007,14 +1007,14 @@
   
   
     <li class="md-nav__item">
-      <a href="../03-usine-logicielle-ci/" class="md-nav__link">
+      <a href="../02-bis-git-remise-a-niveau/" class="md-nav__link">
         
   
   
   <span class="md-ellipsis">
     
   
-    Atelier 03 : Usine logicielle
+    Atelier 02 bis : Git (facultatif)
   
 
     
@@ -1035,14 +1035,14 @@
   
   
     <li class="md-nav__item">
-      <a href="../03-bis-git-remise-a-niveau/" class="md-nav__link">
+      <a href="../03-cloud-terraform/" class="md-nav__link">
         
   
   
   <span class="md-ellipsis">
     
   
-    Atelier 03 bis : Git (facultatif)
+    Atelier 03 : Terraform
   
 
     
@@ -1570,6 +1570,7 @@
 <div class="admonition note">
 <p class="admonition-title"><strong>Prérequis et modalités</strong></p>
 <ul>
+<li><strong>Objectif de la formation :</strong> 3 · connaître les composants d'une usine logicielle (l'usine que vous utiliserez pendant toute la formation).</li>
 <li><strong>Outils :</strong> un navigateur. Rien ne s'installe sur votre poste.</li>
 <li><strong>Fournis par le formateur :</strong> votre accès <strong>AWS Academy Learner Lab</strong>, puis votre identifiant et votre mot de passe <strong>GitLab</strong>, sur l'<strong>usine</strong> qu'il a préparée pour toute la session (GitLab, registre d'images, GitLab Runner). Vous ne créez pas l'usine : vous n'avez à vous que <code>bootstrap</code>, puis les serveurs que vous créerez depuis lui.</li>
 <li>Le libellé en gras au-dessus de chaque bloc indique le terminal : <strong>AWS CloudShell</strong> (le terminal de la console AWS) ou <strong>Terminal <code>bootstrap</code></strong> (ouvert depuis CloudShell avec <code>ssh bootstrap</code>). Il précise aussi le <strong>dossier</strong> où vous placer : c'est celui qu'affiche l'invite (par exemple <code>ubuntu@bootstrap:~/padel365/infra$</code>) ; un nouveau terminal s'ouvre dans <code>~</code>.</li>
@@ -1578,7 +1579,7 @@
 <hr />
 <h2 id="contexte-metier">Contexte Métier<a class="headerlink" href="#contexte-metier" title="Permanent link">&para;</a></h2>
 <p>Padel365 (un frontend React servi par Nginx, une API Java, une base PostgreSQL) gère les joueurs, les matchs et le classement de clubs de padel. Elle marche, mais chaque mise en production est une aventure : développeurs et exploitants ne travaillent ni avec les mêmes outils, ni sur les mêmes environnements. Pendant deux jours, vous allez construire sa chaîne DevOps, du commit à la supervision. Il faut d'abord un environnement identique pour tous, quel que soit le poste : même un PC d'entreprise verrouillé n'a besoin que d'un navigateur.</p>
-<div class="language-text highlight"><pre><span></span><code><span id="__span-0-1"><a id="__codelineno-0-1" name="__codelineno-0-1" href="#__codelineno-0-1"></a>Votre navigateur -&gt; AWS CloudShell -&gt; ssh bootstrap -&gt; vos serveurs EC2 (créés aux Ateliers 01 et 05)
+<div class="language-text highlight"><pre><span></span><code><span id="__span-0-1"><a id="__codelineno-0-1" name="__codelineno-0-1" href="#__codelineno-0-1"></a>Votre navigateur -&gt; AWS CloudShell -&gt; ssh bootstrap -&gt; vos serveurs EC2 (créés aux Ateliers 03 et 05)
 </span><span id="__span-0-2"><a id="__codelineno-0-2" name="__codelineno-0-2" href="#__codelineno-0-2"></a>                                           |
 </span><span id="__span-0-3"><a id="__codelineno-0-3" name="__codelineno-0-3" href="#__codelineno-0-3"></a>                                           +--&gt; usine partagée du formateur (HTTPS) : GitLab + registre d'images + GitLab Runner
 </span></code></pre></div>
@@ -1797,7 +1798,7 @@
 <li>L'<strong>usine partagée</strong> du formateur (GitLab, registre d'images, GitLab Runner) sert à toute la session ; Git et Docker s'y authentifient par <strong>jeton d'accès</strong>, jamais par mot de passe dans un fichier.</li>
 <li>Les ressources AWS coûtent tant qu'elles tournent : <strong><code>ssh bootstrap arret</code></strong> chaque soir.</li>
 </ul>
-<p>L'environnement est prêt, votre jeton aussi. Avant de toucher aux outils, l'<strong>Activité 1</strong> regarde où Padel365 perd son temps ; l'Atelier 01 crée vos premiers serveurs dans le cloud.</p>
+<p>L'environnement est prêt, votre jeton aussi. Avant de toucher aux outils, l'<strong>Activité 1</strong> regarde où Padel365 perd son temps ; l'Atelier 01 donne à chaque développeur le même environnement.</p>
 <hr />
 <h2 id="criteres-de-validation-checklist">Critères de Validation (Checklist)<a class="headerlink" href="#criteres-de-validation-checklist" title="Permanent link">&para;</a></h2>
 <ul class="task-list">
@@ -1807,7 +1808,7 @@
 <li class="task-list-item"><label class="task-list-control"><input type="checkbox" disabled/><span class="task-list-indicator"></span></label> Vous vous connectez à GitLab, le projet <code>padel365/padel365</code> s'ouvre, et votre jeton GitLab est créé et noté.</li>
 </ul>
 <hr />
-<p>👉 Rendez-vous à l'<a href="../01-cloud-terraform/">Atelier 01 : Créer des serveurs dans le cloud avec Terraform</a>.</p>
+<p>👉 Rendez-vous à l'<a href="../01-1-vagrant/">Atelier 01, partie 1 : Un poste de développement avec Vagrant</a>.</p>
 
 
 

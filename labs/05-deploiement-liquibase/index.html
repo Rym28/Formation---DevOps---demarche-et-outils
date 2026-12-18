@@ -671,14 +671,14 @@
   
   
     <li class="md-nav__item">
-      <a href="../01-cloud-terraform/" class="md-nav__link">
+      <a href="../01-1-vagrant/" class="md-nav__link">
         
   
   
   <span class="md-ellipsis">
     
   
-    Atelier 01 : Terraform
+    Atelier 01, partie 1 : Vagrant
   
 
     
@@ -699,14 +699,14 @@
   
   
     <li class="md-nav__item">
-      <a href="../02-1-vagrant/" class="md-nav__link">
+      <a href="../01-2-docker-compose/" class="md-nav__link">
         
   
   
   <span class="md-ellipsis">
     
   
-    Atelier 02, partie 1 : Vagrant
+    Atelier 01, partie 2 : Docker Compose
   
 
     
@@ -727,14 +727,14 @@
   
   
     <li class="md-nav__item">
-      <a href="../02-2-docker-compose/" class="md-nav__link">
+      <a href="../01-3-images-docker/" class="md-nav__link">
         
   
   
   <span class="md-ellipsis">
     
   
-    Atelier 02, partie 2 : Docker Compose
+    Atelier 01, partie 3 : Images Docker (facultative)
   
 
     
@@ -755,14 +755,14 @@
   
   
     <li class="md-nav__item">
-      <a href="../02-3-images-docker/" class="md-nav__link">
+      <a href="../02-usine-logicielle-ci/" class="md-nav__link">
         
   
   
   <span class="md-ellipsis">
     
   
-    Atelier 02, partie 3 : Images Docker (facultative)
+    Atelier 02 : Usine logicielle
   
 
     
@@ -783,14 +783,14 @@
   
   
     <li class="md-nav__item">
-      <a href="../03-usine-logicielle-ci/" class="md-nav__link">
+      <a href="../02-bis-git-remise-a-niveau/" class="md-nav__link">
         
   
   
   <span class="md-ellipsis">
     
   
-    Atelier 03 : Usine logicielle
+    Atelier 02 bis : Git (facultatif)
   
 
     
@@ -811,14 +811,14 @@
   
   
     <li class="md-nav__item">
-      <a href="../03-bis-git-remise-a-niveau/" class="md-nav__link">
+      <a href="../03-cloud-terraform/" class="md-nav__link">
         
   
   
   <span class="md-ellipsis">
     
   
-    Atelier 03 bis : Git (facultatif)
+    Atelier 03 : Terraform
   
 
     
@@ -1551,6 +1551,7 @@
 <div class="admonition note">
 <p class="admonition-title"><strong>Prérequis et modalités</strong></p>
 <ul>
+<li><strong>Objectif de la formation :</strong> 5 · identifier les étapes de mise en œuvre et les risques ; 6 · standardiser les livrables (chapitre 6, l'automatisation des déploiements applicatifs).</li>
 <li><strong>Environnement :</strong> celui de l'<a href="../00-preparer-environnement/">Atelier 00</a>, et l'usine du formateur pour les images de Padel365.</li>
 <li><strong><a href="../04-provisioning-ansible/">Atelier 04</a> :</strong> pas obligatoire. La commande <code>atelier 05</code> crée vos deux serveurs, <code>padel365-recette</code> et <code>padel365-production</code>, et leur applique le socle s'il manque.</li>
 <li><strong>Créé à l'Atelier 00 :</strong> votre jeton d'accès GitLab.</li>
@@ -1602,11 +1603,10 @@
 <p><strong>Terminal <code>bootstrap</code>, dossier <code>~</code></strong></p>
 <div class="language-bash highlight"><pre><span></span><code><span id="__span-2-1"><a id="__codelineno-2-1" name="__codelineno-2-1" href="#__codelineno-2-1"></a><span class="c1"># Crée les deux serveurs et leur socle s'ils manquent, puis prépare les fichiers</span>
 </span><span id="__span-2-2"><a id="__codelineno-2-2" name="__codelineno-2-2" href="#__codelineno-2-2"></a>atelier<span class="w"> </span><span class="m">05</span>
-</span><span id="__span-2-3"><a id="__codelineno-2-3" name="__codelineno-2-3" href="#__codelineno-2-3"></a><span class="c1"># Vos deux serveurs, et l'inventaire qui les décrit pour Ansible</span>
+</span><span id="__span-2-3"><a id="__codelineno-2-3" name="__codelineno-2-3" href="#__codelineno-2-3"></a><span class="c1"># Vos deux serveurs et leur adresse dans le navigateur</span>
 </span><span id="__span-2-4"><a id="__codelineno-2-4" name="__codelineno-2-4" href="#__codelineno-2-4"></a>serveurs<span class="w"> </span>liste
-</span><span id="__span-2-5"><a id="__codelineno-2-5" name="__codelineno-2-5" href="#__codelineno-2-5"></a>cat<span class="w"> </span>inventaire
 </span></code></pre></div>
-<p>Résultat attendu : deux serveurs <code>running</code>, chacun dans son groupe (<code>recette</code> ou <code>production</code>) de l'inventaire.</p>
+<p>Résultat attendu : deux serveurs <code>running</code>. <strong>Notez les deux adresses</strong> de la dernière colonne : elles servent dans tout l'atelier.</p>
 <details class="info">
 <summary><strong>Les fichiers du dossier <code>~/atelier-05</code></strong></summary>
 <table>
@@ -1710,8 +1710,6 @@
 <p><strong>Terminal <code>bootstrap</code>, dossier <code>~/atelier-05</code></strong></p>
 <div class="language-bash highlight"><pre><span></span><code><span id="__span-4-1"><a id="__codelineno-4-1" name="__codelineno-4-1" href="#__codelineno-4-1"></a><span class="c1"># Remplacez les trois ???</span>
 </span><span id="__span-4-2"><a id="__codelineno-4-2" name="__codelineno-4-2" href="#__codelineno-4-2"></a>micro<span class="w"> </span>deployer.yml
-</span><span id="__span-4-3"><a id="__codelineno-4-3" name="__codelineno-4-3" href="#__codelineno-4-3"></a><span class="c1"># Aucune ligne affichée : il ne reste aucun ???</span>
-</span><span id="__span-4-4"><a id="__codelineno-4-4" name="__codelineno-4-4" href="#__codelineno-4-4"></a>grep<span class="w"> </span>-n<span class="w"> </span><span class="s2">"???"</span><span class="w"> </span>deployer.yml
 </span></code></pre></div>
 <details class="tip">
 <summary><strong>Indice : ②, les droits en chiffres</strong></summary>
@@ -1749,11 +1747,9 @@
 </span><span id="__span-5-2"><a id="__codelineno-5-2" name="__codelineno-5-2" href="#__codelineno-5-2"></a>ansible-playbook<span class="w"> </span>deployer.yml<span class="w"> </span>-e<span class="w"> </span><span class="nv">cible</span><span class="o">=</span>recette<span class="w"> </span>-e<span class="w"> </span><span class="nv">version</span><span class="o">=</span><span class="m">1</span>.4.0
 </span><span id="__span-5-3"><a id="__codelineno-5-3" name="__codelineno-5-3" href="#__codelineno-5-3"></a><span class="c1"># La même commande, une deuxième fois</span>
 </span><span id="__span-5-4"><a id="__codelineno-5-4" name="__codelineno-5-4" href="#__codelineno-5-4"></a>ansible-playbook<span class="w"> </span>deployer.yml<span class="w"> </span>-e<span class="w"> </span><span class="nv">cible</span><span class="o">=</span>recette<span class="w"> </span>-e<span class="w"> </span><span class="nv">version</span><span class="o">=</span><span class="m">1</span>.4.0
-</span><span id="__span-5-5"><a id="__codelineno-5-5" name="__codelineno-5-5" href="#__codelineno-5-5"></a><span class="c1"># La version que l'application annonce elle-même</span>
-</span><span id="__span-5-6"><a id="__codelineno-5-6" name="__codelineno-5-6" href="#__codelineno-5-6"></a>curl<span class="w"> </span>http://<span class="k">$(</span>adresse<span class="w"> </span>recette<span class="k">)</span>/api/version
 </span></code></pre></div>
 <p>Résultat attendu : <code>Padel365 1.4.0 tourne en recette.</code>, puis <code>changed=0</code> au deuxième passage.</p>
-<p><strong>À faire :</strong> ouvrez Padel365 dans votre navigateur ; <code>serveurs liste</code> donne l'adresse de la recette.</p>
+<p><strong>À faire :</strong> ouvrez l'adresse de la recette dans votre navigateur. Ajoutez <code>/api/version</code> à la fin de l'adresse : l'application annonce elle-même sa version, <code>1.4.0</code>.</p>
 <details class="tip">
 <summary><strong>Indice : le playbook échoue</strong></summary>
 <ul>
@@ -1782,37 +1778,39 @@
 </div>
 <h3 id="etape-1-ecrire-une-evolution">Étape 1 : Écrire une évolution<a class="headerlink" href="#etape-1-ecrire-une-evolution" title="Permanent link">&para;</a></h3>
 <p>Padel365 prépare la réservation de terrains. La table <code>terrains</code> est déjà décrite dans le changelog. Les joueurs demandent maintenant si un terrain est <strong>couvert</strong>.</p>
-<p><strong>À faire :</strong> ajoutez à la fin de <code>liquibase/changelog.sql</code> une deuxième évolution : une colonne <code>couvert</code>, vrai ou faux, qui vaut <code>false</code> par défaut. Inspirez-vous de la première ; n'oubliez pas la ligne <code>--rollback</code>.</p>
+<p><strong>À faire :</strong> ouvrez <code>liquibase/changelog.sql</code> et lisez la première évolution. Puis collez la deuxième à la fin du fichier, en remplaçant les deux <code>???</code> : le nom de la <strong>table</strong>, et le nom de la <strong>colonne</strong> à ajouter.</p>
 <p><strong>Terminal <code>bootstrap</code>, dossier <code>~/atelier-05</code></strong></p>
-<div class="language-bash highlight"><pre><span></span><code><span id="__span-6-1"><a id="__codelineno-6-1" name="__codelineno-6-1" href="#__codelineno-6-1"></a><span class="c1"># Ajoutez la deuxième évolution à la fin du fichier</span>
+<div class="language-bash highlight"><pre><span></span><code><span id="__span-6-1"><a id="__codelineno-6-1" name="__codelineno-6-1" href="#__codelineno-6-1"></a><span class="c1"># Ajoutez la deuxième évolution à la fin du fichier (Ctrl+Fin pour y aller)</span>
 </span><span id="__span-6-2"><a id="__codelineno-6-2" name="__codelineno-6-2" href="#__codelineno-6-2"></a>micro<span class="w"> </span>liquibase/changelog.sql
 </span></code></pre></div>
-<details class="success">
-<summary><strong>Réponse : la deuxième évolution</strong></summary>
 <div class="language-sql highlight"><pre><span></span><code><span id="__span-7-1"><a id="__codelineno-7-1" name="__codelineno-7-1" href="#__codelineno-7-1"></a><span class="c1">--changeset padel365:2-terrain-couvert</span>
 </span><span id="__span-7-2"><a id="__codelineno-7-2" name="__codelineno-7-2" href="#__codelineno-7-2"></a><span class="c1">--comment Les joueurs veulent savoir s'ils joueront sous la pluie</span>
-</span><span id="__span-7-3"><a id="__codelineno-7-3" name="__codelineno-7-3" href="#__codelineno-7-3"></a><span class="k">ALTER</span><span class="w"> </span><span class="k">TABLE</span><span class="w"> </span><span class="n">terrains</span><span class="w"> </span><span class="k">ADD</span><span class="w"> </span><span class="k">COLUMN</span><span class="w"> </span><span class="n">couvert</span><span class="w"> </span><span class="nb">BOOLEAN</span><span class="w"> </span><span class="k">NOT</span><span class="w"> </span><span class="k">NULL</span><span class="w"> </span><span class="k">DEFAULT</span><span class="w"> </span><span class="k">false</span><span class="p">;</span>
+</span><span id="__span-7-3"><a id="__codelineno-7-3" name="__codelineno-7-3" href="#__codelineno-7-3"></a><span class="k">ALTER</span><span class="w"> </span><span class="k">TABLE</span><span class="w"> </span><span class="o">???</span><span class="w"> </span><span class="k">ADD</span><span class="w"> </span><span class="k">COLUMN</span><span class="w"> </span><span class="o">???</span><span class="w"> </span><span class="nb">BOOLEAN</span><span class="w"> </span><span class="k">NOT</span><span class="w"> </span><span class="k">NULL</span><span class="w"> </span><span class="k">DEFAULT</span><span class="w"> </span><span class="k">false</span><span class="p">;</span>
 </span><span id="__span-7-4"><a id="__codelineno-7-4" name="__codelineno-7-4" href="#__codelineno-7-4"></a><span class="c1">--rollback ALTER TABLE terrains DROP COLUMN couvert;</span>
 </span></code></pre></div>
+<p>La dernière ligne, <code>--rollback</code>, dit comment <strong>annuler</strong> cette évolution.</p>
+<details class="success">
+<summary><strong>Réponse : les deux <code>???</code></strong></summary>
+<p><code>ALTER TABLE terrains ADD COLUMN couvert BOOLEAN NOT NULL DEFAULT false;</code></p>
 </details>
 <h3 id="etape-2-previsualiser-puis-appliquer">Étape 2 : Prévisualiser, puis appliquer<a class="headerlink" href="#etape-2-previsualiser-puis-appliquer" title="Permanent link">&para;</a></h3>
 <p><strong>À faire :</strong> demandez d'abord à voir le SQL, sans rien exécuter. Puis appliquez-le et lisez l'historique.</p>
 <p><strong>Terminal <code>bootstrap</code>, dossier <code>~/atelier-05</code></strong></p>
 <div class="language-bash highlight"><pre><span></span><code><span id="__span-8-1"><a id="__codelineno-8-1" name="__codelineno-8-1" href="#__codelineno-8-1"></a><span class="c1"># Montre le SQL qui serait exécuté : c'est la version à faire relire</span>
-</span><span id="__span-8-2"><a id="__codelineno-8-2" name="__codelineno-8-2" href="#__codelineno-8-2"></a>ansible-playbook<span class="w"> </span>migrer.yml<span class="w"> </span>-e<span class="w"> </span><span class="nv">cible</span><span class="o">=</span>recette<span class="w"> </span>-e<span class="w"> </span><span class="nv">commande</span><span class="o">=</span>update-sql
+</span><span id="__span-8-2"><a id="__codelineno-8-2" name="__codelineno-8-2" href="#__codelineno-8-2"></a>ansible-playbook<span class="w"> </span>migrer.yml<span class="w"> </span>-e<span class="w"> </span><span class="nv">cible</span><span class="o">=</span>recette<span class="w"> </span>-e<span class="w"> </span><span class="nv">commande</span><span class="o">=</span>apercu
 </span><span id="__span-8-3"><a id="__codelineno-8-3" name="__codelineno-8-3" href="#__codelineno-8-3"></a><span class="c1"># Applique les évolutions manquantes</span>
-</span><span id="__span-8-4"><a id="__codelineno-8-4" name="__codelineno-8-4" href="#__codelineno-8-4"></a>ansible-playbook<span class="w"> </span>migrer.yml<span class="w"> </span>-e<span class="w"> </span><span class="nv">cible</span><span class="o">=</span>recette
+</span><span id="__span-8-4"><a id="__codelineno-8-4" name="__codelineno-8-4" href="#__codelineno-8-4"></a>ansible-playbook<span class="w"> </span>migrer.yml<span class="w"> </span>-e<span class="w"> </span><span class="nv">cible</span><span class="o">=</span>recette<span class="w"> </span>-e<span class="w"> </span><span class="nv">commande</span><span class="o">=</span>appliquer
 </span><span id="__span-8-5"><a id="__codelineno-8-5" name="__codelineno-8-5" href="#__codelineno-8-5"></a><span class="c1"># Ce que la base a déjà reçu, et quand</span>
-</span><span id="__span-8-6"><a id="__codelineno-8-6" name="__codelineno-8-6" href="#__codelineno-8-6"></a>ansible-playbook<span class="w"> </span>migrer.yml<span class="w"> </span>-e<span class="w"> </span><span class="nv">cible</span><span class="o">=</span>recette<span class="w"> </span>-e<span class="w"> </span><span class="nv">commande</span><span class="o">=</span><span class="nb">history</span>
+</span><span id="__span-8-6"><a id="__codelineno-8-6" name="__codelineno-8-6" href="#__codelineno-8-6"></a>ansible-playbook<span class="w"> </span>migrer.yml<span class="w"> </span>-e<span class="w"> </span><span class="nv">cible</span><span class="o">=</span>recette<span class="w"> </span>-e<span class="w"> </span><span class="nv">commande</span><span class="o">=</span>historique
 </span></code></pre></div>
 <p>Résultat attendu : <code>Run: 2</code> après l'application, puis deux lignes dans l'historique.</p>
 <h3 id="etape-3-annuler-puis-rejouer">Étape 3 : Annuler, puis rejouer<a class="headerlink" href="#etape-3-annuler-puis-rejouer" title="Permanent link">&para;</a></h3>
 <p><strong>À faire :</strong> annulez la dernière évolution, puis relancez la mise à jour.</p>
 <p><strong>Terminal <code>bootstrap</code>, dossier <code>~/atelier-05</code></strong></p>
 <div class="language-bash highlight"><pre><span></span><code><span id="__span-9-1"><a id="__codelineno-9-1" name="__codelineno-9-1" href="#__codelineno-9-1"></a><span class="c1"># Annule la dernière évolution, avec le SQL de sa ligne --rollback</span>
-</span><span id="__span-9-2"><a id="__codelineno-9-2" name="__codelineno-9-2" href="#__codelineno-9-2"></a>ansible-playbook<span class="w"> </span>migrer.yml<span class="w"> </span>-e<span class="w"> </span><span class="nv">cible</span><span class="o">=</span>recette<span class="w"> </span>-e<span class="w"> </span><span class="s2">"commande='rollback-count 1'"</span>
+</span><span id="__span-9-2"><a id="__codelineno-9-2" name="__codelineno-9-2" href="#__codelineno-9-2"></a>ansible-playbook<span class="w"> </span>migrer.yml<span class="w"> </span>-e<span class="w"> </span><span class="nv">cible</span><span class="o">=</span>recette<span class="w"> </span>-e<span class="w"> </span><span class="nv">commande</span><span class="o">=</span>annuler
 </span><span id="__span-9-3"><a id="__codelineno-9-3" name="__codelineno-9-3" href="#__codelineno-9-3"></a><span class="c1"># Applique ce qui manque : une seule évolution cette fois</span>
-</span><span id="__span-9-4"><a id="__codelineno-9-4" name="__codelineno-9-4" href="#__codelineno-9-4"></a>ansible-playbook<span class="w"> </span>migrer.yml<span class="w"> </span>-e<span class="w"> </span><span class="nv">cible</span><span class="o">=</span>recette
+</span><span id="__span-9-4"><a id="__codelineno-9-4" name="__codelineno-9-4" href="#__codelineno-9-4"></a>ansible-playbook<span class="w"> </span>migrer.yml<span class="w"> </span>-e<span class="w"> </span><span class="nv">cible</span><span class="o">=</span>recette<span class="w"> </span>-e<span class="w"> </span><span class="nv">commande</span><span class="o">=</span>appliquer
 </span></code></pre></div>
 <div class="admonition question">
 <p class="admonition-title"><strong>À vous de répondre</strong></p>
@@ -1835,10 +1833,10 @@
 <div class="language-bash highlight"><pre><span></span><code><span id="__span-10-1"><a id="__codelineno-10-1" name="__codelineno-10-1" href="#__codelineno-10-1"></a><span class="c1"># La version en service aujourd'hui en production</span>
 </span><span id="__span-10-2"><a id="__codelineno-10-2" name="__codelineno-10-2" href="#__codelineno-10-2"></a>ansible-playbook<span class="w"> </span>deployer.yml<span class="w"> </span>-e<span class="w"> </span><span class="nv">cible</span><span class="o">=</span>production<span class="w"> </span>-e<span class="w"> </span><span class="nv">version</span><span class="o">=</span><span class="m">1</span>.4.0
 </span><span id="__span-10-3"><a id="__codelineno-10-3" name="__codelineno-10-3" href="#__codelineno-10-3"></a><span class="c1"># La base d'abord : l'ancienne version de l'application ignore la nouvelle table, rien ne casse</span>
-</span><span id="__span-10-4"><a id="__codelineno-10-4" name="__codelineno-10-4" href="#__codelineno-10-4"></a>ansible-playbook<span class="w"> </span>migrer.yml<span class="w"> </span>-e<span class="w"> </span><span class="nv">cible</span><span class="o">=</span>production
+</span><span id="__span-10-4"><a id="__codelineno-10-4" name="__codelineno-10-4" href="#__codelineno-10-4"></a>ansible-playbook<span class="w"> </span>migrer.yml<span class="w"> </span>-e<span class="w"> </span><span class="nv">cible</span><span class="o">=</span>production<span class="w"> </span>-e<span class="w"> </span><span class="nv">commande</span><span class="o">=</span>appliquer
 </span><span id="__span-10-5"><a id="__codelineno-10-5" name="__codelineno-10-5" href="#__codelineno-10-5"></a><span class="c1"># La nouvelle version ensuite</span>
 </span><span id="__span-10-6"><a id="__codelineno-10-6" name="__codelineno-10-6" href="#__codelineno-10-6"></a>ansible-playbook<span class="w"> </span>deployer.yml<span class="w"> </span>-e<span class="w"> </span><span class="nv">cible</span><span class="o">=</span>production<span class="w"> </span>-e<span class="w"> </span><span class="nv">version</span><span class="o">=</span><span class="m">1</span>.4.1
-</span><span id="__span-10-7"><a id="__codelineno-10-7" name="__codelineno-10-7" href="#__codelineno-10-7"></a><span class="c1"># Retour en arrière, chronométré (ligne real)</span>
+</span><span id="__span-10-7"><a id="__codelineno-10-7" name="__codelineno-10-7" href="#__codelineno-10-7"></a><span class="c1"># Retour en arrière ; « time » affiche la durée (ligne real)</span>
 </span><span id="__span-10-8"><a id="__codelineno-10-8" name="__codelineno-10-8" href="#__codelineno-10-8"></a><span class="nb">time</span><span class="w"> </span>ansible-playbook<span class="w"> </span>deployer.yml<span class="w"> </span>-e<span class="w"> </span><span class="nv">cible</span><span class="o">=</span>production<span class="w"> </span>-e<span class="w"> </span><span class="nv">version</span><span class="o">=</span><span class="m">1</span>.4.0
 </span></code></pre></div>
 <div class="admonition question">

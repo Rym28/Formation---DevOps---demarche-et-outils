@@ -12,13 +12,13 @@
         <meta name="author" content="Rym Regaieg">
       
       
-        <link rel="canonical" href="https://rym28.github.io/Formation---DevOps---demarche-et-outils/labs/02-1-vagrant/">
+        <link rel="canonical" href="https://rym28.github.io/Formation---DevOps---demarche-et-outils/labs/01-1-vagrant/">
       
       
-        <link rel="prev" href="../01-cloud-terraform/">
+        <link rel="prev" href="../00-preparer-environnement/">
       
       
-        <link rel="next" href="../02-2-docker-compose/">
+        <link rel="next" href="../01-2-docker-compose/">
       
       
         
@@ -29,7 +29,7 @@
     
     
       
-        <title>Atelier 02, partie 1 : Vagrant - DevOps : démarche et outils (MG708)</title>
+        <title>Atelier 01, partie 1 : Vagrant - DevOps : démarche et outils (MG708)</title>
       
     
     
@@ -82,7 +82,7 @@
     <div data-md-component="skip">
       
         
-        <a href="#atelier-02-partie-1-un-poste-de-developpement-avec-vagrant" class="md-skip">
+        <a href="#atelier-01-partie-1-un-poste-de-developpement-avec-vagrant" class="md-skip">
           Aller au contenu
         </a>
       
@@ -118,7 +118,7 @@
         <div class="md-header__topic" data-md-component="header-topic">
           <span class="md-ellipsis">
             
-              Atelier 02, partie 1 : Vagrant
+              Atelier 01, partie 1 : Vagrant
             
           </span>
         </div>
@@ -670,34 +670,6 @@
                 
   
   
-  
-  
-    <li class="md-nav__item">
-      <a href="../01-cloud-terraform/" class="md-nav__link">
-        
-  
-  
-  <span class="md-ellipsis">
-    
-  
-    Atelier 01 : Terraform
-  
-
-    
-  </span>
-  
-  
-
-      </a>
-    </li>
-  
-
-              
-            
-              
-                
-  
-  
     
   
   
@@ -717,7 +689,7 @@
   <span class="md-ellipsis">
     
   
-    Atelier 02, partie 1 : Vagrant
+    Atelier 01, partie 1 : Vagrant
   
 
     
@@ -735,7 +707,7 @@
   <span class="md-ellipsis">
     
   
-    Atelier 02, partie 1 : Vagrant
+    Atelier 01, partie 1 : Vagrant
   
 
     
@@ -920,14 +892,14 @@
   
   
     <li class="md-nav__item">
-      <a href="../02-2-docker-compose/" class="md-nav__link">
+      <a href="../01-2-docker-compose/" class="md-nav__link">
         
   
   
   <span class="md-ellipsis">
     
   
-    Atelier 02, partie 2 : Docker Compose
+    Atelier 01, partie 2 : Docker Compose
   
 
     
@@ -948,14 +920,14 @@
   
   
     <li class="md-nav__item">
-      <a href="../02-3-images-docker/" class="md-nav__link">
+      <a href="../01-3-images-docker/" class="md-nav__link">
         
   
   
   <span class="md-ellipsis">
     
   
-    Atelier 02, partie 3 : Images Docker (facultative)
+    Atelier 01, partie 3 : Images Docker (facultative)
   
 
     
@@ -976,14 +948,14 @@
   
   
     <li class="md-nav__item">
-      <a href="../03-usine-logicielle-ci/" class="md-nav__link">
+      <a href="../02-usine-logicielle-ci/" class="md-nav__link">
         
   
   
   <span class="md-ellipsis">
     
   
-    Atelier 03 : Usine logicielle
+    Atelier 02 : Usine logicielle
   
 
     
@@ -1004,14 +976,42 @@
   
   
     <li class="md-nav__item">
-      <a href="../03-bis-git-remise-a-niveau/" class="md-nav__link">
+      <a href="../02-bis-git-remise-a-niveau/" class="md-nav__link">
         
   
   
   <span class="md-ellipsis">
     
   
-    Atelier 03 bis : Git (facultatif)
+    Atelier 02 bis : Git (facultatif)
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../03-cloud-terraform/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Atelier 03 : Terraform
   
 
     
@@ -1496,7 +1496,7 @@
   
 
 
-<h1 id="atelier-02-partie-1-un-poste-de-developpement-avec-vagrant">Atelier 02, partie 1 : Un poste de développement avec Vagrant<a class="headerlink" href="#atelier-02-partie-1-un-poste-de-developpement-avec-vagrant" title="Permanent link">&para;</a></h1>
+<h1 id="atelier-01-partie-1-un-poste-de-developpement-avec-vagrant">Atelier 01, partie 1 : Un poste de développement avec Vagrant<a class="headerlink" href="#atelier-01-partie-1-un-poste-de-developpement-avec-vagrant" title="Permanent link">&para;</a></h1>
 <h3 id="objectifs-pedagogiques">Objectifs Pédagogiques :<a class="headerlink" href="#objectifs-pedagogiques" title="Permanent link">&para;</a></h3>
 <ul>
 <li><strong>Décrire</strong> un environnement de développement dans un fichier, le <code>Vagrantfile</code>.</li>
@@ -1507,8 +1507,8 @@
 <div class="admonition note">
 <p class="admonition-title"><strong>Prérequis et modalités</strong></p>
 <ul>
+<li><strong>Objectif de la formation :</strong> 6 · standardiser les livrables (chapitre 4, la virtualisation des environnements).</li>
 <li><strong>Environnement :</strong> celui de l'<a href="../00-preparer-environnement/">Atelier 00</a>. Vagrant et Docker sont installés sur <code>bootstrap</code>.</li>
-<li>Cet atelier ne dépend pas des précédents.</li>
 <li>Le libellé en gras au-dessus de chaque bloc indique le terminal et le <strong>dossier</strong> où vous placer.</li>
 </ul>
 </div>
@@ -1532,11 +1532,9 @@
 </span></code></pre></div>
 <p><strong>Terminal <code>bootstrap</code>, dossier <code>~</code></strong></p>
 <div class="language-bash highlight"><pre><span></span><code><span id="__span-2-1"><a id="__codelineno-2-1" name="__codelineno-2-1" href="#__codelineno-2-1"></a><span class="c1"># Prépare l'atelier dans un dossier neuf</span>
-</span><span id="__span-2-2"><a id="__codelineno-2-2" name="__codelineno-2-2" href="#__codelineno-2-2"></a>atelier<span class="w"> </span><span class="m">02</span>-1
-</span><span id="__span-2-3"><a id="__codelineno-2-3" name="__codelineno-2-3" href="#__codelineno-2-3"></a><span class="c1"># Se place dans le dossier du projet</span>
-</span><span id="__span-2-4"><a id="__codelineno-2-4" name="__codelineno-2-4" href="#__codelineno-2-4"></a><span class="nb">cd</span><span class="w"> </span>vagrant
-</span><span id="__span-2-5"><a id="__codelineno-2-5" name="__codelineno-2-5" href="#__codelineno-2-5"></a><span class="c1"># Les trois fichiers : Dockerfile, socle.sh, Vagrantfile</span>
-</span><span id="__span-2-6"><a id="__codelineno-2-6" name="__codelineno-2-6" href="#__codelineno-2-6"></a>ls
+</span><span id="__span-2-2"><a id="__codelineno-2-2" name="__codelineno-2-2" href="#__codelineno-2-2"></a>atelier<span class="w"> </span><span class="m">01</span>-1
+</span><span id="__span-2-3"><a id="__codelineno-2-3" name="__codelineno-2-3" href="#__codelineno-2-3"></a><span class="c1"># Les trois fichiers : Dockerfile, socle.sh, Vagrantfile</span>
+</span><span id="__span-2-4"><a id="__codelineno-2-4" name="__codelineno-2-4" href="#__codelineno-2-4"></a>ls
 </span></code></pre></div>
 <hr />
 <h2 id="exercice-1-decrire-puis-creer-la-machine">Exercice 1 : Décrire, puis créer la machine<a class="headerlink" href="#exercice-1-decrire-puis-creer-la-machine" title="Permanent link">&para;</a></h2>
@@ -1549,7 +1547,7 @@
 </div>
 <h3 id="etape-1-lire-et-completer">Étape 1 : Lire et compléter<a class="headerlink" href="#etape-1-lire-et-completer" title="Permanent link">&para;</a></h3>
 <p><strong>À faire :</strong> lisez le script de configuration, puis ouvrez le <code>Vagrantfile</code> et remplacez le <code>???</code> numéroté ①.</p>
-<p><strong>Terminal <code>bootstrap</code>, dossier <code>~/atelier-02-1/vagrant</code></strong></p>
+<p><strong>Terminal <code>bootstrap</code>, dossier <code>~/atelier-01-1</code></strong></p>
 <div class="language-bash highlight"><pre><span></span><code><span id="__span-3-1"><a id="__codelineno-3-1" name="__codelineno-3-1" href="#__codelineno-3-1"></a><span class="c1"># Ce que la machine recevra à sa création</span>
 </span><span id="__span-3-2"><a id="__codelineno-3-2" name="__codelineno-3-2" href="#__codelineno-3-2"></a>cat<span class="w"> </span>socle.sh
 </span><span id="__span-3-3"><a id="__codelineno-3-3" name="__codelineno-3-3" href="#__codelineno-3-3"></a><span class="c1"># Remplacez ??? (Ctrl+S pour enregistrer, Ctrl+Q pour quitter)</span>
@@ -1560,8 +1558,8 @@
 <p><code>config.vm.provision "shell", path: "socle.sh"</code></p>
 </details>
 <h3 id="etape-2-creer-la-machine-et-y-entrer">Étape 2 : Créer la machine et y entrer<a class="headerlink" href="#etape-2-creer-la-machine-et-y-entrer" title="Permanent link">&para;</a></h3>
-<p><strong>À faire :</strong> créez la machine, en chronométrant.</p>
-<p><strong>Terminal <code>bootstrap</code>, dossier <code>~/atelier-02-1/vagrant</code></strong></p>
+<p><strong>À faire :</strong> créez la machine. <code>time</code> affiche la durée à la fin.</p>
+<p><strong>Terminal <code>bootstrap</code>, dossier <code>~/atelier-01-1</code></strong></p>
 <div class="language-bash highlight"><pre><span></span><code><span id="__span-4-1"><a id="__codelineno-4-1" name="__codelineno-4-1" href="#__codelineno-4-1"></a><span class="c1"># Construit la machine de base à partir du Dockerfile (une fois pour toutes)</span>
 </span><span id="__span-4-2"><a id="__codelineno-4-2" name="__codelineno-4-2" href="#__codelineno-4-2"></a>docker<span class="w"> </span>build<span class="w"> </span>-t<span class="w"> </span>padel365/poste<span class="w"> </span>.
 </span><span id="__span-4-3"><a id="__codelineno-4-3" name="__codelineno-4-3" href="#__codelineno-4-3"></a><span class="c1"># Démarre une machine à partir de cette base, puis joue socle.sh</span>
@@ -1569,7 +1567,7 @@
 </span></code></pre></div>
 <p>Résultat attendu : <code>Socle prêt : git version …, psql (PostgreSQL) 16…</code>, puis la durée sur la ligne <code>real</code>.</p>
 <p><strong>À faire :</strong> entrez dans la machine, créez un fichier dans le dossier partagé, puis ressortez.</p>
-<p><strong>Terminal <code>bootstrap</code>, dossier <code>~/atelier-02-1/vagrant</code></strong></p>
+<p><strong>Terminal <code>bootstrap</code>, dossier <code>~/atelier-01-1</code></strong></p>
 <div class="language-bash highlight"><pre><span></span><code><span id="__span-5-1"><a id="__codelineno-5-1" name="__codelineno-5-1" href="#__codelineno-5-1"></a><span class="c1"># Ouvre un terminal dans la machine de développement</span>
 </span><span id="__span-5-2"><a id="__codelineno-5-2" name="__codelineno-5-2" href="#__codelineno-5-2"></a>vagrant<span class="w"> </span>ssh
 </span></code></pre></div>
@@ -1602,7 +1600,7 @@
 </div>
 <h3 id="etape-1-detruire-recreer">Étape 1 : Détruire, recréer<a class="headerlink" href="#etape-1-detruire-recreer" title="Permanent link">&para;</a></h3>
 <p><strong>À faire :</strong> détruisez la machine, recréez-la, puis cherchez vos deux fichiers.</p>
-<p><strong>Terminal <code>bootstrap</code>, dossier <code>~/atelier-02-1/vagrant</code></strong></p>
+<p><strong>Terminal <code>bootstrap</code>, dossier <code>~/atelier-01-1</code></strong></p>
 <div class="language-bash highlight"><pre><span></span><code><span id="__span-7-1"><a id="__codelineno-7-1" name="__codelineno-7-1" href="#__codelineno-7-1"></a><span class="c1"># Supprime la machine et tout ce qu'elle contient (-f : sans confirmation)</span>
 </span><span id="__span-7-2"><a id="__codelineno-7-2" name="__codelineno-7-2" href="#__codelineno-7-2"></a>vagrant<span class="w"> </span>destroy<span class="w"> </span>-f
 </span><span id="__span-7-3"><a id="__codelineno-7-3" name="__codelineno-7-3" href="#__codelineno-7-3"></a><span class="c1"># La recrée à l'identique</span>
@@ -1620,7 +1618,7 @@
 <h3 id="etape-2-une-deuxieme-machine">Étape 2 : Une deuxième machine<a class="headerlink" href="#etape-2-une-deuxieme-machine" title="Permanent link">&para;</a></h3>
 <p>Hugo veut essayer une nouvelle version d'un outil <strong>sans risquer</strong> sa machine de travail.</p>
 <p><strong>À faire :</strong> dans le <code>Vagrantfile</code>, à la place du commentaire ②, ajoutez une machine <code>essai</code> sur le modèle de <code>dev</code>, puis créez-la.</p>
-<p><strong>Terminal <code>bootstrap</code>, dossier <code>~/atelier-02-1/vagrant</code></strong></p>
+<p><strong>Terminal <code>bootstrap</code>, dossier <code>~/atelier-01-1</code></strong></p>
 <div class="language-bash highlight"><pre><span></span><code><span id="__span-8-1"><a id="__codelineno-8-1" name="__codelineno-8-1" href="#__codelineno-8-1"></a><span class="c1"># Ajoutez le bloc de la machine « essai »</span>
 </span><span id="__span-8-2"><a id="__codelineno-8-2" name="__codelineno-8-2" href="#__codelineno-8-2"></a>micro<span class="w"> </span>Vagrantfile
 </span><span id="__span-8-3"><a id="__codelineno-8-3" name="__codelineno-8-3" href="#__codelineno-8-3"></a><span class="c1"># Crée seulement ce qui manque</span>
@@ -1637,7 +1635,7 @@
 </details>
 <p>Résultat attendu : <code>dev</code> et <code>essai</code> à l'état <code>running</code>.</p>
 <p><strong>À faire :</strong> comparez le coût de ces machines, puis supprimez-les.</p>
-<p><strong>Terminal <code>bootstrap</code>, dossier <code>~/atelier-02-1/vagrant</code></strong></p>
+<p><strong>Terminal <code>bootstrap</code>, dossier <code>~/atelier-01-1</code></strong></p>
 <div class="language-bash highlight"><pre><span></span><code><span id="__span-10-1"><a id="__codelineno-10-1" name="__codelineno-10-1" href="#__codelineno-10-1"></a><span class="c1"># Mémoire et processeur utilisés par chaque machine</span>
 </span><span id="__span-10-2"><a id="__codelineno-10-2" name="__codelineno-10-2" href="#__codelineno-10-2"></a>docker<span class="w"> </span>stats<span class="w"> </span>--no-stream
 </span><span id="__span-10-3"><a id="__codelineno-10-3" name="__codelineno-10-3" href="#__codelineno-10-3"></a><span class="c1"># Supprime les deux machines</span>
@@ -1645,7 +1643,7 @@
 </span></code></pre></div>
 <hr />
 <h2 id="exercice-3-quand-utiliser-quoi">Exercice 3 : Quand utiliser quoi ?<a class="headerlink" href="#exercice-3-quand-utiliser-quoi" title="Permanent link">&para;</a></h2>
-<p><strong>À faire :</strong> complétez ce tableau en binôme avec vos mesures (Atelier 01 et exercices précédents), puis répondez à la question.</p>
+<p><strong>À faire :</strong> complétez ce tableau en binôme avec ce que vous venez de mesurer et de voir dans le cours, puis répondez à la question.</p>
 <table>
 <thead>
 <tr>
@@ -1657,14 +1655,14 @@
 </thead>
 <tbody>
 <tr>
-<td style="text-align: left;">Temps de création mesuré</td>
-<td style="text-align: left;">…</td>
+<td style="text-align: left;">Temps de création</td>
+<td style="text-align: left;">une à deux minutes (Atelier 03)</td>
 <td style="text-align: left;">…</td>
 <td style="text-align: left;">quelques secondes (partie 2)</td>
 </tr>
 <tr>
 <td style="text-align: left;">Décrite par</td>
-<td style="text-align: left;"><code>main.tf</code></td>
+<td style="text-align: left;">un fichier Terraform, <code>main.tf</code></td>
 <td style="text-align: left;"><code>Vagrantfile</code></td>
 <td style="text-align: left;"><code>Dockerfile</code>, <code>compose.yaml</code></td>
 </tr>
@@ -1744,7 +1742,7 @@
 <li class="task-list-item"><label class="task-list-control"><input type="checkbox" disabled/><span class="task-list-indicator"></span></label> Vous savez dire quand choisir une VM du cloud, Vagrant ou un conteneur.</li>
 </ul>
 <hr />
-<p>👉 Rendez-vous à l'<a href="../02-2-docker-compose/">Atelier 02, partie 2 : Tout l'environnement avec Docker Compose</a>.</p>
+<p>👉 Rendez-vous à l'<a href="../01-2-docker-compose/">Atelier 01, partie 2 : Tout l'environnement avec Docker Compose</a>.</p>
 
 
 
