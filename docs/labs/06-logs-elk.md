@@ -33,12 +33,7 @@ padel365-production  ── Filebeat ──┘    découpe       range, indexe  
                                         └──────────── sur bootstrap ───────────┘
 ```
 
-| Lettre | Outil | Rôle |
-| :---: | :--- | :--- |
-| **E** | Elasticsearch | range les journaux et y cherche très vite |
-| **L** | Logstash | reçoit, découpe, enrichit |
-| **K** | Kibana | montre : recherches, graphiques, tableaux de bord |
-| (+) | Filebeat | l'agent léger, sur chaque serveur, qui envoie les journaux |
+**E**lasticsearch range les journaux et y cherche très vite ; **L**ogstash les reçoit et les découpe ; **K**ibana les montre. Sur chaque serveur, un petit agent, **Filebeat**, les envoie.
 
 <div class="admonition info" markdown>
 <p class="admonition-title"><strong>Pas besoin de connaître ELK</strong></p>
@@ -86,16 +81,9 @@ Voici une ligne écrite par Nginx, le frontend de Padel365, à chaque page deman
 172.26.0.4 - - [18/Dec/2026:21:18:03 +0000] "GET /api/classement HTTP/1.1" 503 1065 "-" "curl/8.5.0"
 ```
 
-| Morceau | En gros |
-| :--- | :--- |
-| `172.26.0.4` | l'adresse de celui qui demande |
-| `[18/Dec/2026:21:18:03 +0000]` | l'heure de la demande |
-| `"GET /api/classement HTTP/1.1"` | la page demandée : le classement |
-| `503` | le code de réponse : ici, le serveur a échoué |
-| `1065` | la taille de la réponse, en octets |
-| `"curl/8.5.0"` | le logiciel du visiteur |
+On y lit, dans l'ordre : l'adresse du visiteur, l'heure, la page demandée (`/api/classement`), le code de réponse (`503` : le serveur a échoué), la taille de la réponse et le logiciel du visiteur.
 
-Pour un humain, c'est lisible. Pour compter « toutes les 503 depuis 10 h », il faut que chaque morceau devienne un **champ**, avec un nom. C'est le travail de Logstash.
+Pour compter « toutes les 503 depuis 10 h », chaque morceau doit devenir un **champ**, avec un nom. C'est le travail de Logstash.
 
 ### Étape 2 : Lire le fichier de Logstash
 
@@ -106,24 +94,15 @@ Pour un humain, c'est lisible. Pour compter « toutes les 503 depuis 10 h », il
 cat elk/logstash/padel365.conf
 ```
 
-| Bloc | En gros |
-| :--- | :--- |
-| `input { beats { port => 5044 } }` | recevoir les lignes envoyées par Filebeat, depuis les serveurs |
-| `if [container][name] =~ "web"` | ne découper que les journaux du frontend, Nginx |
-| `grok { match => … "%{???}" }` | découper la phrase avec un **modèle tout fait** : Logstash connaît déjà le format de Nginx |
-| `date { … }` | l'heure écrite dans la ligne devient l'heure du journal |
-| `if … status_code >= ??? { mutate … }` | ajouter le champ `niveau : erreur` quand le serveur a échoué |
-| `output { elasticsearch { index => "???-…" } }` | ranger dans Elasticsearch, un **index** (un tiroir) par jour |
+Trois parties, toujours les mêmes : `input` reçoit les lignes de Filebeat ; `filter` les découpe (`grok`, avec un modèle tout fait pour Nginx), met la bonne heure (`date`) et ajoute `niveau : erreur` quand le serveur échoue ; `output` les range dans Elasticsearch, un **index** (un tiroir) par jour.
 
 ### Étape 3 : Compléter les trois ???
 
 **À faire :** ouvrez `elk/logstash/padel365.conf` et remplacez les trois `???`.
 
-| Ligne | Ce qu'il faut écrire | Où trouver la réponse |
-| :--- | :--- | :--- |
-| `match => { "message" => "%{???}" }` | le nom du modèle fourni par Logstash pour ce format de journal | il est donné : `HTTPD_COMBINEDLOG` |
-| `[status_code] >= ???` | le premier code qui signale une erreur **du serveur** | l'indice sur les codes HTTP |
-| `index => "???-%{+YYYY.MM.dd}"` | le nom de l'application, en minuscules : il servira à retrouver ses journaux | le titre de l'atelier ; l'exercice 2 cherche `padel365-*` |
+* le modèle de `grok` : il est donné, `HTTPD_COMBINEDLOG` ;
+* le premier code qui signale une erreur **du serveur** (voir l'indice) ;
+* le début du nom de l'index : le nom de l'application, en minuscules ; l'exercice 2 cherchera `padel365-*`.
 
 **Terminal `bootstrap`, dossier `~/atelier-06`**
 
@@ -162,11 +141,7 @@ trafic recette 40
 trafic production 40
 ```
 
-| Commande | En gros |
-| :--- | :--- |
-| `docker compose up -d --wait` | démarrer Elasticsearch, Logstash, Kibana et `acces`, la porte qui demande un mot de passe avant Kibana ; attendre qu'ils soient prêts |
-| `ansible-playbook collecte.yml` | installer Filebeat sur la recette et la production : il lit les journaux des conteneurs et les envoie à Logstash, sur `bootstrap` |
-| `trafic recette 40` | simuler 40 visiteurs sur la recette, pour avoir des journaux |
+Le quatrième conteneur, `acces`, est la porte qui demande un mot de passe avant Kibana.
 
 <details class="tip" markdown>
 <summary><strong>Indice : un conteneur ne démarre pas</strong></summary>
@@ -216,13 +191,7 @@ trafic recette 200
 
 **À faire :** dans Discover, menez l'enquête. Votre seule source : Kibana.
 
-| Dans la barre de recherche | Ce que Kibana montre |
-| :--- | :--- |
-| `niveau : erreur` | les journaux où Logstash a ajouté `niveau : erreur` |
-| `niveau : erreur and environnement : production` | les erreurs de la production seulement |
-| `url.original : "/api/classement"` | une seule page ; les guillemets entourent une valeur avec des `/` |
-
-La forme est toujours `champ : valeur`, combinée avec `and`, `or`, `not`. La période se choisit en haut à droite.
+Une recherche s'écrit `champ : valeur`, combinée avec `and`, `or`, `not` ; par exemple `niveau : erreur and environnement : production`. La période se choisit en haut à droite.
 
 1. Dans la barre de recherche, tapez `niveau : erreur`, puis **Entrée**.
 2. Dans la liste des champs à gauche, passez la souris sur `environnement`, `http.response.status_code` et `url.original`, et cliquez sur **+** : ils deviennent des colonnes.
