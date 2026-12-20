@@ -25,7 +25,7 @@
       
       
       <link rel="icon" href="../../assets/images/favicon.png">
-      <meta name="generator" content="mkdocs-1.6.1, mkdocs-material-9.8.3">
+      <meta name="generator" content="mkdocs-1.6.1, mkdocs-material-9.8.2">
     
     
       
@@ -57,7 +57,7 @@
     
       <link rel="stylesheet" href="../../stylesheets/extra.css">
     
-    <script>__md_scope=new URL("../..",location),__md_hash=e=>[...e].reduce((e,_)=>(e<<5)-e+_.charCodeAt(0),0),__md_get=(e,_=localStorage,t=__md_scope)=>JSON.parse(_.getItem(t.pathname+"."+e)),__md_set=(e,_,t=localStorage,a=__md_scope)=>{try{t.setItem(a.pathname+"."+e,JSON.stringify(_))}catch(e){}}</script>
+    <script>__md_scope=new URL("../..",location),__md_hash=e=>[...e].reduce(((e,_)=>(e<<5)-e+_.charCodeAt(0)),0),__md_get=(e,_=localStorage,t=__md_scope)=>JSON.parse(_.getItem(t.pathname+"."+e)),__md_set=(e,_,t=localStorage,a=__md_scope)=>{try{t.setItem(a.pathname+"."+e,JSON.stringify(_))}catch(e){}}</script>
     
       
 
@@ -851,6 +851,28 @@
   
 </li>
         
+          <li class="md-nav__item">
+  <a href="#etape-3-deux-machines-des-fichiers-separes" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Étape 3 : Deux machines, des fichiers séparés
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#etape-4-jeter-une-seule-machine" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Étape 4 : Jeter une seule machine
+      
+    </span>
+  </a>
+  
+</li>
+        
       </ul>
     </nav>
   
@@ -1479,6 +1501,28 @@
   
 </li>
         
+          <li class="md-nav__item">
+  <a href="#etape-3-deux-machines-des-fichiers-separes" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Étape 3 : Deux machines, des fichiers séparés
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#etape-4-jeter-une-seule-machine" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Étape 4 : Jeter une seule machine
+      
+    </span>
+  </a>
+  
+</li>
+        
       </ul>
     </nav>
   
@@ -1750,29 +1794,65 @@
 </span><span id="__span-12-2"><a id="__codelineno-12-2" name="__codelineno-12-2" href="#__codelineno-12-2"></a>essai                     running (docker)
 </span></code></pre></div>
 <p>Avec deux machines, <code>vagrant ssh</code> demande un nom : <code>vagrant ssh essai</code>.</p>
+<h3 id="etape-3-deux-machines-des-fichiers-separes">Étape 3 : Deux machines, des fichiers séparés<a class="headerlink" href="#etape-3-deux-machines-des-fichiers-separes" title="Permanent link">&para;</a></h3>
+<p><strong>À faire :</strong> depuis <code>dev</code>, écrivez un fichier dans votre dossier personnel (<code>~</code>) et un autre dans <code>/vagrant</code>. Puis regardez ce que voit <code>essai</code>.</p>
+<p><strong>Terminal <code>bootstrap</code>, dossier <code>~/atelier-01-1</code></strong></p>
+<div class="language-bash highlight"><pre><span></span><code><span id="__span-13-1"><a id="__codelineno-13-1" name="__codelineno-13-1" href="#__codelineno-13-1"></a><span class="c1"># Dans dev : un fichier dans ~, un autre dans /vagrant (-c : lance la commande, sans ouvrir de terminal)</span>
+</span><span id="__span-13-2"><a id="__codelineno-13-2" name="__codelineno-13-2" href="#__codelineno-13-2"></a>vagrant<span class="w"> </span>ssh<span class="w"> </span>dev<span class="w"> </span>-c<span class="w"> </span><span class="s2">"echo perso &gt; ~/perso.txt; echo commun &gt; /vagrant/commun.txt"</span>
+</span><span id="__span-13-3"><a id="__codelineno-13-3" name="__codelineno-13-3" href="#__codelineno-13-3"></a><span class="c1"># Dans essai : ce qu'il y a dans ~, puis dans /vagrant</span>
+</span><span id="__span-13-4"><a id="__codelineno-13-4" name="__codelineno-13-4" href="#__codelineno-13-4"></a>vagrant<span class="w"> </span>ssh<span class="w"> </span>essai<span class="w"> </span>-c<span class="w"> </span><span class="s2">"echo '--- dans ~ :'; ls ~; echo '--- dans /vagrant :'; ls /vagrant"</span>
+</span></code></pre></div>
+<details class="example">
+<summary><strong>Résultat attendu</strong></summary>
+<div class="language-text highlight"><pre><span></span><code><span id="__span-14-1"><a id="__codelineno-14-1" name="__codelineno-14-1" href="#__codelineno-14-1"></a>--- dans ~ :
+</span><span id="__span-14-2"><a id="__codelineno-14-2" name="__codelineno-14-2" href="#__codelineno-14-2"></a>--- dans /vagrant :
+</span><span id="__span-14-3"><a id="__codelineno-14-3" name="__codelineno-14-3" href="#__codelineno-14-3"></a>Vagrantfile
+</span><span id="__span-14-4"><a id="__codelineno-14-4" name="__codelineno-14-4" href="#__codelineno-14-4"></a>commun.txt
+</span><span id="__span-14-5"><a id="__codelineno-14-5" name="__codelineno-14-5" href="#__codelineno-14-5"></a>socle.sh
+</span></code></pre></div>
+</details>
 <div class="admonition question">
 <p class="admonition-title"><strong>À vous de répondre</strong></p>
 <ol>
-<li>La machine <code>dev</code> est cassée, <code>essai</code> doit continuer de tourner. Quelles commandes tapez-vous pour refaire seulement <code>dev</code> ? Et que ferait <code>vagrant destroy -f</code>, sans nom ?</li>
+<li><code>essai</code> voit-il <code>perso.txt</code> ? Et <code>commun.txt</code> ? Pourquoi ?</li>
 </ol>
 </div>
 <details class="tip">
 <summary><strong>Indice : question 3</strong></summary>
-<p>Avec plusieurs machines, le nom ajouté à la fin d'une commande la limite à cette machine, comme pour <code>vagrant ssh essai</code>. Sans nom, <code>up</code> et <code>destroy</code> s'appliquent à <strong>toutes</strong> les machines du fichier.</p>
+<p>Chaque machine a son propre disque. Mais <code>/vagrant</code>, c'est le dossier du projet sur <code>bootstrap</code> (celui du <code>Vagrantfile</code>) : Vagrant le monte dans <strong>toutes</strong> les machines. Vérifiez : <code>ls ~/atelier-01-1</code>.</p>
 </details>
-<details class="success">
-<summary><strong>Réponse : question 3</strong></summary>
-<div class="language-bash highlight"><pre><span></span><code><span id="__span-13-1"><a id="__codelineno-13-1" name="__codelineno-13-1" href="#__codelineno-13-1"></a><span class="c1"># Jette seulement dev</span>
-</span><span id="__span-13-2"><a id="__codelineno-13-2" name="__codelineno-13-2" href="#__codelineno-13-2"></a>vagrant<span class="w"> </span>destroy<span class="w"> </span>-f<span class="w"> </span>dev
-</span><span id="__span-13-3"><a id="__codelineno-13-3" name="__codelineno-13-3" href="#__codelineno-13-3"></a><span class="c1"># Recrée seulement dev, avec socle.sh</span>
-</span><span id="__span-13-4"><a id="__codelineno-13-4" name="__codelineno-13-4" href="#__codelineno-13-4"></a>vagrant<span class="w"> </span>up<span class="w"> </span>dev
-</span></code></pre></div>
-<p><code>vagrant destroy -f</code>, sans nom, détruirait <code>dev</code> <strong>et</strong> <code>essai</code>, sans demander de confirmation (<code>-f</code>). Et <code>vagrant up</code> seul ne répare pas une machine qui existe encore : il ne crée que celles qui manquent.</p>
-</details>
-<p><strong>À faire :</strong> supprimez les deux machines.</p>
+<h3 id="etape-4-jeter-une-seule-machine">Étape 4 : Jeter une seule machine<a class="headerlink" href="#etape-4-jeter-une-seule-machine" title="Permanent link">&para;</a></h3>
+<p>Hugo a cassé <code>dev</code>. <code>essai</code> doit continuer de tourner.</p>
+<p><strong>À faire :</strong> jetez seulement <code>dev</code>, vérifiez l'état des deux machines, puis refaites <code>dev</code>.</p>
 <p><strong>Terminal <code>bootstrap</code>, dossier <code>~/atelier-01-1</code></strong></p>
-<div class="language-bash highlight"><pre><span></span><code><span id="__span-14-1"><a id="__codelineno-14-1" name="__codelineno-14-1" href="#__codelineno-14-1"></a><span class="c1"># Supprime les deux machines</span>
-</span><span id="__span-14-2"><a id="__codelineno-14-2" name="__codelineno-14-2" href="#__codelineno-14-2"></a>vagrant<span class="w"> </span>destroy<span class="w"> </span>-f
+<div class="language-bash highlight"><pre><span></span><code><span id="__span-15-1"><a id="__codelineno-15-1" name="__codelineno-15-1" href="#__codelineno-15-1"></a><span class="c1"># Jette seulement dev : le nom à la fin limite la commande à cette machine</span>
+</span><span id="__span-15-2"><a id="__codelineno-15-2" name="__codelineno-15-2" href="#__codelineno-15-2"></a>vagrant<span class="w"> </span>destroy<span class="w"> </span>-f<span class="w"> </span>dev
+</span><span id="__span-15-3"><a id="__codelineno-15-3" name="__codelineno-15-3" href="#__codelineno-15-3"></a><span class="c1"># dev : not created ; essai : running</span>
+</span><span id="__span-15-4"><a id="__codelineno-15-4" name="__codelineno-15-4" href="#__codelineno-15-4"></a>vagrant<span class="w"> </span>status
+</span><span id="__span-15-5"><a id="__codelineno-15-5" name="__codelineno-15-5" href="#__codelineno-15-5"></a><span class="c1"># Refait seulement dev, avec socle.sh</span>
+</span><span id="__span-15-6"><a id="__codelineno-15-6" name="__codelineno-15-6" href="#__codelineno-15-6"></a>vagrant<span class="w"> </span>up<span class="w"> </span>dev
+</span><span id="__span-15-7"><a id="__codelineno-15-7" name="__codelineno-15-7" href="#__codelineno-15-7"></a><span class="c1"># Le fichier commun est-il toujours là ?</span>
+</span><span id="__span-15-8"><a id="__codelineno-15-8" name="__codelineno-15-8" href="#__codelineno-15-8"></a>vagrant<span class="w"> </span>ssh<span class="w"> </span>dev<span class="w"> </span>-c<span class="w"> </span><span class="s2">"echo '--- dans ~ :'; ls ~; echo '--- dans /vagrant :'; ls /vagrant"</span>
+</span></code></pre></div>
+<div class="admonition question">
+<p class="admonition-title"><strong>À vous de répondre</strong></p>
+<ol>
+<li>Pendant que <code>dev</code> était détruite, dans quel état était <code>essai</code> ?</li>
+<li>Dans la nouvelle <code>dev</code>, <code>perso.txt</code> et <code>commun.txt</code> sont-ils là ? Pourquoi ?</li>
+<li>Que ferait <code>vagrant destroy -f</code>, <strong>sans</strong> nom de machine ? Et <code>vagrant up</code> seul, si <code>dev</code> existait encore mais ne marchait plus ?</li>
+</ol>
+</div>
+<details class="tip">
+<summary><strong>Indice : question 6</strong></summary>
+<p>Sans nom, <code>up</code> et <code>destroy</code> s'appliquent à <strong>toutes</strong> les machines du fichier. Et <code>vagrant up</code> ne crée que les machines qui <strong>manquent</strong> : il ne touche pas à une machine qui existe déjà.</p>
+</details>
+<p><strong>À faire :</strong> supprimez les deux machines, l'une après l'autre.</p>
+<p><strong>Terminal <code>bootstrap</code>, dossier <code>~/atelier-01-1</code></strong></p>
+<div class="language-bash highlight"><pre><span></span><code><span id="__span-16-1"><a id="__codelineno-16-1" name="__codelineno-16-1" href="#__codelineno-16-1"></a><span class="c1"># Supprime essai, puis dev</span>
+</span><span id="__span-16-2"><a id="__codelineno-16-2" name="__codelineno-16-2" href="#__codelineno-16-2"></a>vagrant<span class="w"> </span>destroy<span class="w"> </span>-f<span class="w"> </span>essai
+</span><span id="__span-16-3"><a id="__codelineno-16-3" name="__codelineno-16-3" href="#__codelineno-16-3"></a>vagrant<span class="w"> </span>destroy<span class="w"> </span>-f<span class="w"> </span>dev
+</span><span id="__span-16-4"><a id="__codelineno-16-4" name="__codelineno-16-4" href="#__codelineno-16-4"></a><span class="c1"># Les deux : not created</span>
+</span><span id="__span-16-5"><a id="__codelineno-16-5" name="__codelineno-16-5" href="#__codelineno-16-5"></a>vagrant<span class="w"> </span>status
 </span></code></pre></div>
 <hr />
 <div class="admonition example">
@@ -1821,6 +1901,8 @@
 <li class="task-list-item"><label class="task-list-control"><input type="checkbox" disabled/><span class="task-list-indicator"></span></label> <code>vagrant up</code> a affiché <code>Socle prêt</code>.</li>
 <li class="task-list-item"><label class="task-list-control"><input type="checkbox" disabled/><span class="task-list-indicator"></span></label> Après <code>destroy</code> puis <code>up</code>, <code>projet.txt</code> est toujours là et <code>brouillon.txt</code> a disparu.</li>
 <li class="task-list-item"><label class="task-list-control"><input type="checkbox" disabled/><span class="task-list-indicator"></span></label> <code>vagrant status</code> a montré deux machines <code>running</code>.</li>
+<li class="task-list-item"><label class="task-list-control"><input type="checkbox" disabled/><span class="task-list-indicator"></span></label> Vous savez dire ce que deux machines partagent (<code>/vagrant</code>) et ce qu'elles ne partagent pas (<code>~</code>).</li>
+<li class="task-list-item"><label class="task-list-control"><input type="checkbox" disabled/><span class="task-list-indicator"></span></label> Vous savez jeter et refaire <strong>une seule</strong> machine : <code>vagrant destroy -f dev</code>, <code>vagrant up dev</code>.</li>
 </ul>
 <hr />
 <p>👉 Rendez-vous à l'<a href="../01-2-premiere-image/">Atelier 01, partie 2 : Ma première image Docker</a>.</p>
