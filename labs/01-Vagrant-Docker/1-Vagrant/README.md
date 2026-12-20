@@ -264,6 +264,34 @@ essai                     running (docker)
 
 Avec deux machines, `vagrant ssh` demande un nom : `vagrant ssh essai`.
 
+<div class="admonition question" markdown>
+<p class="admonition-title"><strong>À vous de répondre</strong></p>
+
+3. La machine `dev` est cassée, `essai` doit continuer de tourner. Quelles commandes tapez-vous pour refaire seulement `dev` ? Et que ferait `vagrant destroy -f`, sans nom ?
+
+</div>
+
+<details class="tip" markdown>
+<summary><strong>Indice : question 3</strong></summary>
+
+Avec plusieurs machines, le nom ajouté à la fin d'une commande la limite à cette machine, comme pour `vagrant ssh essai`. Sans nom, `up` et `destroy` s'appliquent à **toutes** les machines du fichier.
+
+</details>
+
+<details class="success" markdown>
+<summary><strong>Réponse : question 3</strong></summary>
+
+```bash
+# Jette seulement dev
+vagrant destroy -f dev
+# Recrée seulement dev, avec socle.sh
+vagrant up dev
+```
+
+`vagrant destroy -f`, sans nom, détruirait `dev` **et** `essai`, sans demander de confirmation (`-f`). Et `vagrant up` seul ne répare pas une machine qui existe encore : il ne crée que celles qui manquent.
+
+</details>
+
 **À faire :** supprimez les deux machines.
 
 **Terminal `bootstrap`, dossier `~/atelier-01-1`**
