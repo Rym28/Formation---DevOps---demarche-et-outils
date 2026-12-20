@@ -1741,7 +1741,7 @@
 <p><strong>À faire :</strong> dans le <code>Vagrantfile</code>, <strong>gardez le bloc de <code>dev</code></strong> et ajoutez <strong>en dessous</strong> un deuxième bloc, pour une machine <code>essai</code>, sur le même modèle. Remplacez seulement la ligne du commentaire ④. Puis créez la machine.</p>
 <div class="admonition warning">
 <p class="admonition-title"><strong>Attention</strong></p>
-<p>Ne renommez pas <code>dev</code> en <code>essai</code> : Vagrant ne connaît que les machines écrites dans le fichier. Avec un seul bloc, vous n'aurez jamais qu'une machine.</p>
+<p>Ne renommez pas <code>dev</code> en <code>essai</code> : Vagrant ne connaît que les machines écrites dans le fichier. Avec un seul bloc, <code>vagrant status</code> n'affiche qu'une machine, et l'ancienne continue de tourner sans que Vagrant la voie. Si cela vous arrive, relancez <code>atelier 01-1</code> : elle repart de zéro et supprime ces machines oubliées.</p>
 </div>
 <p><strong>Terminal <code>bootstrap</code>, dossier <code>~/atelier-01-1</code></strong></p>
 <div class="language-bash highlight"><pre><span></span><code><span id="__span-10-1"><a id="__codelineno-10-1" name="__codelineno-10-1" href="#__codelineno-10-1"></a><span class="c1"># Ajoutez le bloc de la machine « essai »</span>
