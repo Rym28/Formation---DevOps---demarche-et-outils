@@ -25,7 +25,7 @@
       
       
       <link rel="icon" href="../../assets/images/favicon.png">
-      <meta name="generator" content="mkdocs-1.6.1, mkdocs-material-9.8.3">
+      <meta name="generator" content="mkdocs-1.6.1, mkdocs-material-9.8.2">
     
     
       
@@ -57,7 +57,7 @@
     
       <link rel="stylesheet" href="../../stylesheets/extra.css">
     
-    <script>__md_scope=new URL("../..",location),__md_hash=e=>[...e].reduce((e,_)=>(e<<5)-e+_.charCodeAt(0),0),__md_get=(e,_=localStorage,t=__md_scope)=>JSON.parse(_.getItem(t.pathname+"."+e)),__md_set=(e,_,t=localStorage,a=__md_scope)=>{try{t.setItem(a.pathname+"."+e,JSON.stringify(_))}catch(e){}}</script>
+    <script>__md_scope=new URL("../..",location),__md_hash=e=>[...e].reduce(((e,_)=>(e<<5)-e+_.charCodeAt(0)),0),__md_get=(e,_=localStorage,t=__md_scope)=>JSON.parse(_.getItem(t.pathname+"."+e)),__md_set=(e,_,t=localStorage,a=__md_scope)=>{try{t.setItem(a.pathname+"."+e,JSON.stringify(_))}catch(e){}}</script>
     
       
 
@@ -1502,7 +1502,7 @@
 </span><span id="__span-2-3"><a id="__codelineno-2-3" name="__codelineno-2-3" href="#__codelineno-2-3"></a><span class="c1"># Se connecte au registre d'images : votre identifiant GitLab, puis votre jeton</span>
 </span><span id="__span-2-4"><a id="__codelineno-2-4" name="__codelineno-2-4" href="#__codelineno-2-4"></a>docker<span class="w"> </span>login<span class="w"> </span><span class="nv">$REGISTRE</span>
 </span></code></pre></div>
-<p>Résultat attendu : <code>Login Succeeded</code>. <strong>Notez l'adresse</strong> affichée par <code>atelier 01-4</code> (<code>http://…:8080</code>) : elle sert dans tout l'atelier.</p>
+<p>Résultat attendu : <code>Login Succeeded</code>. <strong>Notez l'adresse</strong> affichée par <code>atelier 01-4</code> : <code>http://&lt;IP publique de bootstrap&gt;:8080</code>, la même qu'à la partie 2. Elle sert dans tout l'atelier. Perdue ? <code>curl -s https://checkip.amazonaws.com</code> affiche l'IP publique de <code>bootstrap</code> : ajoutez <code>:8080</code>.</p>
 <hr />
 <h2 id="exercice-1-decrire-padel365-dans-un-fichier">Exercice 1 : Décrire Padel365 dans un fichier<a class="headerlink" href="#exercice-1-decrire-padel365-dans-un-fichier" title="Permanent link">&para;</a></h2>
 <div class="admonition abstract">
@@ -1577,7 +1577,7 @@
 </div>
 <hr />
 <h2 id="exercice-2-tout-demarrer-en-une-commande">Exercice 2 : Tout démarrer en une commande<a class="headerlink" href="#exercice-2-tout-demarrer-en-une-commande" title="Permanent link">&para;</a></h2>
-<p><strong>À faire :</strong> démarrez l'application, puis rechargez la page dans votre navigateur.</p>
+<p><strong>À faire :</strong> démarrez l'application, puis ouvrez dans votre navigateur <code>http://&lt;IP publique de bootstrap&gt;:8080</code>, l'adresse notée à l'étape 0. Le service <code>web</code> y répond : c'est le port ③.</p>
 <p><strong>Terminal <code>bootstrap</code>, dossier <code>~/atelier-01-4</code></strong></p>
 <div class="language-bash highlight"><pre><span></span><code><span id="__span-4-1"><a id="__codelineno-4-1" name="__codelineno-4-1" href="#__codelineno-4-1"></a><span class="c1"># Télécharge les images, démarre les trois services et attend qu'ils soient prêts</span>
 </span><span id="__span-4-2"><a id="__codelineno-4-2" name="__codelineno-4-2" href="#__codelineno-4-2"></a>docker<span class="w"> </span>compose<span class="w"> </span>up<span class="w"> </span>-d<span class="w"> </span>--wait
