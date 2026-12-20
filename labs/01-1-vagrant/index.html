@@ -1514,8 +1514,9 @@
 </div>
 <hr />
 <h2 id="contexte-metier">Contexte Métier<a class="headerlink" href="#contexte-metier" title="Permanent link">&para;</a></h2>
-<p>Nora rejoint l'équipe Padel365 lundi. Son collègue Hugo a mis <strong>deux jours</strong> à installer son poste, en suivant une page de wiki vieille d'un an. Résultat : Hugo a PostgreSQL 15, Léa a le 16, et la production le 17. « Chez moi, ça marche. »</p>
-<p>L'équipe veut qu'un nouveau venu tape <strong>une commande</strong> et obtienne le même environnement que tout le monde.</p>
+<p>Léa change d'ordinateur. Elle met <strong>deux jours</strong> à tout réinstaller, en suivant une page de wiki vieille d'un an. Résultat : Léa a PostgreSQL 16, Hugo a le 15, et la production le 17. « Chez moi, ça marche. »</p>
+<p><strong>Vagrant</strong> est un outil qui crée une machine de travail à partir d'un fichier, le <code>Vagrantfile</code>. Le même fichier donne la même machine à tout le monde. Il est déjà installé sur <code>bootstrap</code>.</p>
+<p>L'équipe veut que chacun tape <strong>une commande</strong> et obtienne le même environnement que tout le monde.</p>
 <div class="language-text highlight"><pre><span></span><code><span id="__span-0-1"><a id="__codelineno-0-1" name="__codelineno-0-1" href="#__codelineno-0-1"></a>Vagrantfile  ──vagrant up──►  machine « dev »  ──socle.sh──►  git, client PostgreSQL
 </span><span id="__span-0-2"><a id="__codelineno-0-2" name="__codelineno-0-2" href="#__codelineno-0-2"></a>(dans Git, avec le projet)        │
 </span><span id="__span-0-3"><a id="__codelineno-0-3" name="__codelineno-0-3" href="#__codelineno-0-3"></a>                                  └── /vagrant = le dossier du projet, partagé avec le poste
@@ -1575,7 +1576,7 @@
 <div class="language-bash highlight"><pre><span></span><code><span id="__span-6-1"><a id="__codelineno-6-1" name="__codelineno-6-1" href="#__codelineno-6-1"></a><span class="c1"># Le dossier du projet, partagé avec bootstrap</span>
 </span><span id="__span-6-2"><a id="__codelineno-6-2" name="__codelineno-6-2" href="#__codelineno-6-2"></a>ls<span class="w"> </span>/vagrant
 </span><span id="__span-6-3"><a id="__codelineno-6-3" name="__codelineno-6-3" href="#__codelineno-6-3"></a><span class="c1"># Écrit un fichier dans le projet, et un autre dans la machine</span>
-</span><span id="__span-6-4"><a id="__codelineno-6-4" name="__codelineno-6-4" href="#__codelineno-6-4"></a><span class="nb">echo</span><span class="w"> </span><span class="s2">"note de Nora"</span><span class="w"> </span>&gt;<span class="w"> </span>/vagrant/projet.txt
+</span><span id="__span-6-4"><a id="__codelineno-6-4" name="__codelineno-6-4" href="#__codelineno-6-4"></a><span class="nb">echo</span><span class="w"> </span><span class="s2">"note de Léa"</span><span class="w"> </span>&gt;<span class="w"> </span>/vagrant/projet.txt
 </span><span id="__span-6-5"><a id="__codelineno-6-5" name="__codelineno-6-5" href="#__codelineno-6-5"></a><span class="nb">echo</span><span class="w"> </span><span class="s2">"brouillon"</span><span class="w"> </span>&gt;<span class="w"> </span>~/brouillon.txt
 </span><span id="__span-6-6"><a id="__codelineno-6-6" name="__codelineno-6-6" href="#__codelineno-6-6"></a><span class="c1"># Retour sur bootstrap</span>
 </span><span id="__span-6-7"><a id="__codelineno-6-7" name="__codelineno-6-7" href="#__codelineno-6-7"></a><span class="nb">exit</span>
@@ -1612,7 +1613,7 @@
 <p class="admonition-title"><strong>À vous de répondre</strong></p>
 <ol>
 <li>Lequel des deux fichiers a survécu ? Pourquoi ?</li>
-<li>Combien de temps faudrait-il à Nora pour avoir un poste de travail prêt ? Et à Hugo, pour réparer le sien ?</li>
+<li>Combien de temps faudrait-il maintenant à Léa pour avoir un poste de travail prêt ? Et à Hugo, pour réparer le sien ?</li>
 </ol>
 </div>
 <h3 id="etape-2-une-deuxieme-machine">Étape 2 : Une deuxième machine<a class="headerlink" href="#etape-2-une-deuxieme-machine" title="Permanent link">&para;</a></h3>
