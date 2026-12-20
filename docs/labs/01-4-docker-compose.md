@@ -253,4 +253,4 @@ docker compose down -v
 
 ---
 
-👉 Rendez-vous à l'[Atelier 02 : L'usine logicielle teste, construit et analyse](02-usine-logicielle-ci.md).
+👉 Rendez-vous à l'[Atelier Git : Les gestes de base](02-0-git.md).

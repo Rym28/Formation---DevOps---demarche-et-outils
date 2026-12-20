@@ -602,3 +602,7 @@ scan-api:
   script:
     - trivy image --exit-code 1 --severity HIGH,CRITICAL --ignore-unfixed $IMAGE_API:$CI_COMMIT_SHORT_SHA
 ```
+
+---
+
+👉 Rendez-vous à l'[Atelier 03 : Créer des serveurs dans le cloud avec Terraform](../03-Cloud-Terraform/README.md).
