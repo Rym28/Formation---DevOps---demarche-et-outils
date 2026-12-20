@@ -5,7 +5,7 @@ Le support de présentation de la formation **DevOps : démarche et outils** (MG
 <div class="admonition tip" markdown>
 <p class="admonition-title"><strong>Télécharger</strong></p>
 
-* [Support de cours, PDF (127 diapositives, 2 Mo)](assets/MG708_support_de_cours.pdf){ download }
+* [Support de cours, PDF (126 diapositives, 2 Mo)](assets/MG708_support_de_cours.pdf){ download }
 
 </div>
 
@@ -18,12 +18,12 @@ Le support de présentation de la formation **DevOps : démarche et outils** (MG
 
 </div>
 
-<div id="slide-viewer" class="slide-viewer" tabindex="0" data-total="127" data-base="../assets/cours-mg708/">
+<div id="slide-viewer" class="slide-viewer" tabindex="0" data-total="126" data-base="../assets/cours-mg708/">
   <div class="sv-stage"><img class="sv-img" src="../assets/cours-mg708/slide-001.webp" alt="Diapositive 1" draggable="false"></div>
   <div class="sv-bar">
     <button type="button" class="sv-first md-button" title="Première diapositive">⏮</button>
     <button type="button" class="sv-prev md-button" title="Précédente">◀ Précédente</button>
-    <span class="sv-count"><input class="sv-input" type="number" min="1" value="1" aria-label="Numéro de diapositive"> / <span class="sv-total">127</span></span>
+    <span class="sv-count"><input class="sv-input" type="number" min="1" value="1" aria-label="Numéro de diapositive"> / <span class="sv-total">126</span></span>
     <button type="button" class="sv-next md-button" title="Suivante">Suivante ▶</button>
     <button type="button" class="sv-full md-button" title="Plein écran">⛶</button>
   </div>
@@ -37,13 +37,13 @@ Les chapitres suivent l'ordre des ateliers. Tout le programme officiel est couve
 
 | Partie | Diapositives | Ateliers et activités |
 | :--- | :---: | :--- |
-| Ouverture et environnement | 1 à 11 | [Atelier 00](labs/00-preparer-environnement.md) |
-| Chapitre 1 : la problématique DevOps | 12 à 22 | [Activités flash 1 à 3, Activité 1](activites.md) |
-| Chapitre 2 : virtualiser les environnements | 23 à 38 | [Atelier 01, partie 1](labs/01-1-vagrant.md), [partie 2](labs/01-2-docker-compose.md) |
-| Chapitre 3 : industrialiser les déploiements | 39 à 55 | [Activité flash 4](activites.md), [Atelier 02](labs/02-usine-logicielle-ci.md) |
-| Chapitre 4 : le cloud et la virtualisation | 56 à 69 | [Activité flash 5](activites.md), [Atelier 03](labs/03-cloud-terraform.md) |
-| Chapitre 5 : automatiser le provisioning | 70 à 86 | [Atelier 04](labs/04-provisioning-ansible.md) |
-| Chapitre 6 : automatiser les déploiements | 87 à 98 | [Atelier 05](labs/05-deploiement-liquibase.md) |
-| Chapitre 7 : le monitoring applicatif | 99 à 106 | [Atelier 06](labs/06-logs-elk.md) |
-| Chapitre 8 : la collaboration entre les équipes | 107 à 115 | [Atelier 07](labs/07-chatops-hubot.md), [Activité 2](activites.md) |
-| Chapitre 9 : bilan et conclusion | 116 à 127 | [Activité 3](activites.md), [évaluation](evaluation.md) |
+| Ouverture et environnement | 1 à 10 | [Atelier 00](labs/00-preparer-environnement.md) |
+| Chapitre 1 : la problématique DevOps | 11 à 21 | [Activités flash 1 à 3, Activité 1](activites.md) |
+| Chapitre 2 : virtualiser les environnements | 22 à 37 | [Atelier 01, partie 1](labs/01-1-vagrant.md), [partie 2](labs/01-2-docker-compose.md) |
+| Chapitre 3 : industrialiser les déploiements | 38 à 54 | [Activité flash 4](activites.md), [Atelier 02](labs/02-usine-logicielle-ci.md) |
+| Chapitre 4 : le cloud et la virtualisation | 55 à 68 | [Activité flash 5](activites.md), [Atelier 03](labs/03-cloud-terraform.md) |
+| Chapitre 5 : automatiser le provisioning | 69 à 85 | [Atelier 04](labs/04-provisioning-ansible.md) |
+| Chapitre 6 : automatiser les déploiements | 86 à 97 | [Atelier 05](labs/05-deploiement-liquibase.md) |
+| Chapitre 7 : le monitoring applicatif | 98 à 105 | [Atelier 06](labs/06-logs-elk.md) |
+| Chapitre 8 : la collaboration entre les équipes | 106 à 114 | [Atelier 07](labs/07-chatops-hubot.md), [Activité 2](activites.md) |
+| Chapitre 9 : bilan et conclusion | 115 à 126 | [Activité 3](activites.md), [évaluation](evaluation.md) |
