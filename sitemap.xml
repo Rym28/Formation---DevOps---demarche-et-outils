@@ -2,74 +2,74 @@
 <urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
     <url>
          <loc>https://rym28.github.io/Formation---DevOps---demarche-et-outils/</loc>
-         <lastmod>2026-12-18</lastmod>
+         <lastmod>2026-12-20</lastmod>
     </url>
     <url>
          <loc>https://rym28.github.io/Formation---DevOps---demarche-et-outils/activites/</loc>
-         <lastmod>2026-12-18</lastmod>
+         <lastmod>2026-12-20</lastmod>
     </url>
     <url>
          <loc>https://rym28.github.io/Formation---DevOps---demarche-et-outils/cours/</loc>
-         <lastmod>2026-12-18</lastmod>
+         <lastmod>2026-12-20</lastmod>
     </url>
     <url>
          <loc>https://rym28.github.io/Formation---DevOps---demarche-et-outils/evaluation/</loc>
-         <lastmod>2026-12-18</lastmod>
+         <lastmod>2026-12-20</lastmod>
     </url>
     <url>
          <loc>https://rym28.github.io/Formation---DevOps---demarche-et-outils/glossaire/</loc>
-         <lastmod>2026-12-18</lastmod>
+         <lastmod>2026-12-20</lastmod>
     </url>
     <url>
          <loc>https://rym28.github.io/Formation---DevOps---demarche-et-outils/usine/</loc>
-         <lastmod>2026-12-18</lastmod>
+         <lastmod>2026-12-20</lastmod>
     </url>
     <url>
          <loc>https://rym28.github.io/Formation---DevOps---demarche-et-outils/labs/</loc>
-         <lastmod>2026-12-18</lastmod>
+         <lastmod>2026-12-20</lastmod>
     </url>
     <url>
          <loc>https://rym28.github.io/Formation---DevOps---demarche-et-outils/labs/00-preparer-environnement/</loc>
-         <lastmod>2026-12-18</lastmod>
+         <lastmod>2026-12-20</lastmod>
     </url>
     <url>
          <loc>https://rym28.github.io/Formation---DevOps---demarche-et-outils/labs/01-1-vagrant/</loc>
-         <lastmod>2026-12-18</lastmod>
+         <lastmod>2026-12-20</lastmod>
     </url>
     <url>
          <loc>https://rym28.github.io/Formation---DevOps---demarche-et-outils/labs/01-2-docker-compose/</loc>
-         <lastmod>2026-12-18</lastmod>
+         <lastmod>2026-12-20</lastmod>
     </url>
     <url>
          <loc>https://rym28.github.io/Formation---DevOps---demarche-et-outils/labs/01-3-images-docker/</loc>
-         <lastmod>2026-12-18</lastmod>
+         <lastmod>2026-12-20</lastmod>
     </url>
     <url>
          <loc>https://rym28.github.io/Formation---DevOps---demarche-et-outils/labs/02-bis-git-remise-a-niveau/</loc>
-         <lastmod>2026-12-18</lastmod>
+         <lastmod>2026-12-20</lastmod>
     </url>
     <url>
          <loc>https://rym28.github.io/Formation---DevOps---demarche-et-outils/labs/02-usine-logicielle-ci/</loc>
-         <lastmod>2026-12-18</lastmod>
+         <lastmod>2026-12-20</lastmod>
     </url>
     <url>
          <loc>https://rym28.github.io/Formation---DevOps---demarche-et-outils/labs/03-cloud-terraform/</loc>
-         <lastmod>2026-12-18</lastmod>
+         <lastmod>2026-12-20</lastmod>
     </url>
     <url>
          <loc>https://rym28.github.io/Formation---DevOps---demarche-et-outils/labs/04-provisioning-ansible/</loc>
-         <lastmod>2026-12-18</lastmod>
+         <lastmod>2026-12-20</lastmod>
     </url>
     <url>
          <loc>https://rym28.github.io/Formation---DevOps---demarche-et-outils/labs/05-deploiement-liquibase/</loc>
-         <lastmod>2026-12-18</lastmod>
+         <lastmod>2026-12-20</lastmod>
     </url>
     <url>
          <loc>https://rym28.github.io/Formation---DevOps---demarche-et-outils/labs/06-logs-elk/</loc>
-         <lastmod>2026-12-18</lastmod>
+         <lastmod>2026-12-20</lastmod>
     </url>
     <url>
          <loc>https://rym28.github.io/Formation---DevOps---demarche-et-outils/labs/07-chatops-hubot/</loc>
-         <lastmod>2026-12-18</lastmod>
+         <lastmod>2026-12-20</lastmod>
     </url>
 </urlset>
