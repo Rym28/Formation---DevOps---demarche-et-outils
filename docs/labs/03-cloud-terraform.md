@@ -22,7 +22,7 @@
 
 ## Contexte Métier
 
-L'usine livre maintenant des images testées. Mais où les faire tourner ? Padel365 tourne aujourd'hui sur **la VM de son fondateur** : Java, PostgreSQL et Nginx installés à la main sur le même serveur. La recette, elle, a été installée à la main il y a deux ans : personne ne sait plus exactement comment, et elle ne ressemble plus à la production.
+L'usine livre maintenant des images testées. Mais où les faire tourner ? Padel365 tourne aujourd'hui sur **un seul serveur** : Java, PostgreSQL et Nginx y ont été installés à la main, et Hugo n'ose plus y toucher. La recette, elle, a été installée à la main il y a deux ans : personne ne sait plus exactement comment, et elle ne ressemble plus à la production.
 
 L'équipe veut que ses serveurs se recréent **depuis du code**. Un serveur qu'on « soigne » pendant des heures est un animal de compagnie (*pet*) ; l'équipe veut du **bétail** (*cattle*) : des machines identiques, numérotées, recréées en quelques minutes. Le **cloud** loue les machines à l'heure (**IaaS**) ; deux outils les décrivent en code :
 

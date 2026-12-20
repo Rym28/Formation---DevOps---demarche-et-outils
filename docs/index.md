@@ -13,7 +13,7 @@ Padel365 gère les joueurs, les matchs et le classement d'un club de padel. Elle
 web (React + Nginx) ──/api──> api (Spring Boot, Java 21) ──> PostgreSQL 17
 ```
 
-L'équipe : **Léa** développe, **Hugo** exploite, **Nora** arrive lundi. Aujourd'hui, une petite modification met trois semaines à atteindre les joueurs. À la fin des deux jours, la même livraison prend quelques minutes, et l'équipe sait revenir en arrière.
+L'équipe : **Nora** demande, au nom des joueurs ; **Léa** développe ; **Hugo** exploite. Aujourd'hui, une petite modification met trois semaines à atteindre les joueurs. À la fin des deux jours, la même livraison prend quelques minutes, et l'équipe sait revenir en arrière.
 
 ---
 

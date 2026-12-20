@@ -21,7 +21,7 @@
 
 ## Contexte Métier
 
-Le poste de Nora est prêt. Elle veut maintenant voir Padel365 fonctionner. Il lui faut une base de données, une API et un site, chacun dans la bonne version, reliés entre eux. À la main, c'est une matinée. Avec Docker Compose, c'est une commande.
+Le poste de Léa est prêt. Elle veut maintenant voir Padel365 fonctionner. Il lui faut une base de données, une API et un site, chacun dans la bonne version, reliés entre eux. À la main, c'est une matinée. Avec Docker Compose, c'est une commande.
 
 ```text
 navigateur ──► web (port 8080) ──► api ──► db (PostgreSQL) ──► volume pgdata (les données)

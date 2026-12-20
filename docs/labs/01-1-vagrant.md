@@ -19,9 +19,11 @@
 
 ## Contexte Métier
 
-Nora rejoint l'équipe Padel365 lundi. Son collègue Hugo a mis **deux jours** à installer son poste, en suivant une page de wiki vieille d'un an. Résultat : Hugo a PostgreSQL 15, Léa a le 16, et la production le 17. « Chez moi, ça marche. »
+Léa change d'ordinateur. Elle met **deux jours** à tout réinstaller, en suivant une page de wiki vieille d'un an. Résultat : Léa a PostgreSQL 16, Hugo a le 15, et la production le 17. « Chez moi, ça marche. »
 
-L'équipe veut qu'un nouveau venu tape **une commande** et obtienne le même environnement que tout le monde.
+**Vagrant** est un outil qui crée une machine de travail à partir d'un fichier, le `Vagrantfile`. Le même fichier donne la même machine à tout le monde. Il est déjà installé sur `bootstrap`.
+
+L'équipe veut que chacun tape **une commande** et obtienne le même environnement que tout le monde.
 
 ```text
 Vagrantfile  ──vagrant up──►  machine « dev »  ──socle.sh──►  git, client PostgreSQL
@@ -118,7 +120,7 @@ vagrant ssh
 # Le dossier du projet, partagé avec bootstrap
 ls /vagrant
 # Écrit un fichier dans le projet, et un autre dans la machine
-echo "note de Nora" > /vagrant/projet.txt
+echo "note de Léa" > /vagrant/projet.txt
 echo "brouillon" > ~/brouillon.txt
 # Retour sur bootstrap
 exit
@@ -165,7 +167,7 @@ vagrant ssh -c "ls /vagrant ~"
 <p class="admonition-title"><strong>À vous de répondre</strong></p>
 
 1. Lequel des deux fichiers a survécu ? Pourquoi ?
-2. Combien de temps faudrait-il à Nora pour avoir un poste de travail prêt ? Et à Hugo, pour réparer le sien ?
+2. Combien de temps faudrait-il maintenant à Léa pour avoir un poste de travail prêt ? Et à Hugo, pour réparer le sien ?
 
 </div>
 

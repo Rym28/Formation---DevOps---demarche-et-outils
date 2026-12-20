@@ -223,12 +223,12 @@ Les joueurs demandent une petite modification : **afficher si un terrain est cou
 
 | Étape | Qui | Travail | Attente **après** l'étape | Pourquoi cette attente |
 | :--- | :--- | ---: | ---: | :--- |
-| 1. Demander | Métier | 2 h | 5 jours | la demande attend la prochaine réunion de priorités |
-| 2. Développer | Développement | 8 h | 1 jour | Léa attend qu'un collègue relise |
-| 3. Construire et tester | Développement | 4 h | 3 jours | le serveur de recette est occupé par une autre version |
-| 4. Installer en recette | Exploitation | 4 h | 4 jours | le métier n'est pas prévenu que c'est prêt |
-| 5. Valider | Métier | 2 h | 5 jours | prochaine fenêtre de mise en production |
-| 6. Mettre en production | Exploitation | 4 h | – | une soirée, à la main |
+| 1. Demander | Nora (métier) | 2 h | 5 jours | la demande attend la prochaine réunion de priorités |
+| 2. Développer | Léa (développement) | 8 h | 1 jour | Léa attend qu'un collègue relise |
+| 3. Construire et tester | Léa (développement) | 4 h | 3 jours | le serveur de recette est occupé par une autre version |
+| 4. Installer en recette | Hugo (exploitation) | 4 h | 4 jours | Nora n'est pas prévenue que c'est prêt |
+| 5. Valider | Nora (métier) | 2 h | 5 jours | prochaine fenêtre de mise en production |
+| 6. Mettre en production | Hugo (exploitation) | 4 h | – | une soirée, à la main |
 
 **À faire :** calculez, choisissez, proposez. Une journée de travail compte 8 heures.
 
