@@ -263,41 +263,91 @@ essai                     running (docker)
 
 Avec deux machines, `vagrant ssh` demande un nom : `vagrant ssh essai`.
 
+### Étape 3 : Deux machines, des fichiers séparés
+
+**À faire :** depuis `dev`, écrivez un fichier dans votre dossier personnel (`~`) et un autre dans `/vagrant`. Puis regardez ce que voit `essai`.
+
+**Terminal `bootstrap`, dossier `~/atelier-01-1`**
+
+```bash
+# Dans dev : un fichier dans ~, un autre dans /vagrant (-c : lance la commande, sans ouvrir de terminal)
+vagrant ssh dev -c "echo perso > ~/perso.txt; echo commun > /vagrant/commun.txt"
+# Dans essai : ce qu'il y a dans ~, puis dans /vagrant
+vagrant ssh essai -c "echo '--- dans ~ :'; ls ~; echo '--- dans /vagrant :'; ls /vagrant"
+```
+
+<details class="example" markdown>
+<summary><strong>Résultat attendu</strong></summary>
+
+```text
+--- dans ~ :
+--- dans /vagrant :
+Vagrantfile
+commun.txt
+socle.sh
+```
+
+</details>
+
 <div class="admonition question" markdown>
 <p class="admonition-title"><strong>À vous de répondre</strong></p>
 
-3. La machine `dev` est cassée, `essai` doit continuer de tourner. Quelles commandes tapez-vous pour refaire seulement `dev` ? Et que ferait `vagrant destroy -f`, sans nom ?
+3. `essai` voit-il `perso.txt` ? Et `commun.txt` ? Pourquoi ?
 
 </div>
 
 <details class="tip" markdown>
 <summary><strong>Indice : question 3</strong></summary>
 
-Avec plusieurs machines, le nom ajouté à la fin d'une commande la limite à cette machine, comme pour `vagrant ssh essai`. Sans nom, `up` et `destroy` s'appliquent à **toutes** les machines du fichier.
+Chaque machine a son propre disque. Mais `/vagrant`, c'est le dossier du projet sur `bootstrap` (celui du `Vagrantfile`) : Vagrant le monte dans **toutes** les machines. Vérifiez : `ls ~/atelier-01-1`.
 
 </details>
 
-<details class="success" markdown>
-<summary><strong>Réponse : question 3</strong></summary>
+### Étape 4 : Jeter une seule machine
 
-```bash
-# Jette seulement dev
-vagrant destroy -f dev
-# Recrée seulement dev, avec socle.sh
-vagrant up dev
-```
+Hugo a cassé `dev`. `essai` doit continuer de tourner.
 
-`vagrant destroy -f`, sans nom, détruirait `dev` **et** `essai`, sans demander de confirmation (`-f`). Et `vagrant up` seul ne répare pas une machine qui existe encore : il ne crée que celles qui manquent.
-
-</details>
-
-**À faire :** supprimez les deux machines.
+**À faire :** jetez seulement `dev`, vérifiez l'état des deux machines, puis refaites `dev`.
 
 **Terminal `bootstrap`, dossier `~/atelier-01-1`**
 
 ```bash
-# Supprime les deux machines
-vagrant destroy -f
+# Jette seulement dev : le nom à la fin limite la commande à cette machine
+vagrant destroy -f dev
+# dev : not created ; essai : running
+vagrant status
+# Refait seulement dev, avec socle.sh
+vagrant up dev
+# Le fichier commun est-il toujours là ?
+vagrant ssh dev -c "echo '--- dans ~ :'; ls ~; echo '--- dans /vagrant :'; ls /vagrant"
+```
+
+<div class="admonition question" markdown>
+<p class="admonition-title"><strong>À vous de répondre</strong></p>
+
+4. Pendant que `dev` était détruite, dans quel état était `essai` ?
+5. Dans la nouvelle `dev`, `perso.txt` et `commun.txt` sont-ils là ? Pourquoi ?
+6. Que ferait `vagrant destroy -f`, **sans** nom de machine ? Et `vagrant up` seul, si `dev` existait encore mais ne marchait plus ?
+
+</div>
+
+<details class="tip" markdown>
+<summary><strong>Indice : question 6</strong></summary>
+
+Sans nom, `up` et `destroy` s'appliquent à **toutes** les machines du fichier. Et `vagrant up` ne crée que les machines qui **manquent** : il ne touche pas à une machine qui existe déjà.
+
+</details>
+
+**À faire :** supprimez les deux machines, l'une après l'autre.
+
+**Terminal `bootstrap`, dossier `~/atelier-01-1`**
+
+```bash
+# Supprime essai, puis dev
+vagrant destroy -f essai
+vagrant destroy -f dev
+# Les deux : not created
+vagrant status
 ```
 
 ---
@@ -334,6 +384,8 @@ La partie 2 présente le conteneur, puis vous fabriquez votre première image Do
 - [ ] `vagrant up` a affiché `Socle prêt`.
 - [ ] Après `destroy` puis `up`, `projet.txt` est toujours là et `brouillon.txt` a disparu.
 - [ ] `vagrant status` a montré deux machines `running`.
+- [ ] Vous savez dire ce que deux machines partagent (`/vagrant`) et ce qu'elles ne partagent pas (`~`).
+- [ ] Vous savez jeter et refaire **une seule** machine : `vagrant destroy -f dev`, `vagrant up dev`.
 
 ---
 
