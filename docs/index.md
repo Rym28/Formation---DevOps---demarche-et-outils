@@ -43,7 +43,7 @@ Le groupe réunit des métiers différents : c'est un atout. Tout le monde fait 
 | Vous êtes plutôt… | Regardez surtout | Si vous avez de l'avance ou un doute |
 | :--- | :--- | :--- |
 | **Développement** | les étapes à écrire soi-même, l'Atelier 02 (pipeline) | les parties facultatives, les bonus |
-| **Architecture** | les comparaisons, les limites de chaque outil, le fil sécurité | l'Atelier 01, partie 3, et les questions ouvertes |
+| **Architecture** | les comparaisons, les limites de chaque outil, le fil sécurité | l'Atelier 01, partie 4, et les questions ouvertes |
 | **Pilotage, décision** | les encadrés **« Côté décision »** (délai, coût, risque) et les activités | les réponses repliées : ouvrez-les sans attendre, l'important est de comprendre ce qui se joue |
 
 Un mot inconnu ? Le [glossaire](glossaire.md) les explique en une phrase.

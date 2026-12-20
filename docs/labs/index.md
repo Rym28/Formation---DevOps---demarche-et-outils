@@ -22,7 +22,7 @@ Chaque atelier commence par la commande `atelier <numéro>`, qui prépare tout c
 | :---: | :--- | :--- | :--- |
 | **[00](00-preparer-environnement.md)** | Pas d'environnement | créer votre poste `bootstrap`, vous connecter à l'usine | où perd-on du temps, au juste ? |
 | **[Activité 1](../activites.md)** | Trois semaines pour une petite modification | mesurer la chaîne de valeur, trouver la plus longue attente | chacun travaille sur un poste différent |
-| **01** | « Chez moi, ça marche » | un poste identique pour tous avec [Vagrant](01-1-vagrant.md), puis l'application complète avec [Docker Compose](01-2-docker-compose.md) | qui construit les images ? |
+| **01** | « Chez moi, ça marche » | un poste identique pour tous avec [Vagrant](01-1-vagrant.md), [une première image](01-2-premiere-image.md) avec Docker, puis l'application complète avec [Docker Compose](01-3-docker-compose.md) | qui reconstruit et teste les images, à chaque modification ? |
 | **[02](02-usine-logicielle-ci.md)** | Des versions construites à la main, sans tests | tester, construire, analyser à chaque modification (GitLab CI, Trivy), proposer une Merge Request | où faire tourner ce livrable ? |
 | **[03](03-cloud-terraform.md)** | Des serveurs que personne ne sait refaire | les créer dans le cloud, en code (Terraform) | ces serveurs sont vides |
 | **[04](04-provisioning-ansible.md)** | Des serveurs configurés un par un | un socle commun, rejouable (Ansible) | la mise en production reste une soirée |
@@ -33,7 +33,7 @@ Chaque atelier commence par la commande `atelier <numéro>`, qui prépare tout c
 
 L'ordre suit la vie d'une application : le **poste** du développeur, l'**usine** qui fabrique la version, les **serveurs** qui l'accueillent, le **déploiement**, la **surveillance**, puis le **travail en équipe**.
 
-**Facultatifs :** [01, partie 3 : construire les images Docker](01-3-images-docker.md), pour les groupes en avance ; [02 bis : remise à niveau Git](02-bis-git-remise-a-niveau.md), si vous découvrez Git.
+**Facultatifs :** [01, partie 4 : le vrai Dockerfile de l'API](01-4-images-docker.md), pour les groupes en avance ; [02 bis : remise à niveau Git](02-bis-git-remise-a-niveau.md), si vous découvrez Git.
 
 ---
 
@@ -60,7 +60,7 @@ Les chapitres du [support de cours](../cours.md) suivent l'ordre des ateliers : 
 | **2 · La virtualisation des environnements** : Vagrant, Docker | 4 | Atelier 01 |
 | **3 · Industrialisation des déploiements** : standardiser les livrables, usine logicielle, intégration continue | 2 | Atelier 02, Activité flash 4 |
 | **4 · Le cloud et la virtualisation** : IaaS, PaaS, nouveaux outils | 3 | Atelier 03, Activité flash 5 |
-| **5 · Automatisation du provisioning** : Dockerfile, Ansible | 5 | Ateliers 03 et 04, partie 3 de l'Atelier 01 |
+| **5 · Automatisation du provisioning** : Ansible, Dockerfile (vu dès le chapitre 2) | 5 | Atelier 01 (parties 2 et 4), Atelier 04 |
 | **6 · Automatisation des déploiements applicatifs** : Ansible, Liquibase | 6 | Atelier 05 |
 | **7 · Monitoring applicatif** : ELK, plan de monitoring | 7 | Atelier 06 |
 | **8 · Collaboration entre les équipes** : organisation, user stories de production, cérémonies, ChatOps | 8 | Atelier 07, Activité 2 |

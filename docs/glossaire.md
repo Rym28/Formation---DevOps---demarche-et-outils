@@ -56,7 +56,8 @@ Une phrase par mot, sans jargon. Utile pendant les ateliers, et après, en réun
 | :--- | :--- | :---: |
 | **Terraform** | créer des serveurs chez AWS | 03 |
 | **Vagrant** | créer un poste de développement identique pour tous | 01 |
-| **Docker, Docker Compose** | lancer Padel365 complète en une commande | 01 |
+| **Docker** | fabriquer une image, la lancer dans un conteneur | 01 |
+| **Docker Compose** | lancer Padel365 complète en une commande | 01 |
 | **GitLab CI** | tester, construire, publier à chaque modification | 02 |
 | **Trivy** | chercher les failles connues dans une image | 02 |
 | **Ansible** | configurer les serveurs et déployer | 04, 05 |

@@ -3,8 +3,8 @@
 #
 #   atelier 04      prépare l'Atelier 04, quel que soit le point de départ
 #
-# Ateliers 01-3, 02, 03, 04 : le dépôt ~/padel365, sur la branche de départ de l'atelier.
-# Ateliers 01-1, 01-2, 05, 06, 07 : un dossier de travail (~/atelier-05), avec les fichiers de départ.
+# Ateliers 01-4, 02, 03, 04 : le dépôt ~/padel365, sur la branche de départ de l'atelier.
+# Ateliers 01-1 à 01-3, 05, 06, 07 : un dossier de travail (~/atelier-05), avec les fichiers de départ.
 # La commande crée aussi ce que l'atelier suppose déjà là : serveurs EC2, socle, Padel365 déployée.
 # Relancée, elle met de côté l'essai précédent et repart de zéro.
 # C'est une fonction (et non un script) : elle change de dossier et définit des variables.
@@ -13,16 +13,16 @@
 atelier() {
   local n="${1:-}" labs=~/formation/labs d
   case "$n" in
-    1|01|1-1|01-1) n=01-1 ;; 1-2|01-2) n=01-2 ;; 1-3|01-3) n=01-3 ;; 2|02) n=02 ;; 2bis|02bis|02-bis) n=02-bis ;; 3|03) n=03 ;;
+    1|01|1-1|01-1) n=01-1 ;; 1-2|01-2) n=01-2 ;; 1-3|01-3) n=01-3 ;; 1-4|01-4) n=01-4 ;; 2|02) n=02 ;; 2bis|02bis|02-bis) n=02-bis ;; 3|03) n=03 ;;
     4|04) n=04 ;; 5|05) n=05 ;; 6|06) n=06 ;; 7|07) n=07 ;;
-    *) echo "Usage : atelier <numéro>   (01-1, 01-2, 01-3, 02, 02-bis, 03, 04, 05, 06, 07)"; return 1 ;;
+    *) echo "Usage : atelier <numéro>   (01-1, 01-2, 01-3, 01-4, 02, 02-bis, 03, 04, 05, 06, 07)"; return 1 ;;
   esac
   git -C ~/formation pull -q --ff-only 2>/dev/null && . "$labs/00-Preparer-Environnement/scripts/atelier.bash"
   echo "==> Atelier $n : préparation"
 
   # Ces ateliers travaillent dans ~/padel365, sur une branche de départ
   case "$n" in
-    01-3) _atelier_padel365 pratique-3.1-depart || return 1 ;;
+    01-4) _atelier_padel365 pratique-3.1-depart || return 1 ;;
     02)   _atelier_padel365 main || return 1
           cp "$labs"/02-Usine-*/depart/gitlab-ci.yml .gitlab-ci.yml && echo "    Pipeline à compléter : .gitlab-ci.yml" ;;
     02-bis) _atelier_git; return ;;
@@ -34,7 +34,7 @@ atelier() {
           else _atelier_padel365 pratique-ansible-depart || return 1; fi
           _atelier_machines || return 1; cd ansible || return 1 ;;
   esac
-  case "$n" in 01-3|02|03|04) echo "==> Prêt pour l'Atelier $n (dossier : $(pwd))"; return 0 ;; esac
+  case "$n" in 01-4|02|03|04) echo "==> Prêt pour l'Atelier $n (dossier : $(pwd))"; return 0 ;; esac
 
   # Ateliers propres à MG708 : un dossier de travail neuf, l'essai précédent est gardé
   d=~/atelier-$n
@@ -46,8 +46,11 @@ atelier() {
   fi
   mkdir -p "$d" && cd "$d" || return 1
   case "$n" in
-    01-1) cp -r "$labs"/01-*/1-Vagrant/depart/vagrant/. . ;;
-    01-2) _atelier_port_8080; cp -r "$labs"/01-*/2-Docker-Compose/depart/. . ; _atelier_compose ;;
+    01-1) cp -r "$labs"/01-*/1-Vagrant/depart/vagrant/. .
+          # La machine de base, une fois pour toutes : elle remplace la « box » que Vagrant téléchargerait
+          docker build -q -t padel365/poste .base >/dev/null || { echo "Machine de base impossible à préparer : relancez la commande."; return 1; } ;;
+    01-2) _atelier_port_8080; _atelier_liberer; cp -r "$labs"/01-*/2-Premiere-Image/depart/. . ; _atelier_adresse ;;
+    01-3) _atelier_port_8080; _atelier_liberer; cp -r "$labs"/01-*/3-Docker-Compose/depart/. . ; _atelier_compose; _atelier_adresse ;;
     05) _atelier_ansible; cp -r "$labs"/05-*/depart/. . ; rm -f secrets.yml ~/.secrets-padel365.yml
         _atelier_serveurs || return 1; _atelier_socle || return 1; _atelier_vider ;;
     06) _atelier_port_8080; _atelier_ansible; cp -r "$labs"/06-*/depart/. .
@@ -85,7 +88,7 @@ _atelier_padel365() {
   echo "    Branche : $branche"
 }
 
-# Kibana (Atelier 06) et Padel365 (Atelier 01-2) utilisent tous deux le port 8080 de bootstrap
+# Kibana (Atelier 06) et Padel365 (Atelier 01) utilisent tous deux le port 8080 de bootstrap
 _atelier_port_8080() {
   docker compose -p elk stop >/dev/null 2>&1
   docker compose -p padel365 stop >/dev/null 2>&1
@@ -167,14 +170,17 @@ _atelier_kibana() {
   echo "    (à relire avec : cat ~/atelier-06/kibana.txt)"
 }
 
-# Atelier 01-2 : un essai précédent est effacé, puis l'adresse du navigateur est affichée
+# Ateliers 01-2 et 01-3 : un essai précédent est effacé, pour libérer le port 8080
+_atelier_liberer() {
+  DB_PASSWORD=x docker compose -p padel365 down -v --remove-orphans >/dev/null 2>&1
+  docker rm -f accueil >/dev/null 2>&1
+}
+_atelier_adresse() { # le port 8080 de bootstrap est ouvert dès sa création, par launch-bootstrap.sh
+  echo "    Adresse pour votre navigateur : http://$(curl -s -m 5 https://checkip.amazonaws.com):8080"
+}
 _atelier_compose() {
   # Le registre et un mot de passe tiré au hasard, lus par compose.yaml
   printf 'REGISTRE=%s\nDB_PASSWORD=%s\n' "$REGISTRE" "$(openssl rand -hex 8)" > .env
-  DB_PASSWORD=x docker compose -p padel365 down -v --remove-orphans >/dev/null 2>&1
-  docker rm -f accueil >/dev/null 2>&1
-  # Le port 8080 de bootstrap est ouvert dès sa création, par launch-bootstrap.sh
-  echo "    Adresse pour votre navigateur : http://$(curl -s -m 5 https://checkip.amazonaws.com):8080"
 }
 
 # Atelier 03 : les trous les plus techniques sont remplis d'avance, il en reste six

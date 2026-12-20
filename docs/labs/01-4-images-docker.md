@@ -1,4 +1,4 @@
-# Atelier 01, partie 3 (facultative) : Construire les images de Padel365
+# Atelier 01, partie 4 (facultative) : Le vrai Dockerfile de l'API
 
 ### Objectifs Pédagogiques :
 * **Décrire** la chaîne d'exécution de Docker (client, démon `dockerd`, `containerd`, `runc`) en l'observant sur une machine réelle.
@@ -22,12 +22,12 @@
 
 ## Contexte Métier
 
-À la partie 2, vous avez utilisé des images déjà prêtes. Aujourd'hui, l'application s'installe encore à la main : Java 21 chez Léa, Java 17 sur le serveur de recette, et un bug que personne ne reproduit. Chaque nouvel environnement demande deux heures d'installation.
+À la partie 2, votre Dockerfile tenait en deux lignes : une page, et un serveur web déjà prêt. L'API de Padel365 demande plus de travail : elle est écrite en Java, et il faut d'abord la **construire**.
 
-L'équipe décide de livrer Padel365 sous forme d'**images** : un modèle en lecture seule qui contient le code, ses dépendances et son environnement d'exécution. La même image servira du poste du développeur à la production.
+Léa veut une image légère, sans ses outils de construction, et qui ne tourne pas avec tous les droits. La même image servira de son poste à la production.
 
 ```text
-Dockerfile ──docker build──► image ──docker push──► registre de l'usine ──docker run / Kubernetes──► conteneurs
+Dockerfile ──docker build──► image ──docker push──► registre de l'usine ──docker run──► conteneurs
 (la recette)                (le modèle)            (stockage, distribution)                         (les instances)
 ```
 
@@ -57,7 +57,7 @@ ssh bootstrap
 
 ```bash
 # Prépare le terminal pour cet atelier (Padel365 à jour, sur la branche de départ)
-atelier 01-3
+atelier 01-4
 # Liste le dossier de l'API (fichiers cachés compris)
 ls -a api
 ```
@@ -65,7 +65,7 @@ ls -a api
 Le dossier `api` ne contient que `Dockerfile.simple`, `pom.xml` et `src` : le Dockerfile multi-stage reste à écrire.
 
 <details class="info" markdown>
-<summary><strong>Que fait la commande <code>atelier 01-3</code> ?</strong></summary>
+<summary><strong>Que fait la commande <code>atelier 01-4</code> ?</strong></summary>
 
 Elle rend l'atelier **indépendant des précédents** : vous pouvez le commencer même si vous n'avez pas fait les autres.
 
@@ -116,7 +116,7 @@ docker rm -f capot
 <details class="tip" markdown>
 <summary><strong>Indice : question 2</strong></summary>
 
-`ps -e` liste **tous** les processus de la machine, un par ligne : le numéro, le terminal (`?` : aucun), le temps de calcul, puis le nom. Comptez les lignes `nginx` : un processus principal et ses processus de travail. Relisez ensuite le bandeau de la diapo « Architecture de Docker » : « Un conteneur n'est pas une petite machine… ».
+`ps -e` liste **tous** les processus de la machine, un par ligne : le numéro, le terminal (`?` : aucun), le temps de calcul, puis le nom. Comptez les lignes `nginx` : un processus principal et ses processus de travail.
 
 </details>
 

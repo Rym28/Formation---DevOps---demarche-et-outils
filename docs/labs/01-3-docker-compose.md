@@ -1,7 +1,6 @@
-# Atelier 01, partie 2 : Tout l'environnement avec Docker Compose
+# Atelier 01, partie 3 : Tout l'environnement avec Docker Compose
 
 ### Objectifs Pédagogiques :
-* **Lancer** un premier conteneur et l'ouvrir dans le navigateur.
 * **Décrire** une application complète (base, API, site) dans un seul fichier, `compose.yaml`.
 * **Démarrer** cette application en une commande.
 * **Vérifier** ce qui est jetable (les conteneurs) et ce qui doit rester (les données).
@@ -10,9 +9,9 @@
 <p class="admonition-title"><strong>Prérequis et modalités</strong></p>
 
 * **Objectif de la formation :** 6 · standardiser les livrables (chapitre 2, la virtualisation des environnements).
-* **Environnement :** celui de l'[Atelier 00](../../00-Preparer-Environnement/README.md). Docker est installé sur `bootstrap`.
+* **Environnement :** celui de l'[Atelier 00](00-preparer-environnement.md). Docker est installé sur `bootstrap`.
 * **Créé à l'Atelier 00 :** votre jeton d'accès GitLab.
-* Cette partie ne dépend pas de la partie 1.
+* Les mots image, conteneur et Dockerfile sont expliqués à la [partie 2](01-2-premiere-image.md).
 * Le libellé en gras au-dessus de chaque bloc indique le terminal et le **dossier** où vous placer.
 
 </div>
@@ -21,7 +20,7 @@
 
 ## Contexte Métier
 
-Le poste de Léa est prêt. Elle veut maintenant voir Padel365 fonctionner. Il lui faut une base de données, une API et un site, chacun dans la bonne version, reliés entre eux. À la main, c'est une matinée. Avec Docker Compose, c'est une commande.
+Vous avez fabriqué une image et lancé un conteneur. Léa veut maintenant voir Padel365 en entier. Il lui faut trois conteneurs : une base de données, une API et un site, chacun dans la bonne version, reliés entre eux. À la main, il faut cinq longues commandes, dans le bon ordre. Avec **Docker Compose**, fourni avec Docker, on écrit tout dans un fichier, et une commande suffit.
 
 ```text
 navigateur ──► web (port 8080) ──► api ──► db (PostgreSQL) ──► volume pgdata (les données)
@@ -30,8 +29,7 @@ navigateur ──► web (port 8080) ──► api ──► db (PostgreSQL) ─
 
 | Mot | Ce qu'il veut dire |
 | :--- | :--- |
-| **Image** | le modèle prêt à l'emploi : l'application et tout ce dont elle a besoin |
-| **Conteneur** | une image en marche ; on le supprime et on le recrée en quelques secondes |
+| **Service** | un morceau de l'application : ici `db`, `api` et `web` ; un service = un conteneur |
 | **Registre** | l'endroit où l'on range les images, ici celui de GitLab |
 | **Volume** | un espace de stockage qui reste quand le conteneur disparaît |
 
@@ -50,57 +48,16 @@ ssh bootstrap
 
 ```bash
 # Prépare l'atelier et affiche l'adresse à ouvrir dans votre navigateur
-atelier 01-2
+atelier 01-3
 # Se connecte au registre d'images : votre identifiant GitLab, puis votre jeton
 docker login $REGISTRE
 ```
 
-Résultat attendu : `Login Succeeded`. **Notez l'adresse** affichée par `atelier 01-2` (`http://…:8080`) : elle sert dans tout l'atelier.
+Résultat attendu : `Login Succeeded`. **Notez l'adresse** affichée par `atelier 01-3` (`http://…:8080`) : elle sert dans tout l'atelier.
 
 ---
 
-## Exercice 1 : Un premier conteneur
-
-<div class="admonition abstract" markdown>
-<p class="admonition-title"><strong>Ce que vous allez comprendre</strong></p>
-
-* Un conteneur démarre en quelques secondes, sans rien installer sur la machine.
-* Il est fermé par défaut : on choisit la **porte** (le port) que l'on ouvre.
-
-</div>
-
-**À faire :** lancez un serveur web, puis ouvrez l'adresse notée à l'étape 0 dans votre navigateur.
-
-**Terminal `bootstrap`, dossier `~/atelier-01-2`**
-
-```bash
-# Lance le serveur web Nginx ; son port 80 devient le port 8080 de bootstrap
-docker run -d --name accueil -p 8080:80 nginx:1.29-alpine
-# Les conteneurs en marche
-docker ps
-```
-
-Résultat attendu : le navigateur affiche `Welcome to nginx!`.
-
-**À faire :** supprimez ce conteneur, puis rechargez la page : elle ne répond plus.
-
-**Terminal `bootstrap`, dossier `~/atelier-01-2`**
-
-```bash
-# Arrête et supprime le conteneur
-docker rm -f accueil
-```
-
-<div class="admonition question" markdown>
-<p class="admonition-title"><strong>À vous de répondre</strong></p>
-
-1. Qu'avez-vous installé sur `bootstrap` pour avoir ce serveur web ? Que reste-t-il après la suppression ?
-
-</div>
-
----
-
-## Exercice 2 : Décrire Padel365 dans un fichier
+## Exercice 1 : Décrire Padel365 dans un fichier
 
 <div class="admonition abstract" markdown>
 <p class="admonition-title"><strong>Ce que vous allez comprendre</strong></p>
@@ -112,7 +69,7 @@ docker rm -f accueil
 
 **À faire :** ouvrez `compose.yaml`. Lisez-le de haut en bas, puis remplacez les trois `???`.
 
-**Terminal `bootstrap`, dossier `~/atelier-01-2`**
+**Terminal `bootstrap`, dossier `~/atelier-01-3`**
 
 ```bash
 # Remplacez les trois ??? (Ctrl+S pour enregistrer, Ctrl+Q pour quitter)
@@ -123,7 +80,7 @@ micro compose.yaml
 | :---: | :--- | :--- |
 | ① | le nom du volume qui garde les données | tout en bas du fichier, sous `volumes:` |
 | ② | le nom du service de la base de données | le premier service, sous `services:` |
-| ③ | le port à ouvrir dans le navigateur | le même qu'à l'exercice 1 |
+| ③ | le port à ouvrir dans le navigateur | le même qu'à la partie 2, avant les deux-points |
 
 <details class="success" markdown>
 <summary><strong>Réponse : les trois <code>???</code></strong></summary>
@@ -146,11 +103,11 @@ micro compose.yaml
 
 ---
 
-## Exercice 3 : Tout démarrer en une commande
+## Exercice 2 : Tout démarrer en une commande
 
 **À faire :** démarrez l'application, puis rechargez la page dans votre navigateur.
 
-**Terminal `bootstrap`, dossier `~/atelier-01-2`**
+**Terminal `bootstrap`, dossier `~/atelier-01-3`**
 
 ```bash
 # Télécharge les images, démarre les trois services et attend qu'ils soient prêts
@@ -166,7 +123,7 @@ Résultat attendu : trois services `Up`, et le classement des joueurs dans votre
 <details class="tip" markdown>
 <summary><strong>Indice : une erreur au démarrage</strong></summary>
 
-* **`invalid`, `must be`…** : un `???` reste dans le fichier, ou un espace a bougé. Rouvrez `compose.yaml` et comparez avec la réponse. Trop de changements ? `atelier 01-2` redonne un fichier neuf.
+* **`invalid`, `must be`…** : un `???` reste dans le fichier, ou un espace a bougé. Rouvrez `compose.yaml` et comparez avec la réponse. Trop de changements ? `atelier 01-3` redonne un fichier neuf.
 * **`denied` ou `unauthorized`** : la connexion au registre a échoué. Relancez `docker login $REGISTRE`.
 * **`api` est `unhealthy`** : le nom de la base (②) est mal écrit. Corrigez, puis relancez `docker compose up -d --wait`.
 * **La page ne s'ouvre pas** : vérifiez l'adresse : `http://` et non `https://`, port `8080`.
@@ -175,7 +132,7 @@ Résultat attendu : trois services `Up`, et le classement des joueurs dans votre
 
 ---
 
-## Exercice 4 : Que deviennent les données ?
+## Exercice 3 : Que deviennent les données ?
 
 <div class="admonition abstract" markdown>
 <p class="admonition-title"><strong>Ce que vous allez comprendre</strong></p>
@@ -186,7 +143,7 @@ Résultat attendu : trois services `Up`, et le classement des joueurs dans votre
 
 **À faire :** dans Padel365, ouvrez la page **Joueurs** et ajoutez un joueur à votre prénom. Puis supprimez et recréez toute l'application.
 
-**Terminal `bootstrap`, dossier `~/atelier-01-2`**
+**Terminal `bootstrap`, dossier `~/atelier-01-3`**
 
 ```bash
 # Supprime les trois conteneurs
@@ -199,7 +156,7 @@ Rechargez la page **Joueurs** : votre joueur est-il toujours là ?
 
 **À faire :** recommencez, en supprimant **aussi le volume**.
 
-**Terminal `bootstrap`, dossier `~/atelier-01-2`**
+**Terminal `bootstrap`, dossier `~/atelier-01-3`**
 
 ```bash
 # Supprime les conteneurs ET le volume (-v)
@@ -220,11 +177,11 @@ Rechargez encore la page **Joueurs**.
 
 ---
 
-## Exercice 5 : Une panne
+## Exercice 4 : Une panne
 
 **À faire :** arrêtez la base, rechargez la page, puis remettez-la en marche.
 
-**Terminal `bootstrap`, dossier `~/atelier-01-2`**
+**Terminal `bootstrap`, dossier `~/atelier-01-3`**
 
 ```bash
 # Arrête la base de données
@@ -268,23 +225,21 @@ docker compose down -v
 
 ## À retenir
 
-* Une **image** est un modèle ; un **conteneur** est une image en marche, jetable.
 * `compose.yaml` décrit toute l'application. Une commande la démarre : `docker compose up`.
 * Les services se joignent **par leur nom** ; on n'ouvre que le port utile.
 * Les données durables vont dans un **volume**.
 * Compose pilote **une seule machine** : parfait pour un poste ou une petite recette.
 
-Mais d'où viennent les images `api:1.4.0` et `web:1.4.0` ? L'Atelier 02 les fait construire, tester et analyser par l'**usine logicielle**, à chaque modification du code.
+À la partie 2, vous avez fabriqué votre image à la main, puis vous avez lu en cours le Dockerfile de l'API. Les images `api:1.4.0` et `web:1.4.0`, elles, sont fabriquées par une **usine logicielle**, qui les teste à chaque modification du code. C'est l'Atelier 02.
 
 ---
 
 ## Critères de Validation (Checklist)
 
-- [ ] `Welcome to nginx!` s'est affiché dans votre navigateur.
 - [ ] `docker compose ps` montrait trois services `Up`, et le classement s'affichait.
 - [ ] Votre joueur a survécu à `down`, pas à `down -v`.
-- [ ] Vous savez expliquer la différence entre une image, un conteneur et un volume.
+- [ ] Vous savez expliquer la différence entre un conteneur et un volume.
 
 ---
 
-👉 Rendez-vous à l'[Atelier 02 : L'usine logicielle teste, construit et analyse](../../02-Usine-Logicielle-CI/README.md). Groupe en avance : [partie 3 (facultative), construire les images de Padel365](../3-Images-Docker/README.md).
+👉 Rendez-vous à l'[Atelier 02 : L'usine logicielle teste, construit et analyse](02-usine-logicielle-ci.md). Groupe en avance : [partie 4 (facultative), le vrai Dockerfile de l'API](01-4-images-docker.md).

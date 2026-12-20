@@ -54,7 +54,7 @@ ssh bootstrap
 ```bash
 # Prépare l'atelier dans un dossier neuf
 atelier 01-1
-# Les trois fichiers : Dockerfile, socle.sh, Vagrantfile
+# Les deux fichiers : socle.sh et Vagrantfile
 ls
 ```
 
@@ -97,9 +97,7 @@ micro Vagrantfile
 **Terminal `bootstrap`, dossier `~/atelier-01-1`**
 
 ```bash
-# Construit la machine de base à partir du Dockerfile (une fois pour toutes)
-docker build -t padel365/poste .
-# Démarre une machine à partir de cette base, puis joue socle.sh
+# Démarre une machine, puis joue socle.sh
 time vagrant up
 ```
 
@@ -129,7 +127,7 @@ exit
 <details class="tip" markdown>
 <summary><strong>Indice : <code>vagrant up</code> échoue</strong></summary>
 
-* **`padel365/poste` … pull access denied** : la machine de base n'est pas construite ; lancez `docker build -t padel365/poste .`.
+* **`padel365/poste` … pull access denied** : la machine de base manque ; relancez `atelier 01-1`, puis complétez de nouveau le `???`.
 * **`path` … does not exist** : le `???` est mal remplacé ; le nom exact est `socle.sh`.
 * **Une erreur de téléchargement** : relancez `vagrant up --provision`, il reprend où il s'est arrêté.
 * **Machine dans un état bizarre** : `vagrant destroy -f`, puis `vagrant up`.
@@ -221,7 +219,7 @@ vagrant destroy -f
 | | VM du cloud (EC2) | Machine Vagrant | Conteneur Docker |
 | :--- | :--- | :--- | :--- |
 | Temps de création | une à deux minutes (Atelier 03) | … | quelques secondes (partie 2) |
-| Décrite par | un fichier Terraform, `main.tf` | `Vagrantfile` | `Dockerfile`, `compose.yaml` |
+| Décrite par | un fichier Terraform, `main.tf` | `Vagrantfile` | un `Dockerfile` (partie 2) |
 | Système d'exploitation | complet, dédié | complet (une VM, avec VirtualBox) | noyau partagé avec l'hôte |
 | Où elle tourne | chez AWS, facturée à l'heure | sur le poste du développeur | partout, du poste à la production |
 | Usage typique | … | … | … |
@@ -271,4 +269,4 @@ La partie 2 lance Padel365 **au complet** (base, API, frontend) avec Docker Comp
 
 ---
 
-👉 Rendez-vous à l'[Atelier 01, partie 2 : Tout l'environnement avec Docker Compose](01-2-docker-compose.md).
+👉 Rendez-vous à l'[Atelier 01, partie 2 : Ma première image Docker](01-2-premiere-image.md).

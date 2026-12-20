@@ -6,7 +6,7 @@ Vagrant.configure("2") do |config|
 
   # Le fournisseur : ici Docker. Sur un PC, ce serait VirtualBox, VMware ou Hyper-V.
   config.vm.provider "docker" do |d|
-    d.image   = "padel365/poste"       # la machine de base, construite depuis le Dockerfile
+    d.image   = "padel365/poste"       # la machine de base, déjà préparée
     d.has_ssh = true
     d.remains_running = true
   end
