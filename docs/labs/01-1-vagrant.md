@@ -138,7 +138,7 @@ time vagrant up
 
 Résultat attendu : beaucoup de lignes d'installation défilent, puis `Socle prêt`, `git version 2.43…` et `psql (PostgreSQL) 16…`. Puis `time` affiche trois durées : lisez la ligne `real`, le temps réellement écoulé. Notez-le : vous le comparerez aux deux jours de Léa, et à la recréation de l'exercice 2.
 
-**À faire :** entrez dans la machine, créez un fichier dans le dossier partagé, puis ressortez.
+**À faire :** entrez dans la machine, regardez le dossier `/vagrant`, puis ressortez.
 
 **Terminal `bootstrap`, dossier `~/atelier-01-1`**
 
@@ -150,14 +150,25 @@ vagrant ssh
 **Machine `dev`** (l'invite affiche `vagrant@dev`)
 
 ```bash
-# Le dossier du projet, partagé avec bootstrap
+# Le dossier /vagrant de la machine
 ls /vagrant
-# Écrit un fichier dans le projet, et un autre dans la machine
-echo "note de Léa" > /vagrant/projet.txt
-echo "brouillon" > ~/brouillon.txt
 # Retour sur bootstrap
 exit
 ```
+
+`ls /vagrant` affiche `Vagrantfile` et `socle.sh` : ce sont les fichiers de `~/atelier-01-1`, sur `bootstrap`. Vagrant **partage** le dossier du projet avec la machine, sous le nom `/vagrant`.
+
+<div class="admonition info" markdown>
+<p class="admonition-title"><strong>Deux endroits dans la machine</strong></p>
+
+| Endroit | Où sont vraiment les fichiers | Quand la machine est jetée |
+| :--- | :--- | :--- |
+| `/vagrant` | dans le dossier du projet, sur `bootstrap` | ils restent |
+| `~` et tout le reste | sur le disque de la machine | ils partent avec elle |
+
+Vous le vérifierez à l'exercice 2.
+
+</div>
 
 <details class="tip" markdown>
 <summary><strong>Indice : <code>vagrant up</code> échoue</strong></summary>
@@ -178,11 +189,39 @@ exit
 <p class="admonition-title"><strong>Ce que vous allez comprendre</strong></p>
 
 * La machine se détruit et se recrée sans regret ; le projet, lui, reste sur le poste.
-* Deux machines décrites par le même fichier sont identiques.
 
 </div>
 
-### Étape 1 : Détruire, recréer
+### Étape 1 : Un fichier à chaque endroit
+
+Léa prend des notes : une note sur le projet, à garder, et un brouillon, sans importance.
+
+**À faire :** entrez dans `dev`, écrivez la note dans `/vagrant` et le brouillon dans `~`, puis ressortez. Ce sont les seuls fichiers de l'atelier : ils servent jusqu'à la fin.
+
+**Terminal `bootstrap`, dossier `~/atelier-01-1`**
+
+```bash
+vagrant ssh
+```
+
+**Machine `dev`**
+
+```bash
+# La note, dans le dossier du projet
+echo "note de Léa" > /vagrant/projet.txt
+# Le brouillon, dans le dossier personnel de la machine
+echo "brouillon" > ~/brouillon.txt
+exit
+```
+
+**Terminal `bootstrap`, dossier `~/atelier-01-1`**
+
+```bash
+# Le dossier du projet : projet.txt y est apparu, pas brouillon.txt
+ls
+```
+
+### Étape 2 : Détruire, recréer
 
 **À faire :** détruisez la machine, recréez-la, puis cherchez vos deux fichiers.
 
@@ -193,8 +232,16 @@ exit
 vagrant destroy -f
 # La recrée à l'identique
 time vagrant up
-# Cherche les deux fichiers dans la nouvelle machine
-vagrant ssh -c "ls /vagrant ~"
+# Entre dans la nouvelle machine
+vagrant ssh
+```
+
+**Machine `dev`**
+
+```bash
+ls /vagrant
+ls ~
+exit
 ```
 
 <div class="admonition question" markdown>
@@ -205,7 +252,19 @@ vagrant ssh -c "ls /vagrant ~"
 
 </div>
 
-### Étape 2 : Une deuxième machine
+---
+
+## Exercice 3 : Une deuxième machine
+
+<div class="admonition abstract" markdown>
+<p class="admonition-title"><strong>Ce que vous allez comprendre</strong></p>
+
+* Deux machines décrites par le même fichier sont identiques ; chacune a son propre disque.
+* Le nom de la machine, à la fin d'une commande, limite la commande à cette machine.
+
+</div>
+
+### Étape 1 : Ajouter la machine essai
 
 Hugo veut essayer une nouvelle version d'un outil **sans risquer** sa machine de travail.
 
@@ -263,47 +322,33 @@ essai                     running (docker)
 
 Avec deux machines, `vagrant ssh` demande un nom : `vagrant ssh essai`.
 
-### Étape 3 : Deux machines, des fichiers séparés
+### Étape 2 : Ce que voit essai
 
-**À faire :** depuis `dev`, écrivez un fichier dans votre dossier personnel (`~`) et un autre dans `/vagrant`. Puis regardez ce que voit `essai`.
+**À faire :** entrez dans `essai` et regardez les deux endroits. Rien à écrire.
 
 **Terminal `bootstrap`, dossier `~/atelier-01-1`**
 
 ```bash
-# Dans dev : un fichier dans ~, un autre dans /vagrant (-c : lance la commande, sans ouvrir de terminal)
-vagrant ssh dev -c "echo perso > ~/perso.txt; echo commun > /vagrant/commun.txt"
-# Dans essai : ce qu'il y a dans ~, puis dans /vagrant
-vagrant ssh essai -c "echo '--- dans ~ :'; ls ~; echo '--- dans /vagrant :'; ls /vagrant"
+vagrant ssh essai
 ```
 
-<details class="example" markdown>
-<summary><strong>Résultat attendu</strong></summary>
+**Machine `essai`** (l'invite affiche `vagrant@essai`)
 
-```text
---- dans ~ :
---- dans /vagrant :
-Vagrantfile
-commun.txt
-socle.sh
+```bash
+ls /vagrant
+ls ~
+exit
 ```
-
-</details>
 
 <div class="admonition question" markdown>
 <p class="admonition-title"><strong>À vous de répondre</strong></p>
 
-3. `essai` voit-il `perso.txt` ? Et `commun.txt` ? Pourquoi ?
+1. `essai` voit `projet.txt`, que vous avez écrit depuis `dev`. Pourquoi ?
+2. Hugo supprime un fichier de `/vagrant` depuis `essai`. Que voit `dev` ? Et s'il supprime un fichier de son `~` ?
 
 </div>
 
-<details class="tip" markdown>
-<summary><strong>Indice : question 3</strong></summary>
-
-Chaque machine a son propre disque. Mais `/vagrant`, c'est le dossier du projet sur `bootstrap` (celui du `Vagrantfile`) : Vagrant le monte dans **toutes** les machines. Vérifiez : `ls ~/atelier-01-1`.
-
-</details>
-
-### Étape 4 : Jeter une seule machine
+### Étape 3 : Jeter une seule machine
 
 Hugo a cassé `dev`. `essai` doit continuer de tourner.
 
@@ -318,25 +363,24 @@ vagrant destroy -f dev
 vagrant status
 # Refait seulement dev, avec socle.sh
 vagrant up dev
-# Le fichier commun est-il toujours là ?
-vagrant ssh dev -c "echo '--- dans ~ :'; ls ~; echo '--- dans /vagrant :'; ls /vagrant"
 ```
 
 <div class="admonition question" markdown>
 <p class="admonition-title"><strong>À vous de répondre</strong></p>
 
-4. Pendant que `dev` était détruite, dans quel état était `essai` ?
-5. Dans la nouvelle `dev`, `perso.txt` et `commun.txt` sont-ils là ? Pourquoi ?
-6. Que ferait `vagrant destroy -f`, **sans** nom de machine ? Et `vagrant up` seul, si `dev` existait encore mais ne marchait plus ?
+3. Pendant que `dev` était détruite, dans quel état était `essai` ?
+4. Que ferait `vagrant destroy -f`, **sans** nom de machine ? Et `vagrant up` seul, si `dev` existait encore mais ne marchait plus ?
 
 </div>
 
 <details class="tip" markdown>
-<summary><strong>Indice : question 6</strong></summary>
+<summary><strong>Indice : question 4</strong></summary>
 
 Sans nom, `up` et `destroy` s'appliquent à **toutes** les machines du fichier. Et `vagrant up` ne crée que les machines qui **manquent** : il ne touche pas à une machine qui existe déjà.
 
 </details>
+
+### Étape 4 : Tout ranger
 
 **À faire :** supprimez les deux machines, l'une après l'autre.
 
