@@ -857,17 +857,6 @@
 </li>
       
         <li class="md-nav__item">
-  <a href="#exercice-3-quand-utiliser-quoi" class="md-nav__link">
-    <span class="md-ellipsis">
-      
-        Exercice 3 : Quand utiliser quoi ?
-      
-    </span>
-  </a>
-  
-</li>
-      
-        <li class="md-nav__item">
   <a href="#a-retenir" class="md-nav__link">
     <span class="md-ellipsis">
       
@@ -1496,17 +1485,6 @@
 </li>
       
         <li class="md-nav__item">
-  <a href="#exercice-3-quand-utiliser-quoi" class="md-nav__link">
-    <span class="md-ellipsis">
-      
-        Exercice 3 : Quand utiliser quoi ?
-      
-    </span>
-  </a>
-  
-</li>
-      
-        <li class="md-nav__item">
   <a href="#a-retenir" class="md-nav__link">
     <span class="md-ellipsis">
       
@@ -1554,7 +1532,6 @@
 <li><strong>Décrire</strong> un environnement de développement dans un fichier, le <code>Vagrantfile</code>.</li>
 <li><strong>Créer</strong>, <strong>utiliser</strong> et <strong>détruire</strong> cet environnement avec trois commandes.</li>
 <li><strong>Distinguer</strong> ce qui est jetable (la machine) de ce qui reste (le projet).</li>
-<li><strong>Comparer</strong> VM du cloud, machine Vagrant et conteneur : quand utiliser quoi ?</li>
 </ul>
 <div class="admonition note">
 <p class="admonition-title"><strong>Prérequis et modalités</strong></p>
@@ -1798,57 +1775,6 @@
 </span><span id="__span-14-2"><a id="__codelineno-14-2" name="__codelineno-14-2" href="#__codelineno-14-2"></a>vagrant<span class="w"> </span>destroy<span class="w"> </span>-f
 </span></code></pre></div>
 <hr />
-<h2 id="exercice-3-quand-utiliser-quoi">Exercice 3 : Quand utiliser quoi ?<a class="headerlink" href="#exercice-3-quand-utiliser-quoi" title="Permanent link">&para;</a></h2>
-<p><strong>À faire :</strong> complétez la colonne Vagrant en binôme, avec ce que vous venez de faire, puis répondez à la question. La colonne Docker est remplie pour vous : le conteneur est présenté juste après cet atelier. Revenez-y après la partie 2.</p>
-<table>
-<thead>
-<tr>
-<th style="text-align: left;"></th>
-<th style="text-align: left;">VM du cloud (EC2)</th>
-<th style="text-align: left;">Machine Vagrant</th>
-<th style="text-align: left;">Conteneur Docker</th>
-</tr>
-</thead>
-<tbody>
-<tr>
-<td style="text-align: left;">Temps de création</td>
-<td style="text-align: left;">une à deux minutes (Atelier 03)</td>
-<td style="text-align: left;">…</td>
-<td style="text-align: left;">quelques secondes (partie 2)</td>
-</tr>
-<tr>
-<td style="text-align: left;">Décrite par</td>
-<td style="text-align: left;">un fichier Terraform, <code>main.tf</code></td>
-<td style="text-align: left;"><code>Vagrantfile</code></td>
-<td style="text-align: left;">un <code>Dockerfile</code> (partie 2)</td>
-</tr>
-<tr>
-<td style="text-align: left;">Système d'exploitation</td>
-<td style="text-align: left;">complet, dédié</td>
-<td style="text-align: left;">complet (une VM, avec VirtualBox)</td>
-<td style="text-align: left;">noyau partagé avec l'hôte</td>
-</tr>
-<tr>
-<td style="text-align: left;">Où elle tourne</td>
-<td style="text-align: left;">chez AWS, facturée à l'heure</td>
-<td style="text-align: left;">sur le poste du développeur</td>
-<td style="text-align: left;">partout, du poste à la production</td>
-</tr>
-<tr>
-<td style="text-align: left;">Usage typique</td>
-<td style="text-align: left;">…</td>
-<td style="text-align: left;">…</td>
-<td style="text-align: left;">livrer une application, du poste jusqu'à la production</td>
-</tr>
-</tbody>
-</table>
-<div class="admonition question">
-<p class="admonition-title"><strong>À vous de répondre</strong></p>
-<ol>
-<li>Votre entreprise démarre un projet. Laquelle de ces trois solutions choisir pour les postes de développement, la recette et la production ? Justifiez en une phrase chacune.</li>
-</ol>
-</div>
-<hr />
 <div class="admonition example">
 <p class="admonition-title"><strong>Côté décision : un environnement par développeur ?</strong></p>
 <table>
@@ -1888,14 +1814,13 @@
 <li>Vagrant pilote un <strong>fournisseur</strong> (VirtualBox, VMware, Hyper-V, Docker). Il garde tout son intérêt quand il faut un système <strong>complet</strong> : tester un noyau, un service système, un Windows.</li>
 <li>Pour livrer une application, le <strong>conteneur</strong> l'a largement remplacé : plus léger, et identique jusqu'en production.</li>
 </ul>
-<p>La partie 2 lance Padel365 <strong>au complet</strong> (base, API, frontend) avec Docker Compose.</p>
+<p>La partie 2 présente le conteneur, puis vous fabriquez votre première image Docker.</p>
 <hr />
 <h2 id="criteres-de-validation-checklist">Critères de Validation (Checklist)<a class="headerlink" href="#criteres-de-validation-checklist" title="Permanent link">&para;</a></h2>
 <ul class="task-list">
 <li class="task-list-item"><label class="task-list-control"><input type="checkbox" disabled/><span class="task-list-indicator"></span></label> <code>vagrant up</code> a affiché <code>Socle prêt</code>.</li>
 <li class="task-list-item"><label class="task-list-control"><input type="checkbox" disabled/><span class="task-list-indicator"></span></label> Après <code>destroy</code> puis <code>up</code>, <code>projet.txt</code> est toujours là et <code>brouillon.txt</code> a disparu.</li>
 <li class="task-list-item"><label class="task-list-control"><input type="checkbox" disabled/><span class="task-list-indicator"></span></label> <code>vagrant status</code> a montré deux machines <code>running</code>.</li>
-<li class="task-list-item"><label class="task-list-control"><input type="checkbox" disabled/><span class="task-list-indicator"></span></label> Vous savez dire quand choisir une VM du cloud, Vagrant ou un conteneur.</li>
 </ul>
 <hr />
 <p>👉 Rendez-vous à l'<a href="../01-2-premiere-image/">Atelier 01, partie 2 : Ma première image Docker</a>.</p>
