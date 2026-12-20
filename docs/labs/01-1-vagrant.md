@@ -230,21 +230,28 @@ vagrant up
 vagrant status
 ```
 
-<details class="success" markdown>
-<summary><strong>Réponse : ④, avec le bloc de dev au-dessus</strong></summary>
+<details class="tip" markdown>
+<summary><strong>Indice : le bloc à compléter</strong></summary>
+
+Copiez ce bloc à la place de la ligne ④, sous celui de `dev`, puis remplacez les deux `???` : comparez avec les lignes ② et ③ du bloc `dev`.
 
 ```ruby
-  config.vm.define "dev" do |dev|
+  config.vm.define "dev" do |dev|        # déjà là : on n'y touche pas
     dev.vm.hostname = "dev"
   end
 
-  config.vm.define "essai" do |essai|
-    essai.vm.hostname = "essai"
+  config.vm.define "???" do |essai|      # le nom pour Vagrant
+    essai.vm.hostname = "???"            # le nom à l'intérieur
   end
 end
 ```
 
-Deux blocs `config.vm.define`, l'un sous l'autre, avant le dernier `end`.
+</details>
+
+<details class="success" markdown>
+<summary><strong>Réponse : ④ (en dernier recours)</strong></summary>
+
+Les deux `???` deviennent `essai` : `config.vm.define "essai"` et `essai.vm.hostname = "essai"`. Deux blocs `config.vm.define`, l'un sous l'autre, avant le dernier `end`.
 
 </details>
 
