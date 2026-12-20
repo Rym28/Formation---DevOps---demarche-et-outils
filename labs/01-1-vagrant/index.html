@@ -25,7 +25,7 @@
       
       
       <link rel="icon" href="../../assets/images/favicon.png">
-      <meta name="generator" content="mkdocs-1.6.1, mkdocs-material-9.8.2">
+      <meta name="generator" content="mkdocs-1.6.1, mkdocs-material-9.8.3">
     
     
       
@@ -57,7 +57,7 @@
     
       <link rel="stylesheet" href="../../stylesheets/extra.css">
     
-    <script>__md_scope=new URL("../..",location),__md_hash=e=>[...e].reduce(((e,_)=>(e<<5)-e+_.charCodeAt(0)),0),__md_get=(e,_=localStorage,t=__md_scope)=>JSON.parse(_.getItem(t.pathname+"."+e)),__md_set=(e,_,t=localStorage,a=__md_scope)=>{try{t.setItem(a.pathname+"."+e,JSON.stringify(_))}catch(e){}}</script>
+    <script>__md_scope=new URL("../..",location),__md_hash=e=>[...e].reduce((e,_)=>(e<<5)-e+_.charCodeAt(0),0),__md_get=(e,_=localStorage,t=__md_scope)=>JSON.parse(_.getItem(t.pathname+"."+e)),__md_set=(e,_,t=localStorage,a=__md_scope)=>{try{t.setItem(a.pathname+"."+e,JSON.stringify(_))}catch(e){}}</script>
     
       
 
@@ -933,14 +933,14 @@
   
   
     <li class="md-nav__item">
-      <a href="../01-3-docker-compose/" class="md-nav__link">
+      <a href="../01-3-dockerfile-api/" class="md-nav__link">
         
   
   
   <span class="md-ellipsis">
     
   
-    Atelier 01, partie 3 : Docker Compose
+    Atelier 01, partie 3 : Lire le Dockerfile de l'API
   
 
     
@@ -961,14 +961,14 @@
   
   
     <li class="md-nav__item">
-      <a href="../01-4-images-docker/" class="md-nav__link">
+      <a href="../01-4-docker-compose/" class="md-nav__link">
         
   
   
   <span class="md-ellipsis">
     
   
-    Atelier 01, partie 4 : Dockerfile de l'API (facultative)
+    Atelier 01, partie 4 : Docker Compose
   
 
     
@@ -1623,12 +1623,16 @@
 <td style="text-align: left;">s'arrêter à la première erreur</td>
 </tr>
 <tr>
-<td style="text-align: left;"><code>apt-get update</code>, puis <code>apt-get install … git postgresql-client</code></td>
-<td style="text-align: left;">installer Git et le client PostgreSQL, les mêmes pour toute l'équipe</td>
+<td style="text-align: left;"><code>apt-get update</code></td>
+<td style="text-align: left;">mettre à jour la liste des logiciels disponibles</td>
 </tr>
 <tr>
-<td style="text-align: left;"><code>echo "Socle prêt : …"</code></td>
-<td style="text-align: left;">afficher les versions installées, pour vérifier</td>
+<td style="text-align: left;"><code>apt-get install -y git postgresql-client</code></td>
+<td style="text-align: left;">installer Git et le client PostgreSQL ; <code>-y</code> répond « oui » à la place de l'utilisateur</td>
+</tr>
+<tr>
+<td style="text-align: left;"><code>echo "Socle prêt"</code>, <code>git --version</code>, <code>psql --version</code></td>
+<td style="text-align: left;">afficher « Socle prêt », puis les versions installées, pour vérifier</td>
 </tr>
 </tbody>
 </table>
@@ -1681,7 +1685,7 @@
 </span><span id="__span-6-2"><a id="__codelineno-6-2" name="__codelineno-6-2" href="#__codelineno-6-2"></a><span class="c1"># vagrant up crée la machine dev, puis joue socle.sh</span>
 </span><span id="__span-6-3"><a id="__codelineno-6-3" name="__codelineno-6-3" href="#__codelineno-6-3"></a><span class="nb">time</span><span class="w"> </span>vagrant<span class="w"> </span>up
 </span></code></pre></div>
-<p>Résultat attendu : <code>Socle prêt : git version …, psql (PostgreSQL) 16…</code>. Puis <code>time</code> affiche trois durées : lisez la ligne <code>real</code>, le temps réellement écoulé. Notez-le : vous le comparerez aux deux jours de Léa, et à la recréation de l'exercice 2.</p>
+<p>Résultat attendu : beaucoup de lignes d'installation défilent, puis <code>Socle prêt</code>, <code>git version 2.43…</code> et <code>psql (PostgreSQL) 16…</code>. Puis <code>time</code> affiche trois durées : lisez la ligne <code>real</code>, le temps réellement écoulé. Notez-le : vous le comparerez aux deux jours de Léa, et à la recréation de l'exercice 2.</p>
 <p><strong>À faire :</strong> entrez dans la machine, créez un fichier dans le dossier partagé, puis ressortez.</p>
 <p><strong>Terminal <code>bootstrap</code>, dossier <code>~/atelier-01-1</code></strong></p>
 <div class="language-bash highlight"><pre><span></span><code><span id="__span-7-1"><a id="__codelineno-7-1" name="__codelineno-7-1" href="#__codelineno-7-1"></a><span class="c1"># Ouvre un terminal dans la machine de développement</span>

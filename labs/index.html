@@ -25,7 +25,7 @@
       
       
       <link rel="icon" href="../assets/images/favicon.png">
-      <meta name="generator" content="mkdocs-1.6.1, mkdocs-material-9.8.2">
+      <meta name="generator" content="mkdocs-1.6.1, mkdocs-material-9.8.3">
     
     
       
@@ -57,7 +57,7 @@
     
       <link rel="stylesheet" href="../stylesheets/extra.css">
     
-    <script>__md_scope=new URL("..",location),__md_hash=e=>[...e].reduce(((e,_)=>(e<<5)-e+_.charCodeAt(0)),0),__md_get=(e,_=localStorage,t=__md_scope)=>JSON.parse(_.getItem(t.pathname+"."+e)),__md_set=(e,_,t=localStorage,a=__md_scope)=>{try{t.setItem(a.pathname+"."+e,JSON.stringify(_))}catch(e){}}</script>
+    <script>__md_scope=new URL("..",location),__md_hash=e=>[...e].reduce((e,_)=>(e<<5)-e+_.charCodeAt(0),0),__md_get=(e,_=localStorage,t=__md_scope)=>JSON.parse(_.getItem(t.pathname+"."+e)),__md_set=(e,_,t=localStorage,a=__md_scope)=>{try{t.setItem(a.pathname+"."+e,JSON.stringify(_))}catch(e){}}</script>
     
       
 
@@ -729,14 +729,14 @@
   
   
     <li class="md-nav__item">
-      <a href="01-3-docker-compose/" class="md-nav__link">
+      <a href="01-3-dockerfile-api/" class="md-nav__link">
         
   
   
   <span class="md-ellipsis">
     
   
-    Atelier 01, partie 3 : Docker Compose
+    Atelier 01, partie 3 : Lire le Dockerfile de l'API
   
 
     
@@ -757,14 +757,14 @@
   
   
     <li class="md-nav__item">
-      <a href="01-4-images-docker/" class="md-nav__link">
+      <a href="01-4-docker-compose/" class="md-nav__link">
         
   
   
   <span class="md-ellipsis">
     
   
-    Atelier 01, partie 4 : Dockerfile de l'API (facultative)
+    Atelier 01, partie 4 : Docker Compose
   
 
     
@@ -1269,7 +1269,7 @@
 <tr>
 <td style="text-align: center;"><strong>01</strong></td>
 <td style="text-align: left;">« Chez moi, ça marche »</td>
-<td style="text-align: left;">un poste identique pour tous avec <a href="01-1-vagrant/">Vagrant</a>, <a href="01-2-premiere-image/">une première image</a> avec Docker, puis l'application complète avec <a href="01-3-docker-compose/">Docker Compose</a></td>
+<td style="text-align: left;">un poste identique pour tous avec <a href="01-1-vagrant/">Vagrant</a>, <a href="01-2-premiere-image/">une première image</a> avec Docker, <a href="01-3-dockerfile-api/">le Dockerfile de l'API</a> à lire, puis l'application complète avec <a href="01-4-docker-compose/">Docker Compose</a></td>
 <td style="text-align: left;">qui reconstruit et teste les images, à chaque modification ?</td>
 </tr>
 <tr>
@@ -1323,7 +1323,7 @@
 </tbody>
 </table>
 <p>L'ordre suit la vie d'une application : le <strong>poste</strong> du développeur, l'<strong>usine</strong> qui fabrique la version, les <strong>serveurs</strong> qui l'accueillent, le <strong>déploiement</strong>, la <strong>surveillance</strong>, puis le <strong>travail en équipe</strong>.</p>
-<p><strong>Facultatifs :</strong> <a href="01-4-images-docker/">01, partie 4 : le vrai Dockerfile de l'API</a>, pour les groupes en avance .</p>
+<p><strong>Facultatifs :</strong> les exercices 2 à 4 de l'<a href="01-3-dockerfile-api/">Atelier 01, partie 3</a> (construire et publier l'image de l'API), s'il reste du temps.</p>
 <hr />
 <h2 id="les-objectifs-de-la-formation-atelier-par-atelier">Les objectifs de la formation, atelier par atelier<a class="headerlink" href="#les-objectifs-de-la-formation-atelier-par-atelier" title="Permanent link">&para;</a></h2>
 <table>
@@ -1395,7 +1395,7 @@
 <tr>
 <td style="text-align: left;"><strong>5 · Automatisation du provisioning</strong> : Ansible, Dockerfile (vu dès le chapitre 2)</td>
 <td style="text-align: center;">5</td>
-<td style="text-align: left;">Atelier 01 (parties 2 et 4), Atelier 04</td>
+<td style="text-align: left;">Atelier 01 (parties 2 et 3), Atelier 04</td>
 </tr>
 <tr>
 <td style="text-align: left;"><strong>6 · Automatisation des déploiements applicatifs</strong> : Ansible, Liquibase</td>

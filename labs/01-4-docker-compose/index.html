@@ -12,24 +12,24 @@
         <meta name="author" content="Rym Regaieg">
       
       
-        <link rel="canonical" href="https://rym28.github.io/Formation---DevOps---demarche-et-outils/labs/01-3-docker-compose/">
+        <link rel="canonical" href="https://rym28.github.io/Formation---DevOps---demarche-et-outils/labs/01-4-docker-compose/">
       
       
-        <link rel="prev" href="../01-2-premiere-image/">
+        <link rel="prev" href="../01-3-dockerfile-api/">
       
       
-        <link rel="next" href="../01-4-images-docker/">
+        <link rel="next" href="../02-0-git/">
       
       
         
       
       
       <link rel="icon" href="../../assets/images/favicon.png">
-      <meta name="generator" content="mkdocs-1.6.1, mkdocs-material-9.8.2">
+      <meta name="generator" content="mkdocs-1.6.1, mkdocs-material-9.8.3">
     
     
       
-        <title>Atelier 01, partie 3 : Docker Compose - DevOps : démarche et outils (MG708)</title>
+        <title>Atelier 01, partie 4 : Docker Compose - DevOps : démarche et outils (MG708)</title>
       
     
     
@@ -57,7 +57,7 @@
     
       <link rel="stylesheet" href="../../stylesheets/extra.css">
     
-    <script>__md_scope=new URL("../..",location),__md_hash=e=>[...e].reduce(((e,_)=>(e<<5)-e+_.charCodeAt(0)),0),__md_get=(e,_=localStorage,t=__md_scope)=>JSON.parse(_.getItem(t.pathname+"."+e)),__md_set=(e,_,t=localStorage,a=__md_scope)=>{try{t.setItem(a.pathname+"."+e,JSON.stringify(_))}catch(e){}}</script>
+    <script>__md_scope=new URL("../..",location),__md_hash=e=>[...e].reduce((e,_)=>(e<<5)-e+_.charCodeAt(0),0),__md_get=(e,_=localStorage,t=__md_scope)=>JSON.parse(_.getItem(t.pathname+"."+e)),__md_set=(e,_,t=localStorage,a=__md_scope)=>{try{t.setItem(a.pathname+"."+e,JSON.stringify(_))}catch(e){}}</script>
     
       
 
@@ -82,7 +82,7 @@
     <div data-md-component="skip">
       
         
-        <a href="#atelier-01-partie-3-tout-lenvironnement-avec-docker-compose" class="md-skip">
+        <a href="#atelier-01-partie-4-tout-lenvironnement-avec-docker-compose" class="md-skip">
           Aller au contenu
         </a>
       
@@ -118,7 +118,7 @@
         <div class="md-header__topic" data-md-component="header-topic">
           <span class="md-ellipsis">
             
-              Atelier 01, partie 3 : Docker Compose
+              Atelier 01, partie 4 : Docker Compose
             
           </span>
         </div>
@@ -728,6 +728,34 @@
                 
   
   
+  
+  
+    <li class="md-nav__item">
+      <a href="../01-3-dockerfile-api/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Atelier 01, partie 3 : Lire le Dockerfile de l'API
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
     
   
   
@@ -747,7 +775,7 @@
   <span class="md-ellipsis">
     
   
-    Atelier 01, partie 3 : Docker Compose
+    Atelier 01, partie 4 : Docker Compose
   
 
     
@@ -765,7 +793,7 @@
   <span class="md-ellipsis">
     
   
-    Atelier 01, partie 3 : Docker Compose
+    Atelier 01, partie 4 : Docker Compose
   
 
     
@@ -893,34 +921,6 @@
   
 </nav>
       
-    </li>
-  
-
-              
-            
-              
-                
-  
-  
-  
-  
-    <li class="md-nav__item">
-      <a href="../01-4-images-docker/" class="md-nav__link">
-        
-  
-  
-  <span class="md-ellipsis">
-    
-  
-    Atelier 01, partie 4 : Dockerfile de l'API (facultative)
-  
-
-    
-  </span>
-  
-  
-
-      </a>
     </li>
   
 
@@ -1436,7 +1436,7 @@
   
 
 
-<h1 id="atelier-01-partie-3-tout-lenvironnement-avec-docker-compose">Atelier 01, partie 3 : Tout l'environnement avec Docker Compose<a class="headerlink" href="#atelier-01-partie-3-tout-lenvironnement-avec-docker-compose" title="Permanent link">&para;</a></h1>
+<h1 id="atelier-01-partie-4-tout-lenvironnement-avec-docker-compose">Atelier 01, partie 4 : Tout l'environnement avec Docker Compose<a class="headerlink" href="#atelier-01-partie-4-tout-lenvironnement-avec-docker-compose" title="Permanent link">&para;</a></h1>
 <h3 id="objectifs-pedagogiques">Objectifs Pédagogiques :<a class="headerlink" href="#objectifs-pedagogiques" title="Permanent link">&para;</a></h3>
 <ul>
 <li><strong>Décrire</strong> une application complète (base, API, site) dans un seul fichier, <code>compose.yaml</code>.</li>
@@ -1449,7 +1449,7 @@
 <li><strong>Objectif de la formation :</strong> 6 · standardiser les livrables (chapitre 2, la virtualisation des environnements).</li>
 <li><strong>Environnement :</strong> celui de l'<a href="../00-preparer-environnement/">Atelier 00</a>. Docker est installé sur <code>bootstrap</code>.</li>
 <li><strong>Créé à l'Atelier 00 :</strong> votre jeton d'accès GitLab.</li>
-<li>Les mots image, conteneur et Dockerfile sont expliqués à la <a href="../01-2-premiere-image/">partie 2</a>.</li>
+<li>Les mots image, conteneur et Dockerfile sont expliqués aux <a href="../01-2-premiere-image/">parties 2</a> et <a href="../01-3-dockerfile-api/">partie 3</a>.</li>
 <li>Le libellé en gras au-dessus de chaque bloc indique le terminal et le <strong>dossier</strong> où vous placer.</li>
 </ul>
 </div>
@@ -1498,11 +1498,11 @@
 </span></code></pre></div>
 <p><strong>Terminal <code>bootstrap</code>, dossier <code>~</code></strong></p>
 <div class="language-bash highlight"><pre><span></span><code><span id="__span-2-1"><a id="__codelineno-2-1" name="__codelineno-2-1" href="#__codelineno-2-1"></a><span class="c1"># Prépare l'atelier et affiche l'adresse à ouvrir dans votre navigateur</span>
-</span><span id="__span-2-2"><a id="__codelineno-2-2" name="__codelineno-2-2" href="#__codelineno-2-2"></a>atelier<span class="w"> </span><span class="m">01</span>-3
+</span><span id="__span-2-2"><a id="__codelineno-2-2" name="__codelineno-2-2" href="#__codelineno-2-2"></a>atelier<span class="w"> </span><span class="m">01</span>-4
 </span><span id="__span-2-3"><a id="__codelineno-2-3" name="__codelineno-2-3" href="#__codelineno-2-3"></a><span class="c1"># Se connecte au registre d'images : votre identifiant GitLab, puis votre jeton</span>
 </span><span id="__span-2-4"><a id="__codelineno-2-4" name="__codelineno-2-4" href="#__codelineno-2-4"></a>docker<span class="w"> </span>login<span class="w"> </span><span class="nv">$REGISTRE</span>
 </span></code></pre></div>
-<p>Résultat attendu : <code>Login Succeeded</code>. <strong>Notez l'adresse</strong> affichée par <code>atelier 01-3</code> (<code>http://…:8080</code>) : elle sert dans tout l'atelier.</p>
+<p>Résultat attendu : <code>Login Succeeded</code>. <strong>Notez l'adresse</strong> affichée par <code>atelier 01-4</code> (<code>http://…:8080</code>) : elle sert dans tout l'atelier.</p>
 <hr />
 <h2 id="exercice-1-decrire-padel365-dans-un-fichier">Exercice 1 : Décrire Padel365 dans un fichier<a class="headerlink" href="#exercice-1-decrire-padel365-dans-un-fichier" title="Permanent link">&para;</a></h2>
 <div class="admonition abstract">
@@ -1513,7 +1513,7 @@
 </ul>
 </div>
 <p><strong>À faire :</strong> ouvrez <code>compose.yaml</code>. Lisez-le de haut en bas, puis remplacez les trois <code>???</code>.</p>
-<p><strong>Terminal <code>bootstrap</code>, dossier <code>~/atelier-01-3</code></strong></p>
+<p><strong>Terminal <code>bootstrap</code>, dossier <code>~/atelier-01-4</code></strong></p>
 <div class="language-bash highlight"><pre><span></span><code><span id="__span-3-1"><a id="__codelineno-3-1" name="__codelineno-3-1" href="#__codelineno-3-1"></a><span class="c1"># Remplacez les trois ??? (Ctrl+S pour enregistrer, Ctrl+Q pour quitter)</span>
 </span><span id="__span-3-2"><a id="__codelineno-3-2" name="__codelineno-3-2" href="#__codelineno-3-2"></a>micro<span class="w"> </span>compose.yaml
 </span></code></pre></div>
@@ -1578,7 +1578,7 @@
 <hr />
 <h2 id="exercice-2-tout-demarrer-en-une-commande">Exercice 2 : Tout démarrer en une commande<a class="headerlink" href="#exercice-2-tout-demarrer-en-une-commande" title="Permanent link">&para;</a></h2>
 <p><strong>À faire :</strong> démarrez l'application, puis rechargez la page dans votre navigateur.</p>
-<p><strong>Terminal <code>bootstrap</code>, dossier <code>~/atelier-01-3</code></strong></p>
+<p><strong>Terminal <code>bootstrap</code>, dossier <code>~/atelier-01-4</code></strong></p>
 <div class="language-bash highlight"><pre><span></span><code><span id="__span-4-1"><a id="__codelineno-4-1" name="__codelineno-4-1" href="#__codelineno-4-1"></a><span class="c1"># Télécharge les images, démarre les trois services et attend qu'ils soient prêts</span>
 </span><span id="__span-4-2"><a id="__codelineno-4-2" name="__codelineno-4-2" href="#__codelineno-4-2"></a>docker<span class="w"> </span>compose<span class="w"> </span>up<span class="w"> </span>-d<span class="w"> </span>--wait
 </span><span id="__span-4-3"><a id="__codelineno-4-3" name="__codelineno-4-3" href="#__codelineno-4-3"></a><span class="c1"># L'état des trois services</span>
@@ -1589,7 +1589,7 @@
 <details class="tip">
 <summary><strong>Indice : une erreur au démarrage</strong></summary>
 <ul>
-<li><strong><code>invalid</code>, <code>must be</code>…</strong> : un <code>???</code> reste dans le fichier, ou un espace a bougé. Rouvrez <code>compose.yaml</code> et comparez avec la réponse. Trop de changements ? <code>atelier 01-3</code> redonne un fichier neuf.</li>
+<li><strong><code>invalid</code>, <code>must be</code>…</strong> : un <code>???</code> reste dans le fichier, ou un espace a bougé. Rouvrez <code>compose.yaml</code> et comparez avec la réponse. Trop de changements ? <code>atelier 01-4</code> redonne un fichier neuf.</li>
 <li><strong><code>denied</code> ou <code>unauthorized</code></strong> : la connexion au registre a échoué. Relancez <code>docker login $REGISTRE</code>.</li>
 <li><strong><code>api</code> est <code>unhealthy</code></strong> : le nom de la base (②) est mal écrit. Corrigez, puis relancez <code>docker compose up -d --wait</code>.</li>
 <li><strong>La page ne s'ouvre pas</strong> : vérifiez l'adresse : <code>http://</code> et non <code>https://</code>, port <code>8080</code>.</li>
@@ -1604,7 +1604,7 @@
 </ul>
 </div>
 <p><strong>À faire :</strong> dans Padel365, ouvrez la page <strong>Joueurs</strong> et ajoutez un joueur à votre prénom. Puis supprimez et recréez toute l'application.</p>
-<p><strong>Terminal <code>bootstrap</code>, dossier <code>~/atelier-01-3</code></strong></p>
+<p><strong>Terminal <code>bootstrap</code>, dossier <code>~/atelier-01-4</code></strong></p>
 <div class="language-bash highlight"><pre><span></span><code><span id="__span-5-1"><a id="__codelineno-5-1" name="__codelineno-5-1" href="#__codelineno-5-1"></a><span class="c1"># Supprime les trois conteneurs</span>
 </span><span id="__span-5-2"><a id="__codelineno-5-2" name="__codelineno-5-2" href="#__codelineno-5-2"></a>docker<span class="w"> </span>compose<span class="w"> </span>down
 </span><span id="__span-5-3"><a id="__codelineno-5-3" name="__codelineno-5-3" href="#__codelineno-5-3"></a><span class="c1"># Recrée l'application</span>
@@ -1612,7 +1612,7 @@
 </span></code></pre></div>
 <p>Rechargez la page <strong>Joueurs</strong> : votre joueur est-il toujours là ?</p>
 <p><strong>À faire :</strong> recommencez, en supprimant <strong>aussi le volume</strong>.</p>
-<p><strong>Terminal <code>bootstrap</code>, dossier <code>~/atelier-01-3</code></strong></p>
+<p><strong>Terminal <code>bootstrap</code>, dossier <code>~/atelier-01-4</code></strong></p>
 <div class="language-bash highlight"><pre><span></span><code><span id="__span-6-1"><a id="__codelineno-6-1" name="__codelineno-6-1" href="#__codelineno-6-1"></a><span class="c1"># Supprime les conteneurs ET le volume (-v)</span>
 </span><span id="__span-6-2"><a id="__codelineno-6-2" name="__codelineno-6-2" href="#__codelineno-6-2"></a>docker<span class="w"> </span>compose<span class="w"> </span>down<span class="w"> </span>-v
 </span><span id="__span-6-3"><a id="__codelineno-6-3" name="__codelineno-6-3" href="#__codelineno-6-3"></a><span class="c1"># Recrée l'application</span>
@@ -1629,7 +1629,7 @@
 <hr />
 <h2 id="exercice-4-une-panne">Exercice 4 : Une panne<a class="headerlink" href="#exercice-4-une-panne" title="Permanent link">&para;</a></h2>
 <p><strong>À faire :</strong> arrêtez la base, rechargez la page, puis remettez-la en marche.</p>
-<p><strong>Terminal <code>bootstrap</code>, dossier <code>~/atelier-01-3</code></strong></p>
+<p><strong>Terminal <code>bootstrap</code>, dossier <code>~/atelier-01-4</code></strong></p>
 <div class="language-bash highlight"><pre><span></span><code><span id="__span-7-1"><a id="__codelineno-7-1" name="__codelineno-7-1" href="#__codelineno-7-1"></a><span class="c1"># Arrête la base de données</span>
 </span><span id="__span-7-2"><a id="__codelineno-7-2" name="__codelineno-7-2" href="#__codelineno-7-2"></a>docker<span class="w"> </span>compose<span class="w"> </span>stop<span class="w"> </span>db
 </span><span id="__span-7-3"><a id="__codelineno-7-3" name="__codelineno-7-3" href="#__codelineno-7-3"></a><span class="c1"># Les services encore en marche</span>
@@ -1686,7 +1686,7 @@
 <li>Les données durables vont dans un <strong>volume</strong>.</li>
 <li>Compose pilote <strong>une seule machine</strong> : parfait pour un poste ou une petite recette.</li>
 </ul>
-<p>À la partie 2, vous avez fabriqué votre image à la main, puis vous avez lu en cours le Dockerfile de l'API. Les images <code>api:1.4.0</code> et <code>web:1.4.0</code>, elles, sont fabriquées par une <strong>usine logicielle</strong>, qui les teste à chaque modification du code. C'est l'Atelier 02.</p>
+<p>À la partie 2, vous avez fabriqué votre image à la main ; à la partie 3, vous avez lu le Dockerfile de l'API. Les images <code>api:1.4.0</code> et <code>web:1.4.0</code>, elles, sont fabriquées par une <strong>usine logicielle</strong>, qui les teste à chaque modification du code. C'est l'Atelier 02.</p>
 <hr />
 <h2 id="criteres-de-validation-checklist">Critères de Validation (Checklist)<a class="headerlink" href="#criteres-de-validation-checklist" title="Permanent link">&para;</a></h2>
 <ul class="task-list">
@@ -1695,7 +1695,7 @@
 <li class="task-list-item"><label class="task-list-control"><input type="checkbox" disabled/><span class="task-list-indicator"></span></label> Vous savez expliquer la différence entre un conteneur et un volume.</li>
 </ul>
 <hr />
-<p>👉 Rendez-vous à l'<a href="../02-usine-logicielle-ci/">Atelier 02 : L'usine logicielle teste, construit et analyse</a>. Groupe en avance : <a href="../01-4-images-docker/">partie 4 (facultative), le vrai Dockerfile de l'API</a>.</p>
+<p>👉 Rendez-vous à l'<a href="../02-usine-logicielle-ci/">Atelier 02 : L'usine logicielle teste, construit et analyse</a>.</p>
 
 
 
