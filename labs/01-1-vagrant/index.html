@@ -25,7 +25,7 @@
       
       
       <link rel="icon" href="../../assets/images/favicon.png">
-      <meta name="generator" content="mkdocs-1.6.1, mkdocs-material-9.8.3">
+      <meta name="generator" content="mkdocs-1.6.1, mkdocs-material-9.8.2">
     
     
       
@@ -57,7 +57,7 @@
     
       <link rel="stylesheet" href="../../stylesheets/extra.css">
     
-    <script>__md_scope=new URL("../..",location),__md_hash=e=>[...e].reduce((e,_)=>(e<<5)-e+_.charCodeAt(0),0),__md_get=(e,_=localStorage,t=__md_scope)=>JSON.parse(_.getItem(t.pathname+"."+e)),__md_set=(e,_,t=localStorage,a=__md_scope)=>{try{t.setItem(a.pathname+"."+e,JSON.stringify(_))}catch(e){}}</script>
+    <script>__md_scope=new URL("../..",location),__md_hash=e=>[...e].reduce(((e,_)=>(e<<5)-e+_.charCodeAt(0)),0),__md_get=(e,_=localStorage,t=__md_scope)=>JSON.parse(_.getItem(t.pathname+"."+e)),__md_set=(e,_,t=localStorage,a=__md_scope)=>{try{t.setItem(a.pathname+"."+e,JSON.stringify(_))}catch(e){}}</script>
     
       
 
@@ -780,10 +780,10 @@
       <ul class="md-nav__list">
         
           <li class="md-nav__item">
-  <a href="#etape-1-lire-et-completer" class="md-nav__link">
+  <a href="#etape-1-lire-le-script-dinstallation-soclesh" class="md-nav__link">
     <span class="md-ellipsis">
       
-        Étape 1 : Lire et compléter
+        Étape 1 : Lire le script d'installation, socle.sh
       
     </span>
   </a>
@@ -791,10 +791,21 @@
 </li>
         
           <li class="md-nav__item">
-  <a href="#etape-2-creer-la-machine-et-y-entrer" class="md-nav__link">
+  <a href="#etape-2-completer-le-vagrantfile" class="md-nav__link">
     <span class="md-ellipsis">
       
-        Étape 2 : Créer la machine et y entrer
+        Étape 2 : Compléter le Vagrantfile
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#etape-3-creer-la-machine-et-y-entrer" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Étape 3 : Créer la machine et y entrer
       
     </span>
   </a>
@@ -807,15 +818,15 @@
 </li>
       
         <li class="md-nav__item">
-  <a href="#exercice-2-jetable-et-reproductible" class="md-nav__link">
+  <a href="#exercice-2-jeter-la-machine-puis-la-refaire-a-lidentique" class="md-nav__link">
     <span class="md-ellipsis">
       
-        Exercice 2 : Jetable et reproductible
+        Exercice 2 : Jeter la machine, puis la refaire à l'identique
       
     </span>
   </a>
   
-    <nav class="md-nav" aria-label="Exercice 2 : Jetable et reproductible">
+    <nav class="md-nav" aria-label="Exercice 2 : Jeter la machine, puis la refaire à l&#39;identique">
       <ul class="md-nav__list">
         
           <li class="md-nav__item">
@@ -1408,10 +1419,10 @@
       <ul class="md-nav__list">
         
           <li class="md-nav__item">
-  <a href="#etape-1-lire-et-completer" class="md-nav__link">
+  <a href="#etape-1-lire-le-script-dinstallation-soclesh" class="md-nav__link">
     <span class="md-ellipsis">
       
-        Étape 1 : Lire et compléter
+        Étape 1 : Lire le script d'installation, socle.sh
       
     </span>
   </a>
@@ -1419,10 +1430,21 @@
 </li>
         
           <li class="md-nav__item">
-  <a href="#etape-2-creer-la-machine-et-y-entrer" class="md-nav__link">
+  <a href="#etape-2-completer-le-vagrantfile" class="md-nav__link">
     <span class="md-ellipsis">
       
-        Étape 2 : Créer la machine et y entrer
+        Étape 2 : Compléter le Vagrantfile
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#etape-3-creer-la-machine-et-y-entrer" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Étape 3 : Créer la machine et y entrer
       
     </span>
   </a>
@@ -1435,15 +1457,15 @@
 </li>
       
         <li class="md-nav__item">
-  <a href="#exercice-2-jetable-et-reproductible" class="md-nav__link">
+  <a href="#exercice-2-jeter-la-machine-puis-la-refaire-a-lidentique" class="md-nav__link">
     <span class="md-ellipsis">
       
-        Exercice 2 : Jetable et reproductible
+        Exercice 2 : Jeter la machine, puis la refaire à l'identique
       
     </span>
   </a>
   
-    <nav class="md-nav" aria-label="Exercice 2 : Jetable et reproductible">
+    <nav class="md-nav" aria-label="Exercice 2 : Jeter la machine, puis la refaire à l&#39;identique">
       <ul class="md-nav__list">
         
           <li class="md-nav__item">
@@ -1573,54 +1595,119 @@
 <div class="admonition abstract">
 <p class="admonition-title"><strong>Ce que vous allez comprendre</strong></p>
 <ul>
-<li>Un <code>Vagrantfile</code> répond à trois questions : <strong>quelle</strong> machine de base, <strong>quel</strong> fournisseur, <strong>quelle</strong> configuration.</li>
+<li>Un <code>Vagrantfile</code> répond à trois questions : <strong>quelle</strong> machine de base, <strong>quelle</strong> configuration (le script <code>socle.sh</code>), <strong>quel</strong> nom.</li>
 <li>La configuration (<em>provisioning</em>) se joue une fois, à la création.</li>
 </ul>
 </div>
-<h3 id="etape-1-lire-et-completer">Étape 1 : Lire et compléter<a class="headerlink" href="#etape-1-lire-et-completer" title="Permanent link">&para;</a></h3>
-<p><strong>À faire :</strong> lisez le script de configuration, puis ouvrez le <code>Vagrantfile</code> et remplacez le <code>???</code> numéroté ①.</p>
+<h3 id="etape-1-lire-le-script-dinstallation-soclesh">Étape 1 : Lire le script d'installation, socle.sh<a class="headerlink" href="#etape-1-lire-le-script-dinstallation-soclesh" title="Permanent link">&para;</a></h3>
+<p>Une machine neuve est vide : ni Git, ni outil pour parler à la base de données. Plutôt que d'installer ces outils à la main sur chaque poste, l'équipe les a écrits dans un petit script, <code>socle.sh</code>. Vagrant le jouera <strong>une fois</strong>, à la création de la machine.</p>
+<p>On le lit <strong>avant</strong> le <code>Vagrantfile</code>, parce que le <code>Vagrantfile</code> ne fait que l'appeler : il faut savoir ce qu'il fait, et comment il s'appelle.</p>
 <p><strong>Terminal <code>bootstrap</code>, dossier <code>~/atelier-01-1</code></strong></p>
-<div class="language-bash highlight"><pre><span></span><code><span id="__span-3-1"><a id="__codelineno-3-1" name="__codelineno-3-1" href="#__codelineno-3-1"></a><span class="c1"># Ce que la machine recevra à sa création</span>
+<div class="language-bash highlight"><pre><span></span><code><span id="__span-3-1"><a id="__codelineno-3-1" name="__codelineno-3-1" href="#__codelineno-3-1"></a><span class="c1"># Affiche le script que la machine jouera à sa création</span>
 </span><span id="__span-3-2"><a id="__codelineno-3-2" name="__codelineno-3-2" href="#__codelineno-3-2"></a>cat<span class="w"> </span>socle.sh
-</span><span id="__span-3-3"><a id="__codelineno-3-3" name="__codelineno-3-3" href="#__codelineno-3-3"></a><span class="c1"># Remplacez ??? (Ctrl+S pour enregistrer, Ctrl+Q pour quitter)</span>
-</span><span id="__span-3-4"><a id="__codelineno-3-4" name="__codelineno-3-4" href="#__codelineno-3-4"></a>micro<span class="w"> </span>Vagrantfile
 </span></code></pre></div>
-<details class="success">
-<summary><strong>Réponse : ①</strong></summary>
-<p><code>config.vm.provision "shell", path: "socle.sh"</code></p>
-</details>
-<h3 id="etape-2-creer-la-machine-et-y-entrer">Étape 2 : Créer la machine et y entrer<a class="headerlink" href="#etape-2-creer-la-machine-et-y-entrer" title="Permanent link">&para;</a></h3>
-<p><strong>À faire :</strong> créez la machine. <code>time</code> affiche la durée à la fin.</p>
+<table>
+<thead>
+<tr>
+<th style="text-align: left;">Ligne de <code>socle.sh</code></th>
+<th style="text-align: left;">En gros</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td style="text-align: left;"><code>#!/bin/bash</code></td>
+<td style="text-align: left;">c'est un script, lu par le terminal Linux</td>
+</tr>
+<tr>
+<td style="text-align: left;"><code>set -e</code></td>
+<td style="text-align: left;">s'arrêter à la première erreur</td>
+</tr>
+<tr>
+<td style="text-align: left;"><code>apt-get update</code>, puis <code>apt-get install … git postgresql-client</code></td>
+<td style="text-align: left;">installer Git et le client PostgreSQL, les mêmes pour toute l'équipe</td>
+</tr>
+<tr>
+<td style="text-align: left;"><code>echo "Socle prêt : …"</code></td>
+<td style="text-align: left;">afficher les versions installées, pour vérifier</td>
+</tr>
+</tbody>
+</table>
+<p>Pas besoin de savoir écrire ce script : retenez <strong>son nom</strong> et <strong>ce qu'il installe</strong>.</p>
+<h3 id="etape-2-completer-le-vagrantfile">Étape 2 : Compléter le Vagrantfile<a class="headerlink" href="#etape-2-completer-le-vagrantfile" title="Permanent link">&para;</a></h3>
+<p><strong>À faire :</strong> ouvrez le <code>Vagrantfile</code> et remplacez les trois <code>???</code> numérotés ①, ② et ③.</p>
 <p><strong>Terminal <code>bootstrap</code>, dossier <code>~/atelier-01-1</code></strong></p>
-<div class="language-bash highlight"><pre><span></span><code><span id="__span-4-1"><a id="__codelineno-4-1" name="__codelineno-4-1" href="#__codelineno-4-1"></a><span class="c1"># Démarre une machine, puis joue socle.sh</span>
-</span><span id="__span-4-2"><a id="__codelineno-4-2" name="__codelineno-4-2" href="#__codelineno-4-2"></a><span class="nb">time</span><span class="w"> </span>vagrant<span class="w"> </span>up
+<div class="language-bash highlight"><pre><span></span><code><span id="__span-4-1"><a id="__codelineno-4-1" name="__codelineno-4-1" href="#__codelineno-4-1"></a><span class="c1"># Remplacez les ??? (Ctrl+S pour enregistrer, Ctrl+Q pour quitter)</span>
+</span><span id="__span-4-2"><a id="__codelineno-4-2" name="__codelineno-4-2" href="#__codelineno-4-2"></a>micro<span class="w"> </span>Vagrantfile
 </span></code></pre></div>
-<p>Résultat attendu : <code>Socle prêt : git version …, psql (PostgreSQL) 16…</code>, puis la durée sur la ligne <code>real</code>.</p>
+<table>
+<thead>
+<tr>
+<th style="text-align: left;">À compléter</th>
+<th style="text-align: left;">Ce qu'on attend</th>
+<th style="text-align: left;">Où trouver la réponse</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td style="text-align: left;">① <code>path: "???"</code></td>
+<td style="text-align: left;">le nom du script à jouer à la création</td>
+<td style="text-align: left;">l'étape 1</td>
+</tr>
+<tr>
+<td style="text-align: left;">② <code>define "???"</code></td>
+<td style="text-align: left;">le nom de la machine, pour Vagrant</td>
+<td style="text-align: left;">le schéma du contexte : la machine s'appelle « dev »</td>
+</tr>
+<tr>
+<td style="text-align: left;">③ <code>hostname = "???"</code></td>
+<td style="text-align: left;">le nom de la machine, vu de l'intérieur</td>
+<td style="text-align: left;">le même nom, pour s'y retrouver</td>
+</tr>
+</tbody>
+</table>
+<details class="success">
+<summary><strong>Réponse : ①, ② et ③</strong></summary>
+<div class="language-ruby highlight"><pre><span></span><code><span id="__span-5-1"><a id="__codelineno-5-1" name="__codelineno-5-1" href="#__codelineno-5-1"></a><span class="w">  </span><span class="n">config</span><span class="o">.</span><span class="n">vm</span><span class="o">.</span><span class="n">provision</span><span class="w"> </span><span class="s2">"shell"</span><span class="p">,</span><span class="w"> </span><span class="ss">path</span><span class="p">:</span><span class="w"> </span><span class="s2">"socle.sh"</span>
+</span><span id="__span-5-2"><a id="__codelineno-5-2" name="__codelineno-5-2" href="#__codelineno-5-2"></a>
+</span><span id="__span-5-3"><a id="__codelineno-5-3" name="__codelineno-5-3" href="#__codelineno-5-3"></a><span class="w">  </span><span class="n">config</span><span class="o">.</span><span class="n">vm</span><span class="o">.</span><span class="n">define</span><span class="w"> </span><span class="s2">"dev"</span><span class="w"> </span><span class="k">do</span><span class="w"> </span><span class="o">|</span><span class="n">dev</span><span class="o">|</span>
+</span><span id="__span-5-4"><a id="__codelineno-5-4" name="__codelineno-5-4" href="#__codelineno-5-4"></a><span class="w">    </span><span class="n">dev</span><span class="o">.</span><span class="n">vm</span><span class="o">.</span><span class="n">hostname</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="s2">"dev"</span>
+</span><span id="__span-5-5"><a id="__codelineno-5-5" name="__codelineno-5-5" href="#__codelineno-5-5"></a><span class="w">  </span><span class="k">end</span>
+</span></code></pre></div>
+</details>
+<h3 id="etape-3-creer-la-machine-et-y-entrer">Étape 3 : Créer la machine et y entrer<a class="headerlink" href="#etape-3-creer-la-machine-et-y-entrer" title="Permanent link">&para;</a></h3>
+<p><strong>À faire :</strong> créez la machine.</p>
+<p><strong>Terminal <code>bootstrap</code>, dossier <code>~/atelier-01-1</code></strong></p>
+<div class="language-bash highlight"><pre><span></span><code><span id="__span-6-1"><a id="__codelineno-6-1" name="__codelineno-6-1" href="#__codelineno-6-1"></a><span class="c1"># time, placé devant une commande, chronomètre cette commande</span>
+</span><span id="__span-6-2"><a id="__codelineno-6-2" name="__codelineno-6-2" href="#__codelineno-6-2"></a><span class="c1"># vagrant up crée la machine dev, puis joue socle.sh</span>
+</span><span id="__span-6-3"><a id="__codelineno-6-3" name="__codelineno-6-3" href="#__codelineno-6-3"></a><span class="nb">time</span><span class="w"> </span>vagrant<span class="w"> </span>up
+</span></code></pre></div>
+<p>Résultat attendu : <code>Socle prêt : git version …, psql (PostgreSQL) 16…</code>. Puis <code>time</code> affiche trois durées : lisez la ligne <code>real</code>, le temps réellement écoulé. Notez-le : vous le comparerez aux deux jours de Léa, et à la recréation de l'exercice 2.</p>
 <p><strong>À faire :</strong> entrez dans la machine, créez un fichier dans le dossier partagé, puis ressortez.</p>
 <p><strong>Terminal <code>bootstrap</code>, dossier <code>~/atelier-01-1</code></strong></p>
-<div class="language-bash highlight"><pre><span></span><code><span id="__span-5-1"><a id="__codelineno-5-1" name="__codelineno-5-1" href="#__codelineno-5-1"></a><span class="c1"># Ouvre un terminal dans la machine de développement</span>
-</span><span id="__span-5-2"><a id="__codelineno-5-2" name="__codelineno-5-2" href="#__codelineno-5-2"></a>vagrant<span class="w"> </span>ssh
+<div class="language-bash highlight"><pre><span></span><code><span id="__span-7-1"><a id="__codelineno-7-1" name="__codelineno-7-1" href="#__codelineno-7-1"></a><span class="c1"># Ouvre un terminal dans la machine de développement</span>
+</span><span id="__span-7-2"><a id="__codelineno-7-2" name="__codelineno-7-2" href="#__codelineno-7-2"></a>vagrant<span class="w"> </span>ssh
 </span></code></pre></div>
 <p><strong>Machine <code>dev</code></strong> (l'invite affiche <code>vagrant@dev</code>)</p>
-<div class="language-bash highlight"><pre><span></span><code><span id="__span-6-1"><a id="__codelineno-6-1" name="__codelineno-6-1" href="#__codelineno-6-1"></a><span class="c1"># Le dossier du projet, partagé avec bootstrap</span>
-</span><span id="__span-6-2"><a id="__codelineno-6-2" name="__codelineno-6-2" href="#__codelineno-6-2"></a>ls<span class="w"> </span>/vagrant
-</span><span id="__span-6-3"><a id="__codelineno-6-3" name="__codelineno-6-3" href="#__codelineno-6-3"></a><span class="c1"># Écrit un fichier dans le projet, et un autre dans la machine</span>
-</span><span id="__span-6-4"><a id="__codelineno-6-4" name="__codelineno-6-4" href="#__codelineno-6-4"></a><span class="nb">echo</span><span class="w"> </span><span class="s2">"note de Léa"</span><span class="w"> </span>&gt;<span class="w"> </span>/vagrant/projet.txt
-</span><span id="__span-6-5"><a id="__codelineno-6-5" name="__codelineno-6-5" href="#__codelineno-6-5"></a><span class="nb">echo</span><span class="w"> </span><span class="s2">"brouillon"</span><span class="w"> </span>&gt;<span class="w"> </span>~/brouillon.txt
-</span><span id="__span-6-6"><a id="__codelineno-6-6" name="__codelineno-6-6" href="#__codelineno-6-6"></a><span class="c1"># Retour sur bootstrap</span>
-</span><span id="__span-6-7"><a id="__codelineno-6-7" name="__codelineno-6-7" href="#__codelineno-6-7"></a><span class="nb">exit</span>
+<div class="language-bash highlight"><pre><span></span><code><span id="__span-8-1"><a id="__codelineno-8-1" name="__codelineno-8-1" href="#__codelineno-8-1"></a><span class="c1"># Le dossier du projet, partagé avec bootstrap</span>
+</span><span id="__span-8-2"><a id="__codelineno-8-2" name="__codelineno-8-2" href="#__codelineno-8-2"></a>ls<span class="w"> </span>/vagrant
+</span><span id="__span-8-3"><a id="__codelineno-8-3" name="__codelineno-8-3" href="#__codelineno-8-3"></a><span class="c1"># Écrit un fichier dans le projet, et un autre dans la machine</span>
+</span><span id="__span-8-4"><a id="__codelineno-8-4" name="__codelineno-8-4" href="#__codelineno-8-4"></a><span class="nb">echo</span><span class="w"> </span><span class="s2">"note de Léa"</span><span class="w"> </span>&gt;<span class="w"> </span>/vagrant/projet.txt
+</span><span id="__span-8-5"><a id="__codelineno-8-5" name="__codelineno-8-5" href="#__codelineno-8-5"></a><span class="nb">echo</span><span class="w"> </span><span class="s2">"brouillon"</span><span class="w"> </span>&gt;<span class="w"> </span>~/brouillon.txt
+</span><span id="__span-8-6"><a id="__codelineno-8-6" name="__codelineno-8-6" href="#__codelineno-8-6"></a><span class="c1"># Retour sur bootstrap</span>
+</span><span id="__span-8-7"><a id="__codelineno-8-7" name="__codelineno-8-7" href="#__codelineno-8-7"></a><span class="nb">exit</span>
 </span></code></pre></div>
 <details class="tip">
 <summary><strong>Indice : <code>vagrant up</code> échoue</strong></summary>
 <ul>
 <li><strong><code>padel365/poste</code> … pull access denied</strong> : la machine de base manque ; relancez <code>atelier 01-1</code>, puis complétez de nouveau le <code>???</code>.</li>
-<li><strong><code>path</code> … does not exist</strong> : le <code>???</code> est mal remplacé ; le nom exact est <code>socle.sh</code>.</li>
+<li><strong><code>path</code> … does not exist</strong> : le <code>???</code> ① est mal remplacé ; le nom exact est <code>socle.sh</code>.</li>
+<li><strong>L'invite n'affiche pas <code>vagrant@dev</code></strong> : vérifiez ② et ③, écrits <code>dev</code>, en minuscules ; puis <code>vagrant destroy -f</code> et <code>vagrant up</code>.</li>
 <li><strong>Une erreur de téléchargement</strong> : relancez <code>vagrant up --provision</code>, il reprend où il s'est arrêté.</li>
 <li><strong>Machine dans un état bizarre</strong> : <code>vagrant destroy -f</code>, puis <code>vagrant up</code>.</li>
 </ul>
 </details>
 <hr />
-<h2 id="exercice-2-jetable-et-reproductible">Exercice 2 : Jetable et reproductible<a class="headerlink" href="#exercice-2-jetable-et-reproductible" title="Permanent link">&para;</a></h2>
+<h2 id="exercice-2-jeter-la-machine-puis-la-refaire-a-lidentique">Exercice 2 : Jeter la machine, puis la refaire à l'identique<a class="headerlink" href="#exercice-2-jeter-la-machine-puis-la-refaire-a-lidentique" title="Permanent link">&para;</a></h2>
 <div class="admonition abstract">
 <p class="admonition-title"><strong>Ce que vous allez comprendre</strong></p>
 <ul>
@@ -1631,12 +1718,12 @@
 <h3 id="etape-1-detruire-recreer">Étape 1 : Détruire, recréer<a class="headerlink" href="#etape-1-detruire-recreer" title="Permanent link">&para;</a></h3>
 <p><strong>À faire :</strong> détruisez la machine, recréez-la, puis cherchez vos deux fichiers.</p>
 <p><strong>Terminal <code>bootstrap</code>, dossier <code>~/atelier-01-1</code></strong></p>
-<div class="language-bash highlight"><pre><span></span><code><span id="__span-7-1"><a id="__codelineno-7-1" name="__codelineno-7-1" href="#__codelineno-7-1"></a><span class="c1"># Supprime la machine et tout ce qu'elle contient (-f : sans confirmation)</span>
-</span><span id="__span-7-2"><a id="__codelineno-7-2" name="__codelineno-7-2" href="#__codelineno-7-2"></a>vagrant<span class="w"> </span>destroy<span class="w"> </span>-f
-</span><span id="__span-7-3"><a id="__codelineno-7-3" name="__codelineno-7-3" href="#__codelineno-7-3"></a><span class="c1"># La recrée à l'identique</span>
-</span><span id="__span-7-4"><a id="__codelineno-7-4" name="__codelineno-7-4" href="#__codelineno-7-4"></a><span class="nb">time</span><span class="w"> </span>vagrant<span class="w"> </span>up
-</span><span id="__span-7-5"><a id="__codelineno-7-5" name="__codelineno-7-5" href="#__codelineno-7-5"></a><span class="c1"># Cherche les deux fichiers dans la nouvelle machine</span>
-</span><span id="__span-7-6"><a id="__codelineno-7-6" name="__codelineno-7-6" href="#__codelineno-7-6"></a>vagrant<span class="w"> </span>ssh<span class="w"> </span>-c<span class="w"> </span><span class="s2">"ls /vagrant ~"</span>
+<div class="language-bash highlight"><pre><span></span><code><span id="__span-9-1"><a id="__codelineno-9-1" name="__codelineno-9-1" href="#__codelineno-9-1"></a><span class="c1"># Supprime la machine et tout ce qu'elle contient (-f : sans confirmation)</span>
+</span><span id="__span-9-2"><a id="__codelineno-9-2" name="__codelineno-9-2" href="#__codelineno-9-2"></a>vagrant<span class="w"> </span>destroy<span class="w"> </span>-f
+</span><span id="__span-9-3"><a id="__codelineno-9-3" name="__codelineno-9-3" href="#__codelineno-9-3"></a><span class="c1"># La recrée à l'identique</span>
+</span><span id="__span-9-4"><a id="__codelineno-9-4" name="__codelineno-9-4" href="#__codelineno-9-4"></a><span class="nb">time</span><span class="w"> </span>vagrant<span class="w"> </span>up
+</span><span id="__span-9-5"><a id="__codelineno-9-5" name="__codelineno-9-5" href="#__codelineno-9-5"></a><span class="c1"># Cherche les deux fichiers dans la nouvelle machine</span>
+</span><span id="__span-9-6"><a id="__codelineno-9-6" name="__codelineno-9-6" href="#__codelineno-9-6"></a>vagrant<span class="w"> </span>ssh<span class="w"> </span>-c<span class="w"> </span><span class="s2">"ls /vagrant ~"</span>
 </span></code></pre></div>
 <div class="admonition question">
 <p class="admonition-title"><strong>À vous de répondre</strong></p>
@@ -1647,27 +1734,27 @@
 </div>
 <h3 id="etape-2-une-deuxieme-machine">Étape 2 : Une deuxième machine<a class="headerlink" href="#etape-2-une-deuxieme-machine" title="Permanent link">&para;</a></h3>
 <p>Hugo veut essayer une nouvelle version d'un outil <strong>sans risquer</strong> sa machine de travail.</p>
-<p><strong>À faire :</strong> dans le <code>Vagrantfile</code>, à la place du commentaire ②, ajoutez une machine <code>essai</code> sur le modèle de <code>dev</code>, puis créez-la.</p>
+<p><strong>À faire :</strong> dans le <code>Vagrantfile</code>, à la place du commentaire ④, ajoutez une machine <code>essai</code> sur le modèle de <code>dev</code>, puis créez-la.</p>
 <p><strong>Terminal <code>bootstrap</code>, dossier <code>~/atelier-01-1</code></strong></p>
-<div class="language-bash highlight"><pre><span></span><code><span id="__span-8-1"><a id="__codelineno-8-1" name="__codelineno-8-1" href="#__codelineno-8-1"></a><span class="c1"># Ajoutez le bloc de la machine « essai »</span>
-</span><span id="__span-8-2"><a id="__codelineno-8-2" name="__codelineno-8-2" href="#__codelineno-8-2"></a>micro<span class="w"> </span>Vagrantfile
-</span><span id="__span-8-3"><a id="__codelineno-8-3" name="__codelineno-8-3" href="#__codelineno-8-3"></a><span class="c1"># Crée seulement ce qui manque</span>
-</span><span id="__span-8-4"><a id="__codelineno-8-4" name="__codelineno-8-4" href="#__codelineno-8-4"></a>vagrant<span class="w"> </span>up
-</span><span id="__span-8-5"><a id="__codelineno-8-5" name="__codelineno-8-5" href="#__codelineno-8-5"></a><span class="c1"># L'état de chaque machine</span>
-</span><span id="__span-8-6"><a id="__codelineno-8-6" name="__codelineno-8-6" href="#__codelineno-8-6"></a>vagrant<span class="w"> </span>status
+<div class="language-bash highlight"><pre><span></span><code><span id="__span-10-1"><a id="__codelineno-10-1" name="__codelineno-10-1" href="#__codelineno-10-1"></a><span class="c1"># Ajoutez le bloc de la machine « essai »</span>
+</span><span id="__span-10-2"><a id="__codelineno-10-2" name="__codelineno-10-2" href="#__codelineno-10-2"></a>micro<span class="w"> </span>Vagrantfile
+</span><span id="__span-10-3"><a id="__codelineno-10-3" name="__codelineno-10-3" href="#__codelineno-10-3"></a><span class="c1"># Crée seulement ce qui manque</span>
+</span><span id="__span-10-4"><a id="__codelineno-10-4" name="__codelineno-10-4" href="#__codelineno-10-4"></a>vagrant<span class="w"> </span>up
+</span><span id="__span-10-5"><a id="__codelineno-10-5" name="__codelineno-10-5" href="#__codelineno-10-5"></a><span class="c1"># L'état de chaque machine</span>
+</span><span id="__span-10-6"><a id="__codelineno-10-6" name="__codelineno-10-6" href="#__codelineno-10-6"></a>vagrant<span class="w"> </span>status
 </span></code></pre></div>
 <details class="success">
-<summary><strong>Réponse : ②</strong></summary>
-<div class="language-ruby highlight"><pre><span></span><code><span id="__span-9-1"><a id="__codelineno-9-1" name="__codelineno-9-1" href="#__codelineno-9-1"></a><span class="w">  </span><span class="n">config</span><span class="o">.</span><span class="n">vm</span><span class="o">.</span><span class="n">define</span><span class="w"> </span><span class="s2">"essai"</span><span class="w"> </span><span class="k">do</span><span class="w"> </span><span class="o">|</span><span class="n">essai</span><span class="o">|</span>
-</span><span id="__span-9-2"><a id="__codelineno-9-2" name="__codelineno-9-2" href="#__codelineno-9-2"></a><span class="w">    </span><span class="n">essai</span><span class="o">.</span><span class="n">vm</span><span class="o">.</span><span class="n">hostname</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="s2">"essai"</span>
-</span><span id="__span-9-3"><a id="__codelineno-9-3" name="__codelineno-9-3" href="#__codelineno-9-3"></a><span class="w">  </span><span class="k">end</span>
+<summary><strong>Réponse : ④</strong></summary>
+<div class="language-ruby highlight"><pre><span></span><code><span id="__span-11-1"><a id="__codelineno-11-1" name="__codelineno-11-1" href="#__codelineno-11-1"></a><span class="w">  </span><span class="n">config</span><span class="o">.</span><span class="n">vm</span><span class="o">.</span><span class="n">define</span><span class="w"> </span><span class="s2">"essai"</span><span class="w"> </span><span class="k">do</span><span class="w"> </span><span class="o">|</span><span class="n">essai</span><span class="o">|</span>
+</span><span id="__span-11-2"><a id="__codelineno-11-2" name="__codelineno-11-2" href="#__codelineno-11-2"></a><span class="w">    </span><span class="n">essai</span><span class="o">.</span><span class="n">vm</span><span class="o">.</span><span class="n">hostname</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="s2">"essai"</span>
+</span><span id="__span-11-3"><a id="__codelineno-11-3" name="__codelineno-11-3" href="#__codelineno-11-3"></a><span class="w">  </span><span class="k">end</span>
 </span></code></pre></div>
 </details>
 <p>Résultat attendu : <code>dev</code> et <code>essai</code> à l'état <code>running</code>.</p>
 <p><strong>À faire :</strong> supprimez les deux machines.</p>
 <p><strong>Terminal <code>bootstrap</code>, dossier <code>~/atelier-01-1</code></strong></p>
-<div class="language-bash highlight"><pre><span></span><code><span id="__span-10-1"><a id="__codelineno-10-1" name="__codelineno-10-1" href="#__codelineno-10-1"></a><span class="c1"># Supprime les deux machines</span>
-</span><span id="__span-10-2"><a id="__codelineno-10-2" name="__codelineno-10-2" href="#__codelineno-10-2"></a>vagrant<span class="w"> </span>destroy<span class="w"> </span>-f
+<div class="language-bash highlight"><pre><span></span><code><span id="__span-12-1"><a id="__codelineno-12-1" name="__codelineno-12-1" href="#__codelineno-12-1"></a><span class="c1"># Supprime les deux machines</span>
+</span><span id="__span-12-2"><a id="__codelineno-12-2" name="__codelineno-12-2" href="#__codelineno-12-2"></a>vagrant<span class="w"> </span>destroy<span class="w"> </span>-f
 </span></code></pre></div>
 <hr />
 <h2 id="exercice-3-quand-utiliser-quoi">Exercice 3 : Quand utiliser quoi ?<a class="headerlink" href="#exercice-3-quand-utiliser-quoi" title="Permanent link">&para;</a></h2>

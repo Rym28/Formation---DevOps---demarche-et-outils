@@ -25,7 +25,7 @@
       
       
       <link rel="icon" href="../../assets/images/favicon.png">
-      <meta name="generator" content="mkdocs-1.6.1, mkdocs-material-9.8.3">
+      <meta name="generator" content="mkdocs-1.6.1, mkdocs-material-9.8.2">
     
     
       
@@ -57,7 +57,7 @@
     
       <link rel="stylesheet" href="../../stylesheets/extra.css">
     
-    <script>__md_scope=new URL("../..",location),__md_hash=e=>[...e].reduce((e,_)=>(e<<5)-e+_.charCodeAt(0),0),__md_get=(e,_=localStorage,t=__md_scope)=>JSON.parse(_.getItem(t.pathname+"."+e)),__md_set=(e,_,t=localStorage,a=__md_scope)=>{try{t.setItem(a.pathname+"."+e,JSON.stringify(_))}catch(e){}}</script>
+    <script>__md_scope=new URL("../..",location),__md_hash=e=>[...e].reduce(((e,_)=>(e<<5)-e+_.charCodeAt(0)),0),__md_get=(e,_=localStorage,t=__md_scope)=>JSON.parse(_.getItem(t.pathname+"."+e)),__md_set=(e,_,t=localStorage,a=__md_scope)=>{try{t.setItem(a.pathname+"."+e,JSON.stringify(_))}catch(e){}}</script>
     
       
 
@@ -1613,6 +1613,48 @@
 </span><span id="__span-0-2"><a id="__codelineno-0-2" name="__codelineno-0-2" href="#__codelineno-0-2"></a>                                           |
 </span><span id="__span-0-3"><a id="__codelineno-0-3" name="__codelineno-0-3" href="#__codelineno-0-3"></a>                                           +--&gt; usine partagée du formateur (HTTPS) : GitLab + registre d'images + GitLab Runner
 </span></code></pre></div>
+<p>Beaucoup de mots nouveaux ce matin : pas d'inquiétude, chaque outil sera présenté au moment de s'en servir. Pour cet atelier, ceci suffit :</p>
+<table>
+<thead>
+<tr>
+<th style="text-align: left;">Mot</th>
+<th style="text-align: left;">Ce qu'il veut dire, en gros</th>
+<th style="text-align: left;">Présenté en détail</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td style="text-align: left;"><strong>AWS CloudShell</strong></td>
+<td style="text-align: left;">un terminal Linux, ouvert dans votre navigateur</td>
+<td style="text-align: left;">ici</td>
+</tr>
+<tr>
+<td style="text-align: left;"><strong><code>bootstrap</code></strong></td>
+<td style="text-align: left;">votre machine de travail, louée chez AWS, avec tous les outils déjà installés</td>
+<td style="text-align: left;">ici</td>
+</tr>
+<tr>
+<td style="text-align: left;"><strong><code>ssh</code></strong></td>
+<td style="text-align: left;">la commande qui ouvre un terminal sur une autre machine</td>
+<td style="text-align: left;">ici</td>
+</tr>
+<tr>
+<td style="text-align: left;"><strong>GitLab</strong></td>
+<td style="text-align: left;">le site où l'équipe range son code, commun à toute la salle</td>
+<td style="text-align: left;">cet après-midi, avant l'Atelier Git</td>
+</tr>
+<tr>
+<td style="text-align: left;"><strong>Jeton d'accès</strong></td>
+<td style="text-align: left;">un mot de passe spécial, réservé aux outils, que l'on peut retirer à tout moment</td>
+<td style="text-align: left;">ici</td>
+</tr>
+<tr>
+<td style="text-align: left;"><strong>Registre d'images</strong>, <strong>GitLab Runner</strong></td>
+<td style="text-align: left;">deux services de GitLab : l'un range les applications prêtes à lancer, l'autre fait le travail des pipelines</td>
+<td style="text-align: left;">cet après-midi, à l'Atelier 02</td>
+</tr>
+</tbody>
+</table>
 <div class="admonition warning">
 <p class="admonition-title"><strong>Budget AWS Academy : 50 $ pour toute la formation</strong></p>
 <p><code>bootstrap</code> et vos serveurs sont facturés tant qu'ils tournent : arrêtez-les chaque soir (section « Le soir, le matin, la fin »). CloudShell est gratuit.</p>
@@ -1704,7 +1746,7 @@
 <p><strong>À faire :</strong> dans le navigateur de <strong>votre poste</strong>, ouvrez GitLab et connectez-vous avec votre identifiant et votre mot de passe.</p>
 <p>Vous êtes connecté quand votre avatar s'affiche dans GitLab et que le projet <code>padel365/padel365</code> s'ouvre.</p>
 <p><img alt="GitLab connecté : l'avatar en haut à droite et le projet padel365/padel365 ouvert, encadrés" src="../img/atelier00-gitlab-connecte.png" /></p>
-<p><strong>À faire :</strong> créez votre jeton d'accès GitLab. Git, Docker et Ansible, sur <code>bootstrap</code>, l'utilisent à la place de votre mot de passe.</p>
+<p><strong>À faire :</strong> créez votre jeton d'accès GitLab. Les outils des ateliers, sur <code>bootstrap</code>, l'utiliseront à la place de votre mot de passe.</p>
 <ol>
 <li>GitLab → votre avatar → <em>Edit profile</em> → <em>Access</em> → <em>Personal access tokens</em> → <em>Generate token</em> → <em>Legacy token</em> ;</li>
 <li>nom <code>formation</code>, portées <code>read_repository</code>, <code>write_repository</code>, <code>read_registry</code> et <code>write_registry</code>, puis <em>Generate token</em> ;</li>

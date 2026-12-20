@@ -25,7 +25,7 @@
       
       
       <link rel="icon" href="../../assets/images/favicon.png">
-      <meta name="generator" content="mkdocs-1.6.1, mkdocs-material-9.8.3">
+      <meta name="generator" content="mkdocs-1.6.1, mkdocs-material-9.8.2">
     
     
       
@@ -57,7 +57,7 @@
     
       <link rel="stylesheet" href="../../stylesheets/extra.css">
     
-    <script>__md_scope=new URL("../..",location),__md_hash=e=>[...e].reduce((e,_)=>(e<<5)-e+_.charCodeAt(0),0),__md_get=(e,_=localStorage,t=__md_scope)=>JSON.parse(_.getItem(t.pathname+"."+e)),__md_set=(e,_,t=localStorage,a=__md_scope)=>{try{t.setItem(a.pathname+"."+e,JSON.stringify(_))}catch(e){}}</script>
+    <script>__md_scope=new URL("../..",location),__md_hash=e=>[...e].reduce(((e,_)=>(e<<5)-e+_.charCodeAt(0)),0),__md_get=(e,_=localStorage,t=__md_scope)=>JSON.parse(_.getItem(t.pathname+"."+e)),__md_set=(e,_,t=localStorage,a=__md_scope)=>{try{t.setItem(a.pathname+"."+e,JSON.stringify(_))}catch(e){}}</script>
     
       
 
@@ -1614,6 +1614,36 @@
 <td style="text-align: left;"><code>ansible/</code></td>
 <td style="text-align: left;"><strong>Ansible</strong></td>
 <td style="text-align: left;"><strong>Configurer</strong> les machines existantes : paquets, comptes, SSH, Docker. Idempotent : relancé, il ne refait rien</td>
+</tr>
+</tbody>
+</table>
+<table>
+<thead>
+<tr>
+<th style="text-align: left;">Mot</th>
+<th style="text-align: left;">Ce qu'il veut dire, en gros</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td style="text-align: left;"><strong>VPC</strong></td>
+<td style="text-align: left;">votre réseau privé chez AWS, isolé de celui des autres clients</td>
+</tr>
+<tr>
+<td style="text-align: left;"><strong>Sous-réseau</strong></td>
+<td style="text-align: left;">une partie de ce réseau, où l'on range les machines</td>
+</tr>
+<tr>
+<td style="text-align: left;"><strong>Passerelle</strong></td>
+<td style="text-align: left;">la porte entre votre réseau et Internet</td>
+</tr>
+<tr>
+<td style="text-align: left;"><strong>Pare-feu</strong> (groupe de sécurité)</td>
+<td style="text-align: left;">la liste des portes (les ports) ouvertes vers une machine : par exemple SSH, pour s'y connecter</td>
+</tr>
+<tr>
+<td style="text-align: left;"><strong>État</strong> (<code>terraform.tfstate</code>)</td>
+<td style="text-align: left;">le carnet où Terraform note ce qu'il a déjà créé</td>
 </tr>
 </tbody>
 </table>
