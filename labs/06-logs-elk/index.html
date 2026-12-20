@@ -1101,6 +1101,56 @@
     </span>
   </a>
   
+    <nav class="md-nav" aria-label="Exercice 1 : Découper une ligne de journal">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#etape-1-lire-une-ligne-de-journal" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Étape 1 : Lire une ligne de journal
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#etape-2-lire-le-fichier-de-logstash" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Étape 2 : Lire le fichier de Logstash
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#etape-3-completer-les-trois" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Étape 3 : Compléter les trois ???
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#etape-4-demarrer-elk-puis-collecter" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Étape 4 : Démarrer ELK, puis collecter
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
 </li>
       
         <li class="md-nav__item">
@@ -1387,6 +1437,56 @@
     </span>
   </a>
   
+    <nav class="md-nav" aria-label="Exercice 1 : Découper une ligne de journal">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#etape-1-lire-une-ligne-de-journal" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Étape 1 : Lire une ligne de journal
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#etape-2-lire-le-fichier-de-logstash" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Étape 2 : Lire le fichier de Logstash
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#etape-3-completer-les-trois" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Étape 3 : Compléter les trois ???
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#etape-4-demarrer-elk-puis-collecter" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Étape 4 : Démarrer ELK, puis collecter
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
 </li>
       
         <li class="md-nav__item">
@@ -1511,6 +1611,7 @@
 </div>
 <hr />
 <h2 id="contexte-metier">Contexte Métier<a class="headerlink" href="#contexte-metier" title="Permanent link">&para;</a></h2>
+<p>À l'Atelier 05, Padel365 a été livrée en recette et en production, en quelques minutes. Les serveurs tournent ; chacun écrit ses journaux dans son coin.</p>
 <p>Samedi, 10 h. Des joueurs écrivent : « le classement ne s'affiche pas, enfin, une fois sur trois ». Hugo se connecte au serveur de recette, puis à celui de production, ouvre des fichiers, cherche « error » à la main. Une heure plus tard, il ne sait toujours pas depuis quand, ni pour qui.</p>
 <p>L'équipe veut <strong>un seul endroit</strong> où chercher, ouvert aussi à Léa, qui n'a pas accès aux serveurs.</p>
 <div class="language-text highlight"><pre><span></span><code><span id="__span-0-1"><a id="__codelineno-0-1" name="__codelineno-0-1" href="#__codelineno-0-1"></a>padel365-recette     ── Filebeat ──┐
@@ -1549,6 +1650,10 @@
 </tr>
 </tbody>
 </table>
+<div class="admonition info">
+<p class="admonition-title"><strong>Pas besoin de connaître ELK</strong></p>
+<p>Un <strong>journal</strong> (<em>log</em>) est un fichier où un programme écrit une ligne à chaque événement : une page demandée, une erreur. ELK réunit les journaux de tous les serveurs au même endroit, les découpe en <strong>champs</strong> (l'heure, la page, le code d'erreur) et permet de les chercher depuis un navigateur. Tout est déjà installé sur <code>bootstrap</code>, dans des conteneurs.</p>
+</div>
 <hr />
 <h2 id="etape-0-preparer-le-terminal-bootstrap">Étape 0 : Préparer le terminal <code>bootstrap</code><a class="headerlink" href="#etape-0-preparer-le-terminal-bootstrap" title="Permanent link">&para;</a></h2>
 <p><strong>AWS CloudShell, dossier <code>~</code></strong></p>
@@ -1568,35 +1673,115 @@
 <li>Un journal brut est une phrase. Pour compter les erreurs, il faut des <strong>champs</strong> : le code, la page, l'heure.</li>
 </ul>
 </div>
-<p>Voici une ligne écrite par Nginx, le frontend de Padel365 :</p>
+<h3 id="etape-1-lire-une-ligne-de-journal">Étape 1 : Lire une ligne de journal<a class="headerlink" href="#etape-1-lire-une-ligne-de-journal" title="Permanent link">&para;</a></h3>
+<p>Voici une ligne écrite par Nginx, le frontend de Padel365, à chaque page demandée :</p>
 <div class="language-text highlight"><pre><span></span><code><span id="__span-3-1"><a id="__codelineno-3-1" name="__codelineno-3-1" href="#__codelineno-3-1"></a>172.26.0.4 - - [18/Dec/2026:21:18:03 +0000] "GET /api/classement HTTP/1.1" 503 1065 "-" "curl/8.5.0"
 </span></code></pre></div>
-<p><strong>À faire :</strong> repérez l'heure, la page demandée et le code de réponse. Puis ouvrez <code>elk/logstash/padel365.conf</code> et remplacez les trois <code>???</code>.</p>
+<table>
+<thead>
+<tr>
+<th style="text-align: left;">Morceau</th>
+<th style="text-align: left;">En gros</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td style="text-align: left;"><code>172.26.0.4</code></td>
+<td style="text-align: left;">l'adresse de celui qui demande</td>
+</tr>
+<tr>
+<td style="text-align: left;"><code>[18/Dec/2026:21:18:03 +0000]</code></td>
+<td style="text-align: left;">l'heure de la demande</td>
+</tr>
+<tr>
+<td style="text-align: left;"><code>"GET /api/classement HTTP/1.1"</code></td>
+<td style="text-align: left;">la page demandée : le classement</td>
+</tr>
+<tr>
+<td style="text-align: left;"><code>503</code></td>
+<td style="text-align: left;">le code de réponse : ici, le serveur a échoué</td>
+</tr>
+<tr>
+<td style="text-align: left;"><code>1065</code></td>
+<td style="text-align: left;">la taille de la réponse, en octets</td>
+</tr>
+<tr>
+<td style="text-align: left;"><code>"curl/8.5.0"</code></td>
+<td style="text-align: left;">le logiciel du visiteur</td>
+</tr>
+</tbody>
+</table>
+<p>Pour un humain, c'est lisible. Pour compter « toutes les 503 depuis 10 h », il faut que chaque morceau devienne un <strong>champ</strong>, avec un nom. C'est le travail de Logstash.</p>
+<h3 id="etape-2-lire-le-fichier-de-logstash">Étape 2 : Lire le fichier de Logstash<a class="headerlink" href="#etape-2-lire-le-fichier-de-logstash" title="Permanent link">&para;</a></h3>
+<p><strong>Terminal <code>bootstrap</code>, dossier <code>~/atelier-06</code></strong></p>
+<div class="language-bash highlight"><pre><span></span><code><span id="__span-4-1"><a id="__codelineno-4-1" name="__codelineno-4-1" href="#__codelineno-4-1"></a><span class="c1"># Affiche la consigne de Logstash : recevoir, découper, ranger</span>
+</span><span id="__span-4-2"><a id="__codelineno-4-2" name="__codelineno-4-2" href="#__codelineno-4-2"></a>cat<span class="w"> </span>elk/logstash/padel365.conf
+</span></code></pre></div>
+<table>
+<thead>
+<tr>
+<th style="text-align: left;">Bloc</th>
+<th style="text-align: left;">En gros</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td style="text-align: left;"><code>input { beats { port =&gt; 5044 } }</code></td>
+<td style="text-align: left;">recevoir les lignes envoyées par Filebeat, depuis les serveurs</td>
+</tr>
+<tr>
+<td style="text-align: left;"><code>if [container][name] =~ "web"</code></td>
+<td style="text-align: left;">ne découper que les journaux du frontend, Nginx</td>
+</tr>
+<tr>
+<td style="text-align: left;"><code>grok { match =&gt; … "%{???}" }</code></td>
+<td style="text-align: left;">découper la phrase avec un <strong>modèle tout fait</strong> : Logstash connaît déjà le format de Nginx</td>
+</tr>
+<tr>
+<td style="text-align: left;"><code>date { … }</code></td>
+<td style="text-align: left;">l'heure écrite dans la ligne devient l'heure du journal</td>
+</tr>
+<tr>
+<td style="text-align: left;"><code>if … status_code &gt;= ??? { mutate … }</code></td>
+<td style="text-align: left;">ajouter le champ <code>niveau : erreur</code> quand le serveur a échoué</td>
+</tr>
+<tr>
+<td style="text-align: left;"><code>output { elasticsearch { index =&gt; "???-…" } }</code></td>
+<td style="text-align: left;">ranger dans Elasticsearch, un <strong>index</strong> (un tiroir) par jour</td>
+</tr>
+</tbody>
+</table>
+<h3 id="etape-3-completer-les-trois">Étape 3 : Compléter les trois ???<a class="headerlink" href="#etape-3-completer-les-trois" title="Permanent link">&para;</a></h3>
+<p><strong>À faire :</strong> ouvrez <code>elk/logstash/padel365.conf</code> et remplacez les trois <code>???</code>.</p>
 <table>
 <thead>
 <tr>
 <th style="text-align: left;">Ligne</th>
 <th style="text-align: left;">Ce qu'il faut écrire</th>
+<th style="text-align: left;">Où trouver la réponse</th>
 </tr>
 </thead>
 <tbody>
 <tr>
 <td style="text-align: left;"><code>match =&gt; { "message" =&gt; "%{???}" }</code></td>
-<td style="text-align: left;">le nom du modèle fourni par Logstash pour ce format de journal : <code>HTTPD_COMBINEDLOG</code></td>
+<td style="text-align: left;">le nom du modèle fourni par Logstash pour ce format de journal</td>
+<td style="text-align: left;">il est donné : <code>HTTPD_COMBINEDLOG</code></td>
 </tr>
 <tr>
 <td style="text-align: left;"><code>[status_code] &gt;= ???</code></td>
 <td style="text-align: left;">le premier code qui signale une erreur <strong>du serveur</strong></td>
+<td style="text-align: left;">l'indice sur les codes HTTP</td>
 </tr>
 <tr>
 <td style="text-align: left;"><code>index =&gt; "???-%{+YYYY.MM.dd}"</code></td>
-<td style="text-align: left;">le nom de l'application : il servira à retrouver ses journaux</td>
+<td style="text-align: left;">le nom de l'application, en minuscules : il servira à retrouver ses journaux</td>
+<td style="text-align: left;">le titre de l'atelier ; l'exercice 2 cherche <code>padel365-*</code></td>
 </tr>
 </tbody>
 </table>
 <p><strong>Terminal <code>bootstrap</code>, dossier <code>~/atelier-06</code></strong></p>
-<div class="language-bash highlight"><pre><span></span><code><span id="__span-4-1"><a id="__codelineno-4-1" name="__codelineno-4-1" href="#__codelineno-4-1"></a><span class="c1"># Remplacez les trois ???</span>
-</span><span id="__span-4-2"><a id="__codelineno-4-2" name="__codelineno-4-2" href="#__codelineno-4-2"></a>micro<span class="w"> </span>elk/logstash/padel365.conf
+<div class="language-bash highlight"><pre><span></span><code><span id="__span-5-1"><a id="__codelineno-5-1" name="__codelineno-5-1" href="#__codelineno-5-1"></a><span class="c1"># Remplacez les trois ???</span>
+</span><span id="__span-5-2"><a id="__codelineno-5-2" name="__codelineno-5-2" href="#__codelineno-5-2"></a>micro<span class="w"> </span>elk/logstash/padel365.conf
 </span></code></pre></div>
 <details class="tip">
 <summary><strong>Indice : les familles de codes HTTP</strong></summary>
@@ -1606,16 +1791,39 @@
 <summary><strong>Réponse : les trois <code>???</code></strong></summary>
 <p><code>HTTPD_COMBINEDLOG</code>, <code>500</code> et <code>padel365</code> (en minuscules : Elasticsearch refuse les majuscules).</p>
 </details>
+<h3 id="etape-4-demarrer-elk-puis-collecter">Étape 4 : Démarrer ELK, puis collecter<a class="headerlink" href="#etape-4-demarrer-elk-puis-collecter" title="Permanent link">&para;</a></h3>
 <p><strong>À faire :</strong> démarrez ELK, puis installez Filebeat sur les deux serveurs avec Ansible.</p>
 <p><strong>Terminal <code>bootstrap</code>, dossier <code>~/atelier-06</code></strong></p>
-<div class="language-bash highlight"><pre><span></span><code><span id="__span-5-1"><a id="__codelineno-5-1" name="__codelineno-5-1" href="#__codelineno-5-1"></a><span class="c1"># Démarre les quatre conteneurs et attend qu'ils soient prêts (deux à quatre minutes la première fois)</span>
-</span><span id="__span-5-2"><a id="__codelineno-5-2" name="__codelineno-5-2" href="#__codelineno-5-2"></a>docker<span class="w"> </span>compose<span class="w"> </span>up<span class="w"> </span>-d<span class="w"> </span>--wait
-</span><span id="__span-5-3"><a id="__codelineno-5-3" name="__codelineno-5-3" href="#__codelineno-5-3"></a><span class="c1"># Installe l'agent de collecte sur la recette et la production</span>
-</span><span id="__span-5-4"><a id="__codelineno-5-4" name="__codelineno-5-4" href="#__codelineno-5-4"></a>ansible-playbook<span class="w"> </span>collecte.yml
-</span><span id="__span-5-5"><a id="__codelineno-5-5" name="__codelineno-5-5" href="#__codelineno-5-5"></a><span class="c1"># Envoie des visiteurs sur les deux environnements</span>
-</span><span id="__span-5-6"><a id="__codelineno-5-6" name="__codelineno-5-6" href="#__codelineno-5-6"></a>trafic<span class="w"> </span>recette<span class="w"> </span><span class="m">40</span>
-</span><span id="__span-5-7"><a id="__codelineno-5-7" name="__codelineno-5-7" href="#__codelineno-5-7"></a>trafic<span class="w"> </span>production<span class="w"> </span><span class="m">40</span>
+<div class="language-bash highlight"><pre><span></span><code><span id="__span-6-1"><a id="__codelineno-6-1" name="__codelineno-6-1" href="#__codelineno-6-1"></a><span class="c1"># Démarre les quatre conteneurs et attend qu'ils soient prêts (deux à quatre minutes la première fois)</span>
+</span><span id="__span-6-2"><a id="__codelineno-6-2" name="__codelineno-6-2" href="#__codelineno-6-2"></a>docker<span class="w"> </span>compose<span class="w"> </span>up<span class="w"> </span>-d<span class="w"> </span>--wait
+</span><span id="__span-6-3"><a id="__codelineno-6-3" name="__codelineno-6-3" href="#__codelineno-6-3"></a><span class="c1"># Installe l'agent de collecte sur la recette et la production</span>
+</span><span id="__span-6-4"><a id="__codelineno-6-4" name="__codelineno-6-4" href="#__codelineno-6-4"></a>ansible-playbook<span class="w"> </span>collecte.yml
+</span><span id="__span-6-5"><a id="__codelineno-6-5" name="__codelineno-6-5" href="#__codelineno-6-5"></a><span class="c1"># Envoie des visiteurs sur les deux environnements</span>
+</span><span id="__span-6-6"><a id="__codelineno-6-6" name="__codelineno-6-6" href="#__codelineno-6-6"></a>trafic<span class="w"> </span>recette<span class="w"> </span><span class="m">40</span>
+</span><span id="__span-6-7"><a id="__codelineno-6-7" name="__codelineno-6-7" href="#__codelineno-6-7"></a>trafic<span class="w"> </span>production<span class="w"> </span><span class="m">40</span>
 </span></code></pre></div>
+<table>
+<thead>
+<tr>
+<th style="text-align: left;">Commande</th>
+<th style="text-align: left;">En gros</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td style="text-align: left;"><code>docker compose up -d --wait</code></td>
+<td style="text-align: left;">démarrer Elasticsearch, Logstash, Kibana et <code>acces</code>, la porte qui demande un mot de passe avant Kibana ; attendre qu'ils soient prêts</td>
+</tr>
+<tr>
+<td style="text-align: left;"><code>ansible-playbook collecte.yml</code></td>
+<td style="text-align: left;">installer Filebeat sur la recette et la production : il lit les journaux des conteneurs et les envoie à Logstash, sur <code>bootstrap</code></td>
+</tr>
+<tr>
+<td style="text-align: left;"><code>trafic recette 40</code></td>
+<td style="text-align: left;">simuler 40 visiteurs sur la recette, pour avoir des journaux</td>
+</tr>
+</tbody>
+</table>
 <details class="tip">
 <summary><strong>Indice : un conteneur ne démarre pas</strong></summary>
 <ul>
@@ -1644,13 +1852,36 @@
 <h3 id="etape-2-provoquer-lincident-puis-enqueter">Étape 2 : Provoquer l'incident, puis enquêter<a class="headerlink" href="#etape-2-provoquer-lincident-puis-enqueter" title="Permanent link">&para;</a></h3>
 <p><strong>À faire :</strong> redéployez la production avec 30 % d'erreurs simulées sur l'API, et envoyez des visiteurs.</p>
 <p><strong>Terminal <code>bootstrap</code>, dossier <code>~/atelier-06</code></strong></p>
-<div class="language-bash highlight"><pre><span></span><code><span id="__span-6-1"><a id="__codelineno-6-1" name="__codelineno-6-1" href="#__codelineno-6-1"></a><span class="c1"># La même version, mais trois requêtes sur dix échouent</span>
-</span><span id="__span-6-2"><a id="__codelineno-6-2" name="__codelineno-6-2" href="#__codelineno-6-2"></a>ansible-playbook<span class="w"> </span>deployer.yml<span class="w"> </span>-e<span class="w"> </span><span class="nv">cible</span><span class="o">=</span>production<span class="w"> </span>-e<span class="w"> </span><span class="nv">version</span><span class="o">=</span><span class="m">1</span>.4.0<span class="w"> </span>-e<span class="w"> </span><span class="nv">taux_erreurs</span><span class="o">=</span><span class="m">0</span>.3
-</span><span id="__span-6-3"><a id="__codelineno-6-3" name="__codelineno-6-3" href="#__codelineno-6-3"></a><span class="c1"># Du trafic sur les deux environnements</span>
-</span><span id="__span-6-4"><a id="__codelineno-6-4" name="__codelineno-6-4" href="#__codelineno-6-4"></a>trafic<span class="w"> </span>production<span class="w"> </span><span class="m">200</span>
-</span><span id="__span-6-5"><a id="__codelineno-6-5" name="__codelineno-6-5" href="#__codelineno-6-5"></a>trafic<span class="w"> </span>recette<span class="w"> </span><span class="m">200</span>
+<div class="language-bash highlight"><pre><span></span><code><span id="__span-7-1"><a id="__codelineno-7-1" name="__codelineno-7-1" href="#__codelineno-7-1"></a><span class="c1"># La même version, mais trois requêtes sur dix échouent</span>
+</span><span id="__span-7-2"><a id="__codelineno-7-2" name="__codelineno-7-2" href="#__codelineno-7-2"></a>ansible-playbook<span class="w"> </span>deployer.yml<span class="w"> </span>-e<span class="w"> </span><span class="nv">cible</span><span class="o">=</span>production<span class="w"> </span>-e<span class="w"> </span><span class="nv">version</span><span class="o">=</span><span class="m">1</span>.4.0<span class="w"> </span>-e<span class="w"> </span><span class="nv">taux_erreurs</span><span class="o">=</span><span class="m">0</span>.3
+</span><span id="__span-7-3"><a id="__codelineno-7-3" name="__codelineno-7-3" href="#__codelineno-7-3"></a><span class="c1"># Du trafic sur les deux environnements</span>
+</span><span id="__span-7-4"><a id="__codelineno-7-4" name="__codelineno-7-4" href="#__codelineno-7-4"></a>trafic<span class="w"> </span>production<span class="w"> </span><span class="m">200</span>
+</span><span id="__span-7-5"><a id="__codelineno-7-5" name="__codelineno-7-5" href="#__codelineno-7-5"></a>trafic<span class="w"> </span>recette<span class="w"> </span><span class="m">200</span>
 </span></code></pre></div>
 <p><strong>À faire :</strong> dans Discover, menez l'enquête. Votre seule source : Kibana.</p>
+<table>
+<thead>
+<tr>
+<th style="text-align: left;">Dans la barre de recherche</th>
+<th style="text-align: left;">Ce que Kibana montre</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td style="text-align: left;"><code>niveau : erreur</code></td>
+<td style="text-align: left;">les journaux où Logstash a ajouté <code>niveau : erreur</code></td>
+</tr>
+<tr>
+<td style="text-align: left;"><code>niveau : erreur and environnement : production</code></td>
+<td style="text-align: left;">les erreurs de la production seulement</td>
+</tr>
+<tr>
+<td style="text-align: left;"><code>url.original : "/api/classement"</code></td>
+<td style="text-align: left;">une seule page ; les guillemets entourent une valeur avec des <code>/</code></td>
+</tr>
+</tbody>
+</table>
+<p>La forme est toujours <code>champ : valeur</code>, combinée avec <code>and</code>, <code>or</code>, <code>not</code>. La période se choisit en haut à droite.</p>
 <ol>
 <li>Dans la barre de recherche, tapez <code>niveau : erreur</code>, puis <strong>Entrée</strong>.</li>
 <li>Dans la liste des champs à gauche, passez la souris sur <code>environnement</code>, <code>http.response.status_code</code> et <code>url.original</code>, et cliquez sur <strong>+</strong> : ils deviennent des colonnes.</li>
@@ -1666,13 +1897,23 @@
 <li>Vous verrez peut-être quelques codes <code>502</code> au moment du déploiement. Que se passait-il à cet instant ?</li>
 </ol>
 </div>
+<details class="tip">
+<summary><strong>Indice : répondre aux questions avec Kibana</strong></summary>
+<ul>
+<li><strong>Depuis quand :</strong> regardez où les barres du graphique montent, puis comparez avec l'heure de votre commande <code>ansible-playbook deployer.yml</code>.</li>
+<li><strong>Où :</strong> la répartition <code>environnement.keyword</code> colore le graphique, une couleur par environnement.</li>
+<li><strong>Quoi :</strong> cliquez sur le champ <code>url.original</code> dans la liste à gauche : Kibana affiche ses valeurs les plus fréquentes.</li>
+<li><strong>Question 4 :</strong> diapositive « Remplacer l'ancienne version : quatre façons ». L'atelier utilise la première : on arrête, on remplace. Que voit le frontend pendant les quelques secondes où l'API redémarre ?</li>
+<li>La méthode : diapositive « Enquêter : quatre questions, dans l'ordre ». Les gestes : diapositive « Kibana : chercher et compter ».</li>
+</ul>
+</details>
 <h3 id="etape-3-reparer-et-le-prouver">Étape 3 : Réparer, et le prouver<a class="headerlink" href="#etape-3-reparer-et-le-prouver" title="Permanent link">&para;</a></h3>
 <p><strong>À faire :</strong> remettez la production en état, renvoyez du trafic, et vérifiez dans Kibana que les erreurs s'arrêtent.</p>
 <p><strong>Terminal <code>bootstrap</code>, dossier <code>~/atelier-06</code></strong></p>
-<div class="language-bash highlight"><pre><span></span><code><span id="__span-7-1"><a id="__codelineno-7-1" name="__codelineno-7-1" href="#__codelineno-7-1"></a><span class="c1"># Redéploie sans les erreurs simulées</span>
-</span><span id="__span-7-2"><a id="__codelineno-7-2" name="__codelineno-7-2" href="#__codelineno-7-2"></a>ansible-playbook<span class="w"> </span>deployer.yml<span class="w"> </span>-e<span class="w"> </span><span class="nv">cible</span><span class="o">=</span>production<span class="w"> </span>-e<span class="w"> </span><span class="nv">version</span><span class="o">=</span><span class="m">1</span>.4.0
-</span><span id="__span-7-3"><a id="__codelineno-7-3" name="__codelineno-7-3" href="#__codelineno-7-3"></a><span class="c1"># De nouveaux visiteurs</span>
-</span><span id="__span-7-4"><a id="__codelineno-7-4" name="__codelineno-7-4" href="#__codelineno-7-4"></a>trafic<span class="w"> </span>production<span class="w"> </span><span class="m">100</span>
+<div class="language-bash highlight"><pre><span></span><code><span id="__span-8-1"><a id="__codelineno-8-1" name="__codelineno-8-1" href="#__codelineno-8-1"></a><span class="c1"># Redéploie sans les erreurs simulées</span>
+</span><span id="__span-8-2"><a id="__codelineno-8-2" name="__codelineno-8-2" href="#__codelineno-8-2"></a>ansible-playbook<span class="w"> </span>deployer.yml<span class="w"> </span>-e<span class="w"> </span><span class="nv">cible</span><span class="o">=</span>production<span class="w"> </span>-e<span class="w"> </span><span class="nv">version</span><span class="o">=</span><span class="m">1</span>.4.0
+</span><span id="__span-8-3"><a id="__codelineno-8-3" name="__codelineno-8-3" href="#__codelineno-8-3"></a><span class="c1"># De nouveaux visiteurs</span>
+</span><span id="__span-8-4"><a id="__codelineno-8-4" name="__codelineno-8-4" href="#__codelineno-8-4"></a>trafic<span class="w"> </span>production<span class="w"> </span><span class="m">100</span>
 </span></code></pre></div>
 <hr />
 <h2 id="exercice-3-ecrire-le-plan-de-monitoring">Exercice 3 : Écrire le plan de monitoring<a class="headerlink" href="#exercice-3-ecrire-le-plan-de-monitoring" title="Permanent link">&para;</a></h2>
@@ -1772,6 +2013,13 @@
 <li>Quelles informations ne doivent <strong>jamais</strong> se trouver dans un journal ?</li>
 </ol>
 </div>
+<details class="tip">
+<summary><strong>Indice : ce que dit le cours</strong></summary>
+<ul>
+<li><strong>Question 1 :</strong> diapositive « Le plan de monitoring » : une alerte sans action est du bruit. Que se passe-t-il quand le téléphone sonne cent fois par jour ?</li>
+<li><strong>Question 2 :</strong> diapositive « ELK : du journal brut à la réponse », ligne « À prévoir ». Pensez aussi à ce que contient le coffre de l'Atelier 05.</li>
+</ul>
+</details>
 <div class="admonition example">
 <p class="admonition-title"><strong>Côté décision : centraliser les journaux ?</strong></p>
 <table>
@@ -1804,8 +2052,8 @@
 </div>
 <p><strong>À faire :</strong> libérez la mémoire de <code>bootstrap</code>.</p>
 <p><strong>Terminal <code>bootstrap</code>, dossier <code>~/atelier-06</code></strong></p>
-<div class="language-bash highlight"><pre><span></span><code><span id="__span-8-1"><a id="__codelineno-8-1" name="__codelineno-8-1" href="#__codelineno-8-1"></a><span class="c1"># Arrête ELK ; vos journaux sont conservés dans son volume</span>
-</span><span id="__span-8-2"><a id="__codelineno-8-2" name="__codelineno-8-2" href="#__codelineno-8-2"></a>docker<span class="w"> </span>compose<span class="w"> </span>stop
+<div class="language-bash highlight"><pre><span></span><code><span id="__span-9-1"><a id="__codelineno-9-1" name="__codelineno-9-1" href="#__codelineno-9-1"></a><span class="c1"># Arrête ELK ; vos journaux sont conservés dans son volume</span>
+</span><span id="__span-9-2"><a id="__codelineno-9-2" name="__codelineno-9-2" href="#__codelineno-9-2"></a>docker<span class="w"> </span>compose<span class="w"> </span>stop
 </span></code></pre></div>
 <hr />
 <h2 id="a-retenir">À retenir<a class="headerlink" href="#a-retenir" title="Permanent link">&para;</a></h2>
@@ -1816,7 +2064,7 @@
 <li>Un <strong>plan de monitoring</strong> tient en quatre colonnes : quoi, seuil, qui, première action. Une alerte sans action est du bruit.</li>
 <li>Les journaux disent <em>pourquoi</em> ; les <strong>métriques</strong> (Prometheus, CloudWatch) disent <em>combien</em> et <em>depuis quand</em>. Les deux se complètent.</li>
 </ul>
-<p>L'équipe voit, comprend et répare. Il reste à partager tout cela : c'est le rôle du robot de l'Atelier 07.</p>
+<p>L'équipe voit, comprend et répare. Mais Hugo reste le seul à savoir lancer un déploiement, et Nora apprend les incidents par hasard. Comment agir vite, toute l'équipe ensemble, au même endroit ? C'est le rôle du robot de l'Atelier 07.</p>
 <hr />
 <h2 id="criteres-de-validation-checklist">Critères de Validation (Checklist)<a class="headerlink" href="#criteres-de-validation-checklist" title="Permanent link">&para;</a></h2>
 <ul class="task-list">
