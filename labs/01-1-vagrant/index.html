@@ -1738,7 +1738,11 @@
 </div>
 <h3 id="etape-2-une-deuxieme-machine">Étape 2 : Une deuxième machine<a class="headerlink" href="#etape-2-une-deuxieme-machine" title="Permanent link">&para;</a></h3>
 <p>Hugo veut essayer une nouvelle version d'un outil <strong>sans risquer</strong> sa machine de travail.</p>
-<p><strong>À faire :</strong> dans le <code>Vagrantfile</code>, à la place du commentaire ④, ajoutez une machine <code>essai</code> sur le modèle de <code>dev</code>, puis créez-la.</p>
+<p><strong>À faire :</strong> dans le <code>Vagrantfile</code>, <strong>gardez le bloc de <code>dev</code></strong> et ajoutez <strong>en dessous</strong> un deuxième bloc, pour une machine <code>essai</code>, sur le même modèle. Remplacez seulement la ligne du commentaire ④. Puis créez la machine.</p>
+<div class="admonition warning">
+<p class="admonition-title"><strong>Attention</strong></p>
+<p>Ne renommez pas <code>dev</code> en <code>essai</code> : Vagrant ne connaît que les machines écrites dans le fichier. Avec un seul bloc, vous n'aurez jamais qu'une machine.</p>
+</div>
 <p><strong>Terminal <code>bootstrap</code>, dossier <code>~/atelier-01-1</code></strong></p>
 <div class="language-bash highlight"><pre><span></span><code><span id="__span-10-1"><a id="__codelineno-10-1" name="__codelineno-10-1" href="#__codelineno-10-1"></a><span class="c1"># Ajoutez le bloc de la machine « essai »</span>
 </span><span id="__span-10-2"><a id="__codelineno-10-2" name="__codelineno-10-2" href="#__codelineno-10-2"></a>micro<span class="w"> </span>Vagrantfile
@@ -1748,17 +1752,27 @@
 </span><span id="__span-10-6"><a id="__codelineno-10-6" name="__codelineno-10-6" href="#__codelineno-10-6"></a>vagrant<span class="w"> </span>status
 </span></code></pre></div>
 <details class="success">
-<summary><strong>Réponse : ④</strong></summary>
-<div class="language-ruby highlight"><pre><span></span><code><span id="__span-11-1"><a id="__codelineno-11-1" name="__codelineno-11-1" href="#__codelineno-11-1"></a><span class="w">  </span><span class="n">config</span><span class="o">.</span><span class="n">vm</span><span class="o">.</span><span class="n">define</span><span class="w"> </span><span class="s2">"essai"</span><span class="w"> </span><span class="k">do</span><span class="w"> </span><span class="o">|</span><span class="n">essai</span><span class="o">|</span>
-</span><span id="__span-11-2"><a id="__codelineno-11-2" name="__codelineno-11-2" href="#__codelineno-11-2"></a><span class="w">    </span><span class="n">essai</span><span class="o">.</span><span class="n">vm</span><span class="o">.</span><span class="n">hostname</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="s2">"essai"</span>
+<summary><strong>Réponse : ④, avec le bloc de dev au-dessus</strong></summary>
+<div class="language-ruby highlight"><pre><span></span><code><span id="__span-11-1"><a id="__codelineno-11-1" name="__codelineno-11-1" href="#__codelineno-11-1"></a><span class="w">  </span><span class="n">config</span><span class="o">.</span><span class="n">vm</span><span class="o">.</span><span class="n">define</span><span class="w"> </span><span class="s2">"dev"</span><span class="w"> </span><span class="k">do</span><span class="w"> </span><span class="o">|</span><span class="n">dev</span><span class="o">|</span>
+</span><span id="__span-11-2"><a id="__codelineno-11-2" name="__codelineno-11-2" href="#__codelineno-11-2"></a><span class="w">    </span><span class="n">dev</span><span class="o">.</span><span class="n">vm</span><span class="o">.</span><span class="n">hostname</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="s2">"dev"</span>
 </span><span id="__span-11-3"><a id="__codelineno-11-3" name="__codelineno-11-3" href="#__codelineno-11-3"></a><span class="w">  </span><span class="k">end</span>
+</span><span id="__span-11-4"><a id="__codelineno-11-4" name="__codelineno-11-4" href="#__codelineno-11-4"></a>
+</span><span id="__span-11-5"><a id="__codelineno-11-5" name="__codelineno-11-5" href="#__codelineno-11-5"></a><span class="w">  </span><span class="n">config</span><span class="o">.</span><span class="n">vm</span><span class="o">.</span><span class="n">define</span><span class="w"> </span><span class="s2">"essai"</span><span class="w"> </span><span class="k">do</span><span class="w"> </span><span class="o">|</span><span class="n">essai</span><span class="o">|</span>
+</span><span id="__span-11-6"><a id="__codelineno-11-6" name="__codelineno-11-6" href="#__codelineno-11-6"></a><span class="w">    </span><span class="n">essai</span><span class="o">.</span><span class="n">vm</span><span class="o">.</span><span class="n">hostname</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="s2">"essai"</span>
+</span><span id="__span-11-7"><a id="__codelineno-11-7" name="__codelineno-11-7" href="#__codelineno-11-7"></a><span class="w">  </span><span class="k">end</span>
+</span><span id="__span-11-8"><a id="__codelineno-11-8" name="__codelineno-11-8" href="#__codelineno-11-8"></a><span class="k">end</span>
 </span></code></pre></div>
+<p>Deux blocs <code>config.vm.define</code>, l'un sous l'autre, avant le dernier <code>end</code>.</p>
 </details>
-<p>Résultat attendu : <code>dev</code> et <code>essai</code> à l'état <code>running</code>.</p>
+<p>Résultat attendu : <code>vagrant up</code> crée seulement <code>essai</code> (<code>dev</code> existe déjà), puis <code>vagrant status</code> affiche deux lignes :</p>
+<div class="language-text highlight"><pre><span></span><code><span id="__span-12-1"><a id="__codelineno-12-1" name="__codelineno-12-1" href="#__codelineno-12-1"></a>dev                       running (docker)
+</span><span id="__span-12-2"><a id="__codelineno-12-2" name="__codelineno-12-2" href="#__codelineno-12-2"></a>essai                     running (docker)
+</span></code></pre></div>
+<p>Avec deux machines, <code>vagrant ssh</code> demande un nom : <code>vagrant ssh essai</code>.</p>
 <p><strong>À faire :</strong> supprimez les deux machines.</p>
 <p><strong>Terminal <code>bootstrap</code>, dossier <code>~/atelier-01-1</code></strong></p>
-<div class="language-bash highlight"><pre><span></span><code><span id="__span-12-1"><a id="__codelineno-12-1" name="__codelineno-12-1" href="#__codelineno-12-1"></a><span class="c1"># Supprime les deux machines</span>
-</span><span id="__span-12-2"><a id="__codelineno-12-2" name="__codelineno-12-2" href="#__codelineno-12-2"></a>vagrant<span class="w"> </span>destroy<span class="w"> </span>-f
+<div class="language-bash highlight"><pre><span></span><code><span id="__span-13-1"><a id="__codelineno-13-1" name="__codelineno-13-1" href="#__codelineno-13-1"></a><span class="c1"># Supprime les deux machines</span>
+</span><span id="__span-13-2"><a id="__codelineno-13-2" name="__codelineno-13-2" href="#__codelineno-13-2"></a>vagrant<span class="w"> </span>destroy<span class="w"> </span>-f
 </span></code></pre></div>
 <hr />
 <h2 id="exercice-3-quand-utiliser-quoi">Exercice 3 : Quand utiliser quoi ?<a class="headerlink" href="#exercice-3-quand-utiliser-quoi" title="Permanent link">&para;</a></h2>
