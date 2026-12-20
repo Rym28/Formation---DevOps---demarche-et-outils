@@ -25,7 +25,7 @@
       
       
       <link rel="icon" href="../../assets/images/favicon.png">
-      <meta name="generator" content="mkdocs-1.6.1, mkdocs-material-9.8.3">
+      <meta name="generator" content="mkdocs-1.6.1, mkdocs-material-9.8.2">
     
     
       
@@ -57,7 +57,7 @@
     
       <link rel="stylesheet" href="../../stylesheets/extra.css">
     
-    <script>__md_scope=new URL("../..",location),__md_hash=e=>[...e].reduce((e,_)=>(e<<5)-e+_.charCodeAt(0),0),__md_get=(e,_=localStorage,t=__md_scope)=>JSON.parse(_.getItem(t.pathname+"."+e)),__md_set=(e,_,t=localStorage,a=__md_scope)=>{try{t.setItem(a.pathname+"."+e,JSON.stringify(_))}catch(e){}}</script>
+    <script>__md_scope=new URL("../..",location),__md_hash=e=>[...e].reduce(((e,_)=>(e<<5)-e+_.charCodeAt(0)),0),__md_get=(e,_=localStorage,t=__md_scope)=>JSON.parse(_.getItem(t.pathname+"."+e)),__md_set=(e,_,t=localStorage,a=__md_scope)=>{try{t.setItem(a.pathname+"."+e,JSON.stringify(_))}catch(e){}}</script>
     
       
 
@@ -1773,10 +1773,29 @@
 </span><span id="__span-12-2"><a id="__codelineno-12-2" name="__codelineno-12-2" href="#__codelineno-12-2"></a>essai                     running (docker)
 </span></code></pre></div>
 <p>Avec deux machines, <code>vagrant ssh</code> demande un nom : <code>vagrant ssh essai</code>.</p>
+<div class="admonition question">
+<p class="admonition-title"><strong>À vous de répondre</strong></p>
+<ol>
+<li>La machine <code>dev</code> est cassée, <code>essai</code> doit continuer de tourner. Quelles commandes tapez-vous pour refaire seulement <code>dev</code> ? Et que ferait <code>vagrant destroy -f</code>, sans nom ?</li>
+</ol>
+</div>
+<details class="tip">
+<summary><strong>Indice : question 3</strong></summary>
+<p>Avec plusieurs machines, le nom ajouté à la fin d'une commande la limite à cette machine, comme pour <code>vagrant ssh essai</code>. Sans nom, <code>up</code> et <code>destroy</code> s'appliquent à <strong>toutes</strong> les machines du fichier.</p>
+</details>
+<details class="success">
+<summary><strong>Réponse : question 3</strong></summary>
+<div class="language-bash highlight"><pre><span></span><code><span id="__span-13-1"><a id="__codelineno-13-1" name="__codelineno-13-1" href="#__codelineno-13-1"></a><span class="c1"># Jette seulement dev</span>
+</span><span id="__span-13-2"><a id="__codelineno-13-2" name="__codelineno-13-2" href="#__codelineno-13-2"></a>vagrant<span class="w"> </span>destroy<span class="w"> </span>-f<span class="w"> </span>dev
+</span><span id="__span-13-3"><a id="__codelineno-13-3" name="__codelineno-13-3" href="#__codelineno-13-3"></a><span class="c1"># Recrée seulement dev, avec socle.sh</span>
+</span><span id="__span-13-4"><a id="__codelineno-13-4" name="__codelineno-13-4" href="#__codelineno-13-4"></a>vagrant<span class="w"> </span>up<span class="w"> </span>dev
+</span></code></pre></div>
+<p><code>vagrant destroy -f</code>, sans nom, détruirait <code>dev</code> <strong>et</strong> <code>essai</code>, sans demander de confirmation (<code>-f</code>). Et <code>vagrant up</code> seul ne répare pas une machine qui existe encore : il ne crée que celles qui manquent.</p>
+</details>
 <p><strong>À faire :</strong> supprimez les deux machines.</p>
 <p><strong>Terminal <code>bootstrap</code>, dossier <code>~/atelier-01-1</code></strong></p>
-<div class="language-bash highlight"><pre><span></span><code><span id="__span-13-1"><a id="__codelineno-13-1" name="__codelineno-13-1" href="#__codelineno-13-1"></a><span class="c1"># Supprime les deux machines</span>
-</span><span id="__span-13-2"><a id="__codelineno-13-2" name="__codelineno-13-2" href="#__codelineno-13-2"></a>vagrant<span class="w"> </span>destroy<span class="w"> </span>-f
+<div class="language-bash highlight"><pre><span></span><code><span id="__span-14-1"><a id="__codelineno-14-1" name="__codelineno-14-1" href="#__codelineno-14-1"></a><span class="c1"># Supprime les deux machines</span>
+</span><span id="__span-14-2"><a id="__codelineno-14-2" name="__codelineno-14-2" href="#__codelineno-14-2"></a>vagrant<span class="w"> </span>destroy<span class="w"> </span>-f
 </span></code></pre></div>
 <hr />
 <h2 id="exercice-3-quand-utiliser-quoi">Exercice 3 : Quand utiliser quoi ?<a class="headerlink" href="#exercice-3-quand-utiliser-quoi" title="Permanent link">&para;</a></h2>
