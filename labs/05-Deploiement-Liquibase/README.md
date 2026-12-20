@@ -21,6 +21,8 @@
 
 ## Contexte Métier
 
+À l'Atelier 04, Ansible a préparé deux serveurs : comptes, paquets, sécurité. Ils sont prêts, mais vides : Padel365 n'y tourne pas encore.
+
 Chez Padel365, livrer est une soirée entière. Hugo se connecte au serveur de production, suit une page de wiki, copie des fichiers, puis tape le SQL que Léa lui a envoyé par messagerie. Le mois dernier, il a oublié une colonne : le site est resté en panne jusqu'au matin, et personne ne savait revenir en arrière.
 
 L'équipe veut que la recette et la production soient déployées par **le même fichier**, avec **le même geste**, et que la base évolue avec la même rigueur que le code.
@@ -38,6 +40,13 @@ changelog.sql (Git) ─► migrer.yml    -e cible=…  ──► Liquibase ─�
 | **Ansible** | déployer l'application : copier la configuration, démarrer la bonne version, vérifier | Capistrano, Fabric, Salt |
 | **Ansible Vault** | chiffrer les mots de passe dans un fichier | HashiCorp Vault, AWS Secrets Manager |
 | **Liquibase** | faire évoluer la base, dans l'ordre, une seule fois | Flyway |
+
+<div class="admonition info" markdown>
+<p class="admonition-title"><strong>Pas besoin de connaître Liquibase</strong></p>
+
+Liquibase tient le **carnet** des changements de la base de données : il sait lesquels elle a déjà reçus, et n'applique que les autres. Ici, il tourne dans un conteneur sur chaque serveur, et c'est Ansible qui le lance (`migrer.yml`) : vous ne taperez que des commandes `ansible-playbook`.
+
+</div>
 
 ---
 
@@ -87,7 +96,19 @@ Résultat attendu : deux serveurs `running`. **Notez les deux adresses** de la d
 
 </div>
 
-**À faire :** créez le fichier de secrets, remplissez les trois valeurs (votre identifiant GitLab, votre **jeton**, un mot de passe de base que vous inventez), puis chiffrez-le.
+### Étape 1 : Lire le modèle du coffre
+
+Le fichier `secrets.exemple.yml` contient trois lignes, une par secret :
+
+| Ligne | Ce que vous écrirez | À quoi elle sert |
+| :--- | :--- | :--- |
+| `registre_utilisateur: "…"` | votre identifiant GitLab | le serveur se connecte au registre pour télécharger les images de Padel365 |
+| `registre_jeton: "…"` | votre jeton GitLab, créé à l'Atelier 00 | le mot de passe de cette connexion |
+| `db_mot_de_passe: "…"` | un mot de passe que vous inventez | le mot de passe de la base PostgreSQL de Padel365 |
+
+### Étape 2 : Remplir, puis chiffrer
+
+**À faire :** créez le fichier de secrets, remplissez les trois valeurs, puis chiffrez-le.
 
 **Terminal `bootstrap`, dossier `~/atelier-05`**
 
@@ -106,6 +127,22 @@ ansible-vault view secrets.yml
 
 Résultat attendu : `cat` affiche `$ANSIBLE_VAULT;1.1;AES256`, puis des chiffres ; `view` affiche vos trois valeurs.
 
+| Commande | En gros |
+| :--- | :--- |
+| `cp secrets.exemple.yml secrets.yml` | copier le modèle ; on travaille sur la copie |
+| `ansible-vault encrypt secrets.yml` | chiffrer le fichier ; la clé est dans `.vault-pass`, préparé par `atelier 05` |
+| `cat secrets.yml` | afficher le fichier tel qu'il est sur le disque : illisible |
+| `ansible-vault view secrets.yml` | afficher le contenu en clair, avec la clé, sans rien modifier |
+
+Pendant le déploiement, Ansible déchiffre le coffre tout seul, en mémoire : le fichier reste chiffré sur le disque.
+
+<details class="tip" markdown>
+<summary><strong>Indice : une faute dans secrets.yml, déjà chiffré</strong></summary>
+
+`ansible-vault edit secrets.yml` : le fichier s'ouvre en clair dans `micro`, et se rechiffre tout seul à l'enregistrement.
+
+</details>
+
 <div class="admonition question" markdown>
 <p class="admonition-title"><strong>À vous de répondre</strong></p>
 
@@ -113,6 +150,14 @@ Résultat attendu : `cat` affiche `$ANSIBLE_VAULT;1.1;AES256`, puis des chiffres
 2. Dans votre entreprise, où se trouve aujourd'hui le mot de passe de la base de production ? Qui peut le lire ?
 
 </div>
+
+<details class="tip" markdown>
+<summary><strong>Indice : ce que dit le cours</strong></summary>
+
+* **Question 1 :** diapositive « Ansible Vault : les mots de passe au coffre » : un coffre-fort, on ne laisse pas la clé dessus. Lequel des deux fichiers est le coffre, lequel est la clé ?
+* **Question 2 :** pas de bonne réponse ; c'est le point de départ de votre équipe.
+
+</details>
 
 ---
 
@@ -126,15 +171,39 @@ Résultat attendu : `cat` affiche `$ANSIBLE_VAULT;1.1;AES256`, puis des chiffres
 
 </div>
 
-### Étape 1 : Compléter le playbook
+### Étape 1 : Lire le playbook deployer.yml
+
+Un playbook est une liste de tâches, jouées dans l'ordre, sur chaque serveur visé. Lisez-le avant de le compléter.
+
+**Terminal `bootstrap`, dossier `~/atelier-05`**
+
+```bash
+# Affiche le playbook de déploiement
+cat deployer.yml
+```
+
+| Ligne ou tâche (`name:`) | En gros |
+| :--- | :--- |
+| `hosts: "{{ ??? }}"` ① | sur quels serveurs : ceux de l'environnement donné au lancement |
+| `vars_files: [secrets.yml]` | lire le coffre de l'exercice 1 |
+| `version_web`, `taux_erreurs` | des réglages fixés ici ; `taux_erreurs` servira à l'Atelier 06 |
+| Dossier de l'application | créer `/opt/padel365` sur le serveur |
+| Description de l'application | copier `compose.yaml`, avec la version et le registre remplis à partir du modèle `.j2` |
+| Réglages et mot de passe de la base | écrire le fichier `.env`, qui contient le mot de passe ; `mode` ② fixe qui peut le lire ; `no_log` cache le secret à l'écran |
+| Connexion au registre d'images | `docker login` avec votre identifiant et votre jeton |
+| Application démarrée | Docker Compose télécharge l'image de la version demandée et la démarre |
+| L'API répond, dans la bonne version | interroger `/api/version` jusqu'à ce que l'application annonce la bonne version ③ : 40 essais, toutes les 3 secondes |
+| Résultat | afficher « Padel365 1.4.0 tourne en recette. » |
+
+### Étape 2 : Compléter le playbook
 
 **À faire :** ouvrez `deployer.yml` et remplacez les trois `???`.
 
-| N° | Ce qu'il faut écrire |
-| :---: | :--- |
-| ① | le nom de la variable qui désigne l'environnement, donnée au lancement par `-e cible=recette` |
-| ② | les droits du fichier `.env`, qui contient un mot de passe : lecture et écriture pour son propriétaire, rien pour les autres |
-| ③ | la variable qui contient la version demandée |
+| N° | Ce qu'il faut écrire | Où trouver la réponse |
+| :---: | :--- | :--- |
+| ① | le nom de la variable qui désigne l'environnement | la commande de l'étape 3 : `-e cible=recette` |
+| ② | les droits du fichier `.env` : lecture et écriture pour son propriétaire, rien pour les autres | l'indice ② |
+| ③ | le nom de la variable qui contient la version demandée | la commande de l'étape 3 : `-e version=1.4.0` |
 
 **Terminal `bootstrap`, dossier `~/atelier-05`**
 
@@ -142,6 +211,13 @@ Résultat attendu : `cat` affiche `$ANSIBLE_VAULT;1.1;AES256`, puis des chiffres
 # Remplacez les trois ???
 micro deployer.yml
 ```
+
+<details class="tip" markdown>
+<summary><strong>Indice : ① et ③, une variable dans un playbook</strong></summary>
+
+Le mot écrit après `-e`, avant le `=`, est le nom de la variable. Dans le playbook, on l'écrit entre doubles accolades, `"{{ nom }}"`, sauf dans une condition comme `until:`, où le nom suffit.
+
+</details>
 
 <details class="tip" markdown>
 <summary><strong>Indice : ②, les droits en chiffres</strong></summary>
@@ -161,7 +237,7 @@ Trois chiffres : propriétaire, groupe, autres. Lecture vaut 4, écriture vaut 2
 
 </details>
 
-### Étape 2 : Déployer, deux fois
+### Étape 3 : Déployer, deux fois
 
 **À faire :** déployez la version 1.4.0 en recette, puis relancez exactement la même commande.
 
@@ -196,6 +272,14 @@ Résultat attendu : `Padel365 1.4.0 tourne en recette.`, puis `changed=0` au deu
 
 </div>
 
+<details class="tip" markdown>
+<summary><strong>Indice : ce que dit le cours</strong></summary>
+
+* **Question 1 :** diapositive « Un processus répétable » : le mot **idempotent**. Relancer ne change rien si tout est déjà en place.
+* **Question 2 :** relisez le tableau de l'étape 1 : quelle tâche interroge l'application ?
+
+</details>
+
 ---
 
 ## Exercice 3 : Faire évoluer la base avec Liquibase
@@ -209,7 +293,33 @@ Résultat attendu : `Padel365 1.4.0 tourne en recette.`, puis `changed=0` au deu
 
 </div>
 
-### Étape 1 : Écrire une évolution
+### Étape 1 : Lire le changelog
+
+Le changelog est un fichier SQL ordinaire, avec quelques commentaires, commençant par `--`, que Liquibase sait lire.
+
+**Terminal `bootstrap`, dossier `~/atelier-05`**
+
+```bash
+# Affiche le journal des évolutions de la base
+cat liquibase/changelog.sql
+```
+
+| Ligne | En gros |
+| :--- | :--- |
+| `--liquibase formatted sql` | « ce fichier contient des consignes pour Liquibase » ; une seule fois, en haut |
+| `--changeset padel365:1-table-terrains` | le début d'une évolution : un auteur (`padel365`) et un nom unique (`1-table-terrains`) |
+| `--comment …` | pourquoi cette évolution, pour les collègues |
+| `CREATE TABLE terrains (…);` | du SQL ordinaire : créer la table des terrains |
+| `--rollback DROP TABLE terrains;` | comment annuler cette évolution |
+
+<div class="admonition info" markdown>
+<p class="admonition-title"><strong>Comment Liquibase se souvient-il ?</strong></p>
+
+Dans la base elle-même : une table, `DATABASECHANGELOG`, reçoit une ligne par évolution jouée (auteur, nom, date, empreinte du texte). Avant de jouer, Liquibase compare le fichier à cette table et ne joue que ce qui manque. Si l'on modifie une évolution déjà jouée, son empreinte change et Liquibase s'arrête : on ajoute plutôt une nouvelle évolution.
+
+</div>
+
+### Étape 2 : Écrire une évolution
 
 Padel365 prépare la réservation de terrains. La table `terrains` est déjà décrite dans le changelog. Les joueurs demandent maintenant si un terrain est **couvert**.
 
@@ -231,6 +341,18 @@ ALTER TABLE ??? ADD COLUMN ??? BOOLEAN NOT NULL DEFAULT false;
 
 La dernière ligne, `--rollback`, dit comment **annuler** cette évolution.
 
+| `???` | Ce qu'on attend | Où trouver la réponse |
+| :---: | :--- | :--- |
+| le premier | le nom de la table à modifier | la première évolution, que vous venez de lire |
+| le second | le nom de la colonne à ajouter | la ligne `--rollback`, qui la retire |
+
+<details class="tip" markdown>
+<summary><strong>Indice : la forme de la ligne</strong></summary>
+
+`ALTER TABLE <table> ADD COLUMN <colonne> BOOLEAN NOT NULL DEFAULT false;` : « modifier la table, ajouter une colonne oui ou non, qui vaut non par défaut ».
+
+</details>
+
 <details class="success" markdown>
 <summary><strong>Réponse : les deux <code>???</code></strong></summary>
 
@@ -238,7 +360,7 @@ La dernière ligne, `--rollback`, dit comment **annuler** cette évolution.
 
 </details>
 
-### Étape 2 : Prévisualiser, puis appliquer
+### Étape 3 : Prévisualiser, puis appliquer
 
 **À faire :** demandez d'abord à voir le SQL, sans rien exécuter. Puis appliquez-le et lisez l'historique.
 
@@ -255,7 +377,21 @@ ansible-playbook migrer.yml -e cible=recette -e commande=historique
 
 Résultat attendu : `Run: 2` après l'application, puis deux lignes dans l'historique.
 
-### Étape 3 : Annuler, puis rejouer
+| Notre mot (`-e commande=`) | Commande Liquibase lancée | Ce que vous voyez |
+| :--- | :--- | :--- |
+| `apercu` | `update-sql` | le SQL qui **serait** joué ; rien n'est exécuté |
+| `appliquer` | `update` | `Run: 2` : deux évolutions jouées, aucune n'était encore passée |
+| `historique` | `history` | une ligne par évolution reçue, avec sa date |
+| `annuler` | `rollback-count 1` | `Rolling Back Changeset` : la ligne `--rollback` de la dernière évolution est jouée |
+
+<details class="info" markdown>
+<summary><strong>Ce que fait migrer.yml</strong></summary>
+
+Il copie votre `changelog.sql` sur le serveur visé, puis lance le conteneur Liquibase avec la commande correspondant à votre mot. Liquibase se connecte à la base de ce serveur avec le mot de passe du coffre.
+
+</details>
+
+### Étape 4 : Annuler, puis rejouer
 
 **À faire :** annulez la dernière évolution, puis relancez la mise à jour.
 
@@ -275,6 +411,14 @@ ansible-playbook migrer.yml -e cible=recette -e commande=appliquer
 2. Annuler l'ajout d'une colonne fait-il perdre des données ? Et si la colonne avait été remplie pendant une semaine ?
 
 </div>
+
+<details class="tip" markdown>
+<summary><strong>Indice : ce que dit le cours</strong></summary>
+
+* **Question 1 :** diapositive « Liquibase : quatre commandes, une table », et l'encadré « Comment Liquibase se souvient-il ? » de l'étape 1.
+* **Question 2 :** diapositive « La base de données : le maillon oublié » : le code se remplace, la base se **transforme**, car les données restent. Que contient la colonne au moment où on la retire ?
+
+</details>
 
 ---
 
@@ -312,6 +456,15 @@ time ansible-playbook deployer.yml -e cible=production -e version=1.4.0
 
 </div>
 
+<details class="tip" markdown>
+<summary><strong>Indice : ce que dit le cours</strong></summary>
+
+* **Question 1 :** lisez la ligne `real` affichée par `time`. La deuxième partie n'a pas de bonne réponse.
+* **Question 2 :** diapositive « Faire évoluer la base sans coupure » : la base d'abord, l'application ensuite. L'ancienne version de l'application fonctionne-t-elle avec la nouvelle table ?
+* **Question 3 :** diapositive « Intégrer, livrer, déployer en continu » : avec la livraison continue, la machine prépare tout, et une personne appuie sur le bouton.
+
+</details>
+
 <div class="admonition example" markdown>
 <p class="admonition-title"><strong>Côté décision : que vaut un déploiement automatisé ?</strong></p>
 
@@ -335,7 +488,7 @@ time ansible-playbook deployer.yml -e cible=production -e version=1.4.0
 * La base évolue par un **changelog** versionné : prévisualiser, appliquer, annuler. Une évolution déjà appliquée ne se modifie plus : on en ajoute une nouvelle.
 * On livre la **base d'abord**, avec des évolutions compatibles avec l'ancienne version ; c'est ce qui rend le retour arrière simple.
 
-Padel365 se livre en quelques minutes. Mais quand les joueurs signalent une erreur, l'équipe se connecte encore à chaque serveur pour lire les journaux : c'est le sujet de l'Atelier 06.
+Padel365 se livre en quelques minutes, et revient en arrière en quelques secondes. Reste une question : quand les joueurs signalent une erreur, comment savoir ce qui se passe **sans** se connecter à chaque serveur ? C'est le sujet de l'Atelier 06.
 
 ---
 

@@ -20,6 +20,8 @@
 
 ## Contexte Métier
 
+À l'Atelier 05, Padel365 a été livrée en recette et en production, en quelques minutes. Les serveurs tournent ; chacun écrit ses journaux dans son coin.
+
 Samedi, 10 h. Des joueurs écrivent : « le classement ne s'affiche pas, enfin, une fois sur trois ». Hugo se connecte au serveur de recette, puis à celui de production, ouvre des fichiers, cherche « error » à la main. Une heure plus tard, il ne sait toujours pas depuis quand, ni pour qui.
 
 L'équipe veut **un seul endroit** où chercher, ouvert aussi à Léa, qui n'a pas accès aux serveurs.
@@ -37,6 +39,13 @@ padel365-production  ── Filebeat ──┘    découpe       range, indexe  
 | **L** | Logstash | reçoit, découpe, enrichit |
 | **K** | Kibana | montre : recherches, graphiques, tableaux de bord |
 | (+) | Filebeat | l'agent léger, sur chaque serveur, qui envoie les journaux |
+
+<div class="admonition info" markdown>
+<p class="admonition-title"><strong>Pas besoin de connaître ELK</strong></p>
+
+Un **journal** (*log*) est un fichier où un programme écrit une ligne à chaque événement : une page demandée, une erreur. ELK réunit les journaux de tous les serveurs au même endroit, les découpe en **champs** (l'heure, la page, le code d'erreur) et permet de les chercher depuis un navigateur. Tout est déjà installé sur `bootstrap`, dans des conteneurs.
+
+</div>
 
 ---
 
@@ -69,19 +78,52 @@ atelier 06
 
 </div>
 
-Voici une ligne écrite par Nginx, le frontend de Padel365 :
+### Étape 1 : Lire une ligne de journal
+
+Voici une ligne écrite par Nginx, le frontend de Padel365, à chaque page demandée :
 
 ```text
 172.26.0.4 - - [18/Dec/2026:21:18:03 +0000] "GET /api/classement HTTP/1.1" 503 1065 "-" "curl/8.5.0"
 ```
 
-**À faire :** repérez l'heure, la page demandée et le code de réponse. Puis ouvrez `elk/logstash/padel365.conf` et remplacez les trois `???`.
-
-| Ligne | Ce qu'il faut écrire |
+| Morceau | En gros |
 | :--- | :--- |
-| `match => { "message" => "%{???}" }` | le nom du modèle fourni par Logstash pour ce format de journal : `HTTPD_COMBINEDLOG` |
-| `[status_code] >= ???` | le premier code qui signale une erreur **du serveur** |
-| `index => "???-%{+YYYY.MM.dd}"` | le nom de l'application : il servira à retrouver ses journaux |
+| `172.26.0.4` | l'adresse de celui qui demande |
+| `[18/Dec/2026:21:18:03 +0000]` | l'heure de la demande |
+| `"GET /api/classement HTTP/1.1"` | la page demandée : le classement |
+| `503` | le code de réponse : ici, le serveur a échoué |
+| `1065` | la taille de la réponse, en octets |
+| `"curl/8.5.0"` | le logiciel du visiteur |
+
+Pour un humain, c'est lisible. Pour compter « toutes les 503 depuis 10 h », il faut que chaque morceau devienne un **champ**, avec un nom. C'est le travail de Logstash.
+
+### Étape 2 : Lire le fichier de Logstash
+
+**Terminal `bootstrap`, dossier `~/atelier-06`**
+
+```bash
+# Affiche la consigne de Logstash : recevoir, découper, ranger
+cat elk/logstash/padel365.conf
+```
+
+| Bloc | En gros |
+| :--- | :--- |
+| `input { beats { port => 5044 } }` | recevoir les lignes envoyées par Filebeat, depuis les serveurs |
+| `if [container][name] =~ "web"` | ne découper que les journaux du frontend, Nginx |
+| `grok { match => … "%{???}" }` | découper la phrase avec un **modèle tout fait** : Logstash connaît déjà le format de Nginx |
+| `date { … }` | l'heure écrite dans la ligne devient l'heure du journal |
+| `if … status_code >= ??? { mutate … }` | ajouter le champ `niveau : erreur` quand le serveur a échoué |
+| `output { elasticsearch { index => "???-…" } }` | ranger dans Elasticsearch, un **index** (un tiroir) par jour |
+
+### Étape 3 : Compléter les trois ???
+
+**À faire :** ouvrez `elk/logstash/padel365.conf` et remplacez les trois `???`.
+
+| Ligne | Ce qu'il faut écrire | Où trouver la réponse |
+| :--- | :--- | :--- |
+| `match => { "message" => "%{???}" }` | le nom du modèle fourni par Logstash pour ce format de journal | il est donné : `HTTPD_COMBINEDLOG` |
+| `[status_code] >= ???` | le premier code qui signale une erreur **du serveur** | l'indice sur les codes HTTP |
+| `index => "???-%{+YYYY.MM.dd}"` | le nom de l'application, en minuscules : il servira à retrouver ses journaux | le titre de l'atelier ; l'exercice 2 cherche `padel365-*` |
 
 **Terminal `bootstrap`, dossier `~/atelier-06`**
 
@@ -104,6 +146,8 @@ micro elk/logstash/padel365.conf
 
 </details>
 
+### Étape 4 : Démarrer ELK, puis collecter
+
 **À faire :** démarrez ELK, puis installez Filebeat sur les deux serveurs avec Ansible.
 
 **Terminal `bootstrap`, dossier `~/atelier-06`**
@@ -117,6 +161,12 @@ ansible-playbook collecte.yml
 trafic recette 40
 trafic production 40
 ```
+
+| Commande | En gros |
+| :--- | :--- |
+| `docker compose up -d --wait` | démarrer Elasticsearch, Logstash, Kibana et `acces`, la porte qui demande un mot de passe avant Kibana ; attendre qu'ils soient prêts |
+| `ansible-playbook collecte.yml` | installer Filebeat sur la recette et la production : il lit les journaux des conteneurs et les envoie à Logstash, sur `bootstrap` |
+| `trafic recette 40` | simuler 40 visiteurs sur la recette, pour avoir des journaux |
 
 <details class="tip" markdown>
 <summary><strong>Indice : un conteneur ne démarre pas</strong></summary>
@@ -166,6 +216,14 @@ trafic recette 200
 
 **À faire :** dans Discover, menez l'enquête. Votre seule source : Kibana.
 
+| Dans la barre de recherche | Ce que Kibana montre |
+| :--- | :--- |
+| `niveau : erreur` | les journaux où Logstash a ajouté `niveau : erreur` |
+| `niveau : erreur and environnement : production` | les erreurs de la production seulement |
+| `url.original : "/api/classement"` | une seule page ; les guillemets entourent une valeur avec des `/` |
+
+La forme est toujours `champ : valeur`, combinée avec `and`, `or`, `not`. La période se choisit en haut à droite.
+
 1. Dans la barre de recherche, tapez `niveau : erreur`, puis **Entrée**.
 2. Dans la liste des champs à gauche, passez la souris sur `environnement`, `http.response.status_code` et `url.original`, et cliquez sur **+** : ils deviennent des colonnes.
 3. Au-dessus du graphique, remplacez **Pas de répartition** par `environnement.keyword`.
@@ -181,6 +239,17 @@ trafic recette 200
 4. Vous verrez peut-être quelques codes `502` au moment du déploiement. Que se passait-il à cet instant ?
 
 </div>
+
+<details class="tip" markdown>
+<summary><strong>Indice : répondre aux questions avec Kibana</strong></summary>
+
+* **Depuis quand :** regardez où les barres du graphique montent, puis comparez avec l'heure de votre commande `ansible-playbook deployer.yml`.
+* **Où :** la répartition `environnement.keyword` colore le graphique, une couleur par environnement.
+* **Quoi :** cliquez sur le champ `url.original` dans la liste à gauche : Kibana affiche ses valeurs les plus fréquentes.
+* **Question 4 :** diapositive « Remplacer l'ancienne version : quatre façons ». L'atelier utilise la première : on arrête, on remplace. Que voit le frontend pendant les quelques secondes où l'API redémarre ?
+* La méthode : diapositive « Enquêter : quatre questions, dans l'ordre ». Les gestes : diapositive « Kibana : chercher et compter ».
+
+</details>
 
 ### Étape 3 : Réparer, et le prouver
 
@@ -237,6 +306,14 @@ trafic production 100
 
 </div>
 
+<details class="tip" markdown>
+<summary><strong>Indice : ce que dit le cours</strong></summary>
+
+* **Question 1 :** diapositive « Le plan de monitoring » : une alerte sans action est du bruit. Que se passe-t-il quand le téléphone sonne cent fois par jour ?
+* **Question 2 :** diapositive « ELK : du journal brut à la réponse », ligne « À prévoir ». Pensez aussi à ce que contient le coffre de l'Atelier 05.
+
+</details>
+
 <div class="admonition example" markdown>
 <p class="admonition-title"><strong>Côté décision : centraliser les journaux ?</strong></p>
 
@@ -269,7 +346,7 @@ docker compose stop
 * Un **plan de monitoring** tient en quatre colonnes : quoi, seuil, qui, première action. Une alerte sans action est du bruit.
 * Les journaux disent *pourquoi* ; les **métriques** (Prometheus, CloudWatch) disent *combien* et *depuis quand*. Les deux se complètent.
 
-L'équipe voit, comprend et répare. Il reste à partager tout cela : c'est le rôle du robot de l'Atelier 07.
+L'équipe voit, comprend et répare. Mais Hugo reste le seul à savoir lancer un déploiement, et Nora apprend les incidents par hasard. Comment agir vite, toute l'équipe ensemble, au même endroit ? C'est le rôle du robot de l'Atelier 07.
 
 ---
 
