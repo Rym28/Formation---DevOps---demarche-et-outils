@@ -15,10 +15,10 @@
         <link rel="canonical" href="https://rym28.github.io/Formation---DevOps---demarche-et-outils/labs/02-usine-logicielle-ci/">
       
       
-        <link rel="prev" href="../01-4-images-docker/">
+        <link rel="prev" href="../02-0-git/">
       
       
-        <link rel="next" href="../02-bis-git-remise-a-niveau/">
+        <link rel="next" href="../03-cloud-terraform/">
       
       
         
@@ -784,6 +784,34 @@
                 
   
   
+  
+  
+    <li class="md-nav__item">
+      <a href="../02-0-git/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Atelier Git : les gestes de base
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
     
   
   
@@ -963,17 +991,6 @@
 </li>
       
         <li class="md-nav__item">
-  <a href="#exercice-6-proposer-son-travail-dans-une-merge-request" class="md-nav__link">
-    <span class="md-ellipsis">
-      
-        Exercice 6 : Proposer son travail dans une Merge Request
-      
-    </span>
-  </a>
-  
-</li>
-      
-        <li class="md-nav__item">
   <a href="#a-retenir" class="md-nav__link">
     <span class="md-ellipsis">
       
@@ -1010,34 +1027,6 @@
   
 </nav>
       
-    </li>
-  
-
-              
-            
-              
-                
-  
-  
-  
-  
-    <li class="md-nav__item">
-      <a href="../02-bis-git-remise-a-niveau/" class="md-nav__link">
-        
-  
-  
-  <span class="md-ellipsis">
-    
-  
-    Atelier 02 bis : Git (facultatif)
-  
-
-    
-  </span>
-  
-  
-
-      </a>
     </li>
   
 
@@ -1495,17 +1484,6 @@
 </li>
       
         <li class="md-nav__item">
-  <a href="#exercice-6-proposer-son-travail-dans-une-merge-request" class="md-nav__link">
-    <span class="md-ellipsis">
-      
-        Exercice 6 : Proposer son travail dans une Merge Request
-      
-    </span>
-  </a>
-  
-</li>
-      
-        <li class="md-nav__item">
   <a href="#a-retenir" class="md-nav__link">
     <span class="md-ellipsis">
       
@@ -1566,7 +1544,6 @@
 <li><strong>Tracer</strong> une image du registre jusqu'au commit qui l'a produite.</li>
 <li><strong>Ajouter</strong> une étape de <strong>sécurité</strong> au pipeline : l'analyse des vulnérabilités de l'image (Trivy).</li>
 <li><strong>Constater</strong> qu'un test en échec <strong>bloque</strong> la publication de l'image.</li>
-<li><strong>Proposer</strong> son travail dans une <em>Merge Request</em> et <strong>relire</strong> celui d'un collègue.</li>
 </ul>
 <div class="admonition note">
 <p class="admonition-title"><strong>Prérequis et modalités</strong></p>
@@ -1627,14 +1604,9 @@
 <td style="text-align: left;"><code>git push</code></td>
 <td style="text-align: left;">envoie la branche à GitLab, qui lance le pipeline</td>
 </tr>
-<tr>
-<td style="text-align: left;">Proposer</td>
-<td style="text-align: left;">Merge Request, dans GitLab</td>
-<td style="text-align: left;">demande une relecture avant d'entrer dans <code>main</code></td>
-</tr>
 </tbody>
 </table>
-<p>Toutes les commandes sont données dans l'atelier. Vous découvrez Git et voulez pratiquer ? L'<a href="../02-bis-git-remise-a-niveau/">Atelier 02 bis</a>, facultatif, reprend tout depuis le début.</p>
+<p>Toutes les commandes sont données dans l'atelier. Ces gestes, vous les avez pratiqués à l'<a href="../02-0-git/">Atelier Git</a>.</p>
 </div>
 <hr />
 <h2 id="etape-0-preparer-le-terminal-bootstrap">Étape 0 : Préparer le terminal <code>bootstrap</code><a class="headerlink" href="#etape-0-preparer-le-terminal-bootstrap" title="Permanent link">&para;</a></h2>
@@ -2172,31 +2144,6 @@
 </ol>
 </div>
 <hr />
-<h2 id="exercice-6-proposer-son-travail-dans-une-merge-request">Exercice 6 : Proposer son travail dans une Merge Request<a class="headerlink" href="#exercice-6-proposer-son-travail-dans-une-merge-request" title="Permanent link">&para;</a></h2>
-<div class="admonition abstract">
-<p class="admonition-title"><strong>Ce que vous allez comprendre</strong></p>
-<ul>
-<li>Personne ne pousse sur <code>main</code> : on <strong>propose</strong> une modification, la machine vérifie, un collègue relit.</li>
-<li>La <em>Merge Request</em> réunit au même endroit le code, le résultat du pipeline et la discussion.</li>
-</ul>
-</div>
-<p><strong>À faire :</strong> quand votre pipeline est vert, ouvrez une Merge Request, puis échangez vos relectures en binôme.</p>
-<ol>
-<li>Dans GitLab : <strong>Code</strong> → <strong>Merge requests</strong> → <strong>New merge request</strong>.</li>
-<li>Branche source : <code>ci/&lt;prenom&gt;</code> ; branche cible : <code>main</code>. Cliquez sur <strong>Compare branches and continue</strong>.</li>
-<li>Titre : <code>CI : tester, construire et analyser l'API (&lt;prenom&gt;)</code>. Dans la description, dites en une phrase <strong>pourquoi</strong>.</li>
-<li>Choisissez votre binôme dans <strong>Reviewer</strong>, puis <strong>Create merge request</strong>.</li>
-<li>Chez votre binôme : onglet <strong>Changes</strong>, posez une question sur une ligne du pipeline, répondez à la sienne.</li>
-</ol>
-<p>Ne cherchez pas à fusionner : <code>main</code> est partagée par toute la salle, et seuls les responsables du projet fusionnent. C'est la règle que vous trouverez dans beaucoup d'entreprises.</p>
-<div class="admonition question">
-<p class="admonition-title"><strong>À vous de répondre</strong></p>
-<ol>
-<li>Qu'est-ce que la machine a déjà vérifié avant que votre binôme ouvre la Merge Request ? Que lui reste-t-il à regarder ?</li>
-<li>Et chez vous, qui relit une modification avant la production ? Où en reste-t-il une trace ?</li>
-</ol>
-</div>
-<hr />
 <div class="admonition example">
 <p class="admonition-title"><strong>Côté décision : que rapporte une usine logicielle ?</strong></p>
 <table>
@@ -2246,7 +2193,6 @@
 <li class="task-list-item"><label class="task-list-control"><input type="checkbox" disabled/><span class="task-list-indicator"></span></label> L'image <code>api:&lt;SHA court&gt;</code> est dans le Container Registry, et vous avez retrouvé le commit qui porte le même numéro.</li>
 <li class="task-list-item"><label class="task-list-control"><input type="checkbox" disabled/><span class="task-list-indicator"></span></label> Le pipeline a trois stages, <code>test</code>, <code>image</code> et <code>scan</code>, et vous savez lire le tableau de Trivy dans le journal de <code>scan-api</code>.</li>
 <li class="task-list-item"><label class="task-list-control"><input type="checkbox" disabled/><span class="task-list-indicator"></span></label> Le pipeline de la régression est rouge sur <code>tests</code>, sans exécution de <code>image-api</code> ni de <code>scan-api</code> ; celui du <code>revert</code> est de nouveau vert.</li>
-<li class="task-list-item"><label class="task-list-control"><input type="checkbox" disabled/><span class="task-list-indicator"></span></label> Votre Merge Request est ouverte, et vous avez commenté celle de votre binôme.</li>
 </ul>
 <hr />
 <p>👉 Rendez-vous à l'<a href="../03-cloud-terraform/">Atelier 03 : Créer des serveurs dans le cloud avec Terraform</a>.</p>
