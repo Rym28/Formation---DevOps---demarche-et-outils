@@ -89,8 +89,9 @@ cat socle.sh
 | :--- | :--- |
 | `#!/bin/bash` | c'est un script, lu par le terminal Linux |
 | `set -e` | s'arrêter à la première erreur |
-| `apt-get update`, puis `apt-get install … git postgresql-client` | installer Git et le client PostgreSQL, les mêmes pour toute l'équipe |
-| `echo "Socle prêt : …"` | afficher les versions installées, pour vérifier |
+| `apt-get update` | mettre à jour la liste des logiciels disponibles |
+| `apt-get install -y git postgresql-client` | installer Git et le client PostgreSQL ; `-y` répond « oui » à la place de l'utilisateur |
+| `echo "Socle prêt"`, `git --version`, `psql --version` | afficher « Socle prêt », puis les versions installées, pour vérifier |
 
 Pas besoin de savoir écrire ce script : retenez **son nom** et **ce qu'il installe**.
 
@@ -136,7 +137,7 @@ micro Vagrantfile
 time vagrant up
 ```
 
-Résultat attendu : `Socle prêt : git version …, psql (PostgreSQL) 16…`. Puis `time` affiche trois durées : lisez la ligne `real`, le temps réellement écoulé. Notez-le : vous le comparerez aux deux jours de Léa, et à la recréation de l'exercice 2.
+Résultat attendu : beaucoup de lignes d'installation défilent, puis `Socle prêt`, `git version 2.43…` et `psql (PostgreSQL) 16…`. Puis `time` affiche trois durées : lisez la ligne `real`, le temps réellement écoulé. Notez-le : vous le comparerez aux deux jours de Léa, et à la recréation de l'exercice 2.
 
 **À faire :** entrez dans la machine, créez un fichier dans le dossier partagé, puis ressortez.
 

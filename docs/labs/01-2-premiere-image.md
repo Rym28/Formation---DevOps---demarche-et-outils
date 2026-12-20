@@ -276,4 +276,4 @@ Une page, c'est une boîte. Mais Padel365 en a trois : une base de données, une
 
 ---
 
-👉 Rendez-vous à la [partie 3 : Padel365 complète avec Docker Compose](01-3-docker-compose.md).
+👉 Rendez-vous à la [partie 3 : Lire le Dockerfile de l'API](01-3-dockerfile-api.md).

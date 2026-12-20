@@ -26,7 +26,6 @@ Tout le contenu de la formation est publié sur le site :
 | 06 | Comprendre un incident | ELK |
 | 07 | Déployer depuis la messagerie | Hubot |
 
-Facultatif : 01, partie 4 (le vrai Dockerfile de l'API).
 
 ## Contenu du dépôt
 

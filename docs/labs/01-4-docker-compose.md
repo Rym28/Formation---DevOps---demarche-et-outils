@@ -1,4 +1,4 @@
-# Atelier 01, partie 3 : Tout l'environnement avec Docker Compose
+# Atelier 01, partie 4 : Tout l'environnement avec Docker Compose
 
 ### Objectifs Pédagogiques :
 * **Décrire** une application complète (base, API, site) dans un seul fichier, `compose.yaml`.
@@ -11,7 +11,7 @@
 * **Objectif de la formation :** 6 · standardiser les livrables (chapitre 2, la virtualisation des environnements).
 * **Environnement :** celui de l'[Atelier 00](00-preparer-environnement.md). Docker est installé sur `bootstrap`.
 * **Créé à l'Atelier 00 :** votre jeton d'accès GitLab.
-* Les mots image, conteneur et Dockerfile sont expliqués à la [partie 2](01-2-premiere-image.md).
+* Les mots image, conteneur et Dockerfile sont expliqués aux [parties 2](01-2-premiere-image.md) et [partie 3](01-3-dockerfile-api.md).
 * Le libellé en gras au-dessus de chaque bloc indique le terminal et le **dossier** où vous placer.
 
 </div>
@@ -59,12 +59,12 @@ ssh bootstrap
 
 ```bash
 # Prépare l'atelier et affiche l'adresse à ouvrir dans votre navigateur
-atelier 01-3
+atelier 01-4
 # Se connecte au registre d'images : votre identifiant GitLab, puis votre jeton
 docker login $REGISTRE
 ```
 
-Résultat attendu : `Login Succeeded`. **Notez l'adresse** affichée par `atelier 01-3` (`http://…:8080`) : elle sert dans tout l'atelier.
+Résultat attendu : `Login Succeeded`. **Notez l'adresse** affichée par `atelier 01-4` (`http://…:8080`) : elle sert dans tout l'atelier.
 
 ---
 
@@ -80,7 +80,7 @@ Résultat attendu : `Login Succeeded`. **Notez l'adresse** affichée par `atelie
 
 **À faire :** ouvrez `compose.yaml`. Lisez-le de haut en bas, puis remplacez les trois `???`.
 
-**Terminal `bootstrap`, dossier `~/atelier-01-3`**
+**Terminal `bootstrap`, dossier `~/atelier-01-4`**
 
 ```bash
 # Remplacez les trois ??? (Ctrl+S pour enregistrer, Ctrl+Q pour quitter)
@@ -118,7 +118,7 @@ micro compose.yaml
 
 **À faire :** démarrez l'application, puis rechargez la page dans votre navigateur.
 
-**Terminal `bootstrap`, dossier `~/atelier-01-3`**
+**Terminal `bootstrap`, dossier `~/atelier-01-4`**
 
 ```bash
 # Télécharge les images, démarre les trois services et attend qu'ils soient prêts
@@ -134,7 +134,7 @@ Résultat attendu : trois services `Up`, et le classement des joueurs dans votre
 <details class="tip" markdown>
 <summary><strong>Indice : une erreur au démarrage</strong></summary>
 
-* **`invalid`, `must be`…** : un `???` reste dans le fichier, ou un espace a bougé. Rouvrez `compose.yaml` et comparez avec la réponse. Trop de changements ? `atelier 01-3` redonne un fichier neuf.
+* **`invalid`, `must be`…** : un `???` reste dans le fichier, ou un espace a bougé. Rouvrez `compose.yaml` et comparez avec la réponse. Trop de changements ? `atelier 01-4` redonne un fichier neuf.
 * **`denied` ou `unauthorized`** : la connexion au registre a échoué. Relancez `docker login $REGISTRE`.
 * **`api` est `unhealthy`** : le nom de la base (②) est mal écrit. Corrigez, puis relancez `docker compose up -d --wait`.
 * **La page ne s'ouvre pas** : vérifiez l'adresse : `http://` et non `https://`, port `8080`.
@@ -154,7 +154,7 @@ Résultat attendu : trois services `Up`, et le classement des joueurs dans votre
 
 **À faire :** dans Padel365, ouvrez la page **Joueurs** et ajoutez un joueur à votre prénom. Puis supprimez et recréez toute l'application.
 
-**Terminal `bootstrap`, dossier `~/atelier-01-3`**
+**Terminal `bootstrap`, dossier `~/atelier-01-4`**
 
 ```bash
 # Supprime les trois conteneurs
@@ -167,7 +167,7 @@ Rechargez la page **Joueurs** : votre joueur est-il toujours là ?
 
 **À faire :** recommencez, en supprimant **aussi le volume**.
 
-**Terminal `bootstrap`, dossier `~/atelier-01-3`**
+**Terminal `bootstrap`, dossier `~/atelier-01-4`**
 
 ```bash
 # Supprime les conteneurs ET le volume (-v)
@@ -192,7 +192,7 @@ Rechargez encore la page **Joueurs**.
 
 **À faire :** arrêtez la base, rechargez la page, puis remettez-la en marche.
 
-**Terminal `bootstrap`, dossier `~/atelier-01-3`**
+**Terminal `bootstrap`, dossier `~/atelier-01-4`**
 
 ```bash
 # Arrête la base de données
@@ -241,7 +241,7 @@ docker compose down -v
 * Les données durables vont dans un **volume**.
 * Compose pilote **une seule machine** : parfait pour un poste ou une petite recette.
 
-À la partie 2, vous avez fabriqué votre image à la main, puis vous avez lu en cours le Dockerfile de l'API. Les images `api:1.4.0` et `web:1.4.0`, elles, sont fabriquées par une **usine logicielle**, qui les teste à chaque modification du code. C'est l'Atelier 02.
+À la partie 2, vous avez fabriqué votre image à la main ; à la partie 3, vous avez lu le Dockerfile de l'API. Les images `api:1.4.0` et `web:1.4.0`, elles, sont fabriquées par une **usine logicielle**, qui les teste à chaque modification du code. C'est l'Atelier 02.
 
 ---
 
@@ -253,4 +253,4 @@ docker compose down -v
 
 ---
 
-👉 Rendez-vous à l'[Atelier 02 : L'usine logicielle teste, construit et analyse](02-usine-logicielle-ci.md). Groupe en avance : [partie 4 (facultative), le vrai Dockerfile de l'API](01-4-images-docker.md).
+👉 Rendez-vous à l'[Atelier 02 : L'usine logicielle teste, construit et analyse](02-usine-logicielle-ci.md).

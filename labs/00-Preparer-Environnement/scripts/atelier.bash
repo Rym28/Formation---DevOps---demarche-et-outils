@@ -3,8 +3,8 @@
 #
 #   atelier 04      prépare l'Atelier 04, quel que soit le point de départ
 #
-# Ateliers 01-4, git, 02, 03, 04 : le dépôt ~/padel365, sur la branche de départ de l'atelier.
-# Ateliers 01-1 à 01-3, 05, 06, 07 : un dossier de travail (~/atelier-05), avec les fichiers de départ.
+# Ateliers 01-3, git, 02, 03, 04 : le dépôt ~/padel365, sur la branche de départ de l'atelier.
+# Ateliers 01-1, 01-2, 01-4, 05, 06, 07 : un dossier de travail (~/atelier-05), avec les fichiers de départ.
 # La commande crée aussi ce que l'atelier suppose déjà là : serveurs EC2, socle, Padel365 déployée.
 # Relancée, elle met de côté l'essai précédent et repart de zéro.
 # C'est une fonction (et non un script) : elle change de dossier et définit des variables.
@@ -22,7 +22,8 @@ atelier() {
 
   # Ces ateliers travaillent dans ~/padel365, sur une branche de départ
   case "$n" in
-    01-4) _atelier_padel365 pratique-3.1-depart || return 1 ;;
+    01-3) _atelier_padel365 pratique-3.1-depart || return 1
+          cp "$labs"/01-*/3-Dockerfile-API/depart/api/Dockerfile api/Dockerfile && echo "    Dockerfile multi-stage déposé : api/Dockerfile" ;;
     02)   _atelier_padel365 main || return 1
           cp "$labs"/02-Usine-*/depart/gitlab-ci.yml .gitlab-ci.yml && echo "    Pipeline à compléter : .gitlab-ci.yml" ;;
     git)  _atelier_padel365 main || return 1 ;;
@@ -34,7 +35,7 @@ atelier() {
           else _atelier_padel365 pratique-ansible-depart || return 1; fi
           _atelier_machines || return 1; cd ansible || return 1 ;;
   esac
-  case "$n" in 01-4|git|02|03|04) echo "==> Prêt pour l'Atelier $n (dossier : $(pwd))"; return 0 ;; esac
+  case "$n" in 01-3|git|02|03|04) echo "==> Prêt pour l'Atelier $n (dossier : $(pwd))"; return 0 ;; esac
 
   # Ateliers propres à MG708 : un dossier de travail neuf, l'essai précédent est gardé
   d=~/atelier-$n
@@ -50,7 +51,7 @@ atelier() {
           # La machine de base, une fois pour toutes : elle remplace la « box » que Vagrant téléchargerait
           docker build -q -t padel365/poste .base >/dev/null || { echo "Machine de base impossible à préparer : relancez la commande."; return 1; } ;;
     01-2) _atelier_port_8080; _atelier_liberer; cp -r "$labs"/01-*/2-Premiere-Image/depart/. . ; _atelier_adresse ;;
-    01-3) _atelier_port_8080; _atelier_liberer; cp -r "$labs"/01-*/3-Docker-Compose/depart/. . ; _atelier_compose; _atelier_adresse ;;
+    01-4) _atelier_port_8080; _atelier_liberer; cp -r "$labs"/01-*/4-Docker-Compose/depart/. . ; _atelier_compose; _atelier_adresse ;;
     05) _atelier_ansible; cp -r "$labs"/05-*/depart/. . ; rm -f secrets.yml ~/.secrets-padel365.yml
         _atelier_serveurs || return 1; _atelier_socle || return 1; _atelier_vider ;;
     06) _atelier_port_8080; _atelier_ansible; cp -r "$labs"/06-*/depart/. .
@@ -170,7 +171,7 @@ _atelier_kibana() {
   echo "    (à relire avec : cat ~/atelier-06/kibana.txt)"
 }
 
-# Ateliers 01-2 et 01-3 : un essai précédent est effacé, pour libérer le port 8080
+# Ateliers 01-2 et 01-4 : un essai précédent est effacé, pour libérer le port 8080
 _atelier_liberer() {
   DB_PASSWORD=x docker compose -p padel365 down -v --remove-orphans >/dev/null 2>&1
   docker rm -f accueil >/dev/null 2>&1

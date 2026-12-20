@@ -1,7 +1,11 @@
 #!/bin/bash
-# Le socle du poste de développement : les mêmes outils, dans les mêmes versions, pour toute l'équipe
+# Le socle du poste de développement : les mêmes outils pour toute l'équipe
 set -e
-export DEBIAN_FRONTEND=noninteractive
-apt-get update -q >/dev/null
-apt-get install -y -q git postgresql-client >/dev/null 2>&1
-echo "Socle prêt : $(git --version), $(psql --version)"
+# 1. Met à jour la liste des logiciels disponibles
+apt-get update
+# 2. Installe Git et le client PostgreSQL (psql)
+apt-get install -y git postgresql-client
+# 3. Affiche les versions installées, pour vérifier
+echo "Socle prêt"
+git --version
+psql --version

@@ -34,7 +34,7 @@ L'équipe veut que **chaque commit** soit testé, puis transformé en une image 
 | **`.gitlab-ci.yml`** | le fichier YAML, dans le dépôt, qui décrit ces étapes |
 | **Runner** | la machine qui fait le travail du pipeline ; ici, `usine-ci`, partagée par la salle |
 | **Maven** | l'outil de Léa pour le Java : il compile et lance les tests (vu avant le déjeuner, avec le Dockerfile de l'API) |
-| **Registre** | l'endroit où GitLab range les images fabriquées (vu à l'Atelier 01, partie 3) |
+| **Registre** | l'endroit où GitLab range les images fabriquées (vous y avez publié votre image à l'Atelier 01, partie 3 : `docker login`, `docker tag`, `docker push`) |
 | **Trivy** | un outil qui cherche les failles connues dans une image |
 
 ```text
