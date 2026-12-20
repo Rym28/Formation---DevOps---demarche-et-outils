@@ -18,7 +18,7 @@
         <link rel="prev" href="../00-preparer-environnement/">
       
       
-        <link rel="next" href="../01-2-docker-compose/">
+        <link rel="next" href="../01-2-premiere-image/">
       
       
         
@@ -618,6 +618,8 @@
       
         
       
+        
+      
     
     
     
@@ -892,14 +894,14 @@
   
   
     <li class="md-nav__item">
-      <a href="../01-2-docker-compose/" class="md-nav__link">
+      <a href="../01-2-premiere-image/" class="md-nav__link">
         
   
   
   <span class="md-ellipsis">
     
   
-    Atelier 01, partie 2 : Docker Compose
+    Atelier 01, partie 2 : Ma première image
   
 
     
@@ -920,14 +922,42 @@
   
   
     <li class="md-nav__item">
-      <a href="../01-3-images-docker/" class="md-nav__link">
+      <a href="../01-3-docker-compose/" class="md-nav__link">
         
   
   
   <span class="md-ellipsis">
     
   
-    Atelier 01, partie 3 : Images Docker (facultative)
+    Atelier 01, partie 3 : Docker Compose
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../01-4-images-docker/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Atelier 01, partie 4 : Dockerfile de l'API (facultative)
   
 
     
@@ -1534,7 +1564,7 @@
 <p><strong>Terminal <code>bootstrap</code>, dossier <code>~</code></strong></p>
 <div class="language-bash highlight"><pre><span></span><code><span id="__span-2-1"><a id="__codelineno-2-1" name="__codelineno-2-1" href="#__codelineno-2-1"></a><span class="c1"># Prépare l'atelier dans un dossier neuf</span>
 </span><span id="__span-2-2"><a id="__codelineno-2-2" name="__codelineno-2-2" href="#__codelineno-2-2"></a>atelier<span class="w"> </span><span class="m">01</span>-1
-</span><span id="__span-2-3"><a id="__codelineno-2-3" name="__codelineno-2-3" href="#__codelineno-2-3"></a><span class="c1"># Les trois fichiers : Dockerfile, socle.sh, Vagrantfile</span>
+</span><span id="__span-2-3"><a id="__codelineno-2-3" name="__codelineno-2-3" href="#__codelineno-2-3"></a><span class="c1"># Les deux fichiers : socle.sh et Vagrantfile</span>
 </span><span id="__span-2-4"><a id="__codelineno-2-4" name="__codelineno-2-4" href="#__codelineno-2-4"></a>ls
 </span></code></pre></div>
 <hr />
@@ -1561,10 +1591,8 @@
 <h3 id="etape-2-creer-la-machine-et-y-entrer">Étape 2 : Créer la machine et y entrer<a class="headerlink" href="#etape-2-creer-la-machine-et-y-entrer" title="Permanent link">&para;</a></h3>
 <p><strong>À faire :</strong> créez la machine. <code>time</code> affiche la durée à la fin.</p>
 <p><strong>Terminal <code>bootstrap</code>, dossier <code>~/atelier-01-1</code></strong></p>
-<div class="language-bash highlight"><pre><span></span><code><span id="__span-4-1"><a id="__codelineno-4-1" name="__codelineno-4-1" href="#__codelineno-4-1"></a><span class="c1"># Construit la machine de base à partir du Dockerfile (une fois pour toutes)</span>
-</span><span id="__span-4-2"><a id="__codelineno-4-2" name="__codelineno-4-2" href="#__codelineno-4-2"></a>docker<span class="w"> </span>build<span class="w"> </span>-t<span class="w"> </span>padel365/poste<span class="w"> </span>.
-</span><span id="__span-4-3"><a id="__codelineno-4-3" name="__codelineno-4-3" href="#__codelineno-4-3"></a><span class="c1"># Démarre une machine à partir de cette base, puis joue socle.sh</span>
-</span><span id="__span-4-4"><a id="__codelineno-4-4" name="__codelineno-4-4" href="#__codelineno-4-4"></a><span class="nb">time</span><span class="w"> </span>vagrant<span class="w"> </span>up
+<div class="language-bash highlight"><pre><span></span><code><span id="__span-4-1"><a id="__codelineno-4-1" name="__codelineno-4-1" href="#__codelineno-4-1"></a><span class="c1"># Démarre une machine, puis joue socle.sh</span>
+</span><span id="__span-4-2"><a id="__codelineno-4-2" name="__codelineno-4-2" href="#__codelineno-4-2"></a><span class="nb">time</span><span class="w"> </span>vagrant<span class="w"> </span>up
 </span></code></pre></div>
 <p>Résultat attendu : <code>Socle prêt : git version …, psql (PostgreSQL) 16…</code>, puis la durée sur la ligne <code>real</code>.</p>
 <p><strong>À faire :</strong> entrez dans la machine, créez un fichier dans le dossier partagé, puis ressortez.</p>
@@ -1584,7 +1612,7 @@
 <details class="tip">
 <summary><strong>Indice : <code>vagrant up</code> échoue</strong></summary>
 <ul>
-<li><strong><code>padel365/poste</code> … pull access denied</strong> : la machine de base n'est pas construite ; lancez <code>docker build -t padel365/poste .</code>.</li>
+<li><strong><code>padel365/poste</code> … pull access denied</strong> : la machine de base manque ; relancez <code>atelier 01-1</code>, puis complétez de nouveau le <code>???</code>.</li>
 <li><strong><code>path</code> … does not exist</strong> : le <code>???</code> est mal remplacé ; le nom exact est <code>socle.sh</code>.</li>
 <li><strong>Une erreur de téléchargement</strong> : relancez <code>vagrant up --provision</code>, il reprend où il s'est arrêté.</li>
 <li><strong>Machine dans un état bizarre</strong> : <code>vagrant destroy -f</code>, puis <code>vagrant up</code>.</li>
@@ -1665,7 +1693,7 @@
 <td style="text-align: left;">Décrite par</td>
 <td style="text-align: left;">un fichier Terraform, <code>main.tf</code></td>
 <td style="text-align: left;"><code>Vagrantfile</code></td>
-<td style="text-align: left;"><code>Dockerfile</code>, <code>compose.yaml</code></td>
+<td style="text-align: left;">un <code>Dockerfile</code> (partie 2)</td>
 </tr>
 <tr>
 <td style="text-align: left;">Système d'exploitation</td>
@@ -1743,7 +1771,7 @@
 <li class="task-list-item"><label class="task-list-control"><input type="checkbox" disabled/><span class="task-list-indicator"></span></label> Vous savez dire quand choisir une VM du cloud, Vagrant ou un conteneur.</li>
 </ul>
 <hr />
-<p>👉 Rendez-vous à l'<a href="../01-2-docker-compose/">Atelier 01, partie 2 : Tout l'environnement avec Docker Compose</a>.</p>
+<p>👉 Rendez-vous à l'<a href="../01-2-premiere-image/">Atelier 01, partie 2 : Ma première image Docker</a>.</p>
 
 
 

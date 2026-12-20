@@ -15,7 +15,7 @@
         <link rel="canonical" href="https://rym28.github.io/Formation---DevOps---demarche-et-outils/labs/02-usine-logicielle-ci/">
       
       
-        <link rel="prev" href="../01-3-images-docker/">
+        <link rel="prev" href="../01-4-images-docker/">
       
       
         <link rel="next" href="../02-bis-git-remise-a-niveau/">
@@ -618,6 +618,8 @@
       
         
       
+        
+      
     
     
     
@@ -701,14 +703,14 @@
   
   
     <li class="md-nav__item">
-      <a href="../01-2-docker-compose/" class="md-nav__link">
+      <a href="../01-2-premiere-image/" class="md-nav__link">
         
   
   
   <span class="md-ellipsis">
     
   
-    Atelier 01, partie 2 : Docker Compose
+    Atelier 01, partie 2 : Ma première image
   
 
     
@@ -729,14 +731,42 @@
   
   
     <li class="md-nav__item">
-      <a href="../01-3-images-docker/" class="md-nav__link">
+      <a href="../01-3-docker-compose/" class="md-nav__link">
         
   
   
   <span class="md-ellipsis">
     
   
-    Atelier 01, partie 3 : Images Docker (facultative)
+    Atelier 01, partie 3 : Docker Compose
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../01-4-images-docker/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Atelier 01, partie 4 : Dockerfile de l'API (facultative)
   
 
     
@@ -1551,7 +1581,7 @@
 </div>
 <hr />
 <h2 id="contexte-metier">Contexte Métier<a class="headerlink" href="#contexte-metier" title="Permanent link">&para;</a></h2>
-<p>À l'Atelier 01, Padel365 se lance en une commande, à partir d'images déjà prêtes. Mais qui construit ces images ? Rappelez-vous l'Activité 1 : l'attente la plus longue se trouve entre « le code est prêt » et « la version est testable ». Aujourd'hui, Léa, sur son poste, quand elle y pense, parfois sans lancer les tests. Personne ne sait de quel commit vient l'image qui tourne.</p>
+<p>À l'Atelier 01, vous avez fabriqué une petite image à la main, puis lancé Padel365 avec des images déjà prêtes. Mais qui construit ces images, à chaque modification ? Rappelez-vous l'Activité 1 : l'attente la plus longue se trouve entre « le code est prêt » et « la version est testable ». Aujourd'hui, Léa, sur son poste, quand elle y pense, parfois sans lancer les tests. Personne ne sait de quel commit vient l'image qui tourne.</p>
 <p>L'équipe veut que <strong>chaque commit</strong> soit testé, puis transformé en une image <strong>unique</strong>, rangée dans le registre sous le nom de son commit. L'image devient l'artefact idéal : construite une fois, promue telle quelle de la recette à la production.</p>
 <div class="language-text highlight"><pre><span></span><code><span id="__span-0-1"><a id="__codelineno-0-1" name="__codelineno-0-1" href="#__codelineno-0-1"></a>git push ──► GitLab ──► pipeline ──► runner ── tests (Maven) ──► image api:&lt;commit&gt; ──► registre ──► scan (Trivy)
 </span><span id="__span-0-2"><a id="__codelineno-0-2" name="__codelineno-0-2" href="#__codelineno-0-2"></a>                         .gitlab-ci.yml       (usine-ci)          échec = pas d'image                 failles connues ?

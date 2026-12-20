@@ -12,10 +12,10 @@
         <meta name="author" content="Rym Regaieg">
       
       
-        <link rel="canonical" href="https://rym28.github.io/Formation---DevOps---demarche-et-outils/labs/01-3-images-docker/">
+        <link rel="canonical" href="https://rym28.github.io/Formation---DevOps---demarche-et-outils/labs/01-4-images-docker/">
       
       
-        <link rel="prev" href="../01-2-docker-compose/">
+        <link rel="prev" href="../01-3-docker-compose/">
       
       
         <link rel="next" href="../02-usine-logicielle-ci/">
@@ -29,7 +29,7 @@
     
     
       
-        <title>Atelier 01, partie 3 : Images Docker (facultative) - DevOps : démarche et outils (MG708)</title>
+        <title>Atelier 01, partie 4 : Dockerfile de l'API (facultative) - DevOps : démarche et outils (MG708)</title>
       
     
     
@@ -82,7 +82,7 @@
     <div data-md-component="skip">
       
         
-        <a href="#atelier-01-partie-3-facultative-construire-les-images-de-padel365" class="md-skip">
+        <a href="#atelier-01-partie-4-facultative-le-vrai-dockerfile-de-lapi" class="md-skip">
           Aller au contenu
         </a>
       
@@ -118,7 +118,7 @@
         <div class="md-header__topic" data-md-component="header-topic">
           <span class="md-ellipsis">
             
-              Atelier 01, partie 3 : Images Docker (facultative)
+              Atelier 01, partie 4 : Dockerfile de l'API (facultative)
             
           </span>
         </div>
@@ -618,6 +618,8 @@
       
         
       
+        
+      
     
     
     
@@ -701,14 +703,42 @@
   
   
     <li class="md-nav__item">
-      <a href="../01-2-docker-compose/" class="md-nav__link">
+      <a href="../01-2-premiere-image/" class="md-nav__link">
         
   
   
   <span class="md-ellipsis">
     
   
-    Atelier 01, partie 2 : Docker Compose
+    Atelier 01, partie 2 : Ma première image
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../01-3-docker-compose/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Atelier 01, partie 3 : Docker Compose
   
 
     
@@ -745,7 +775,7 @@
   <span class="md-ellipsis">
     
   
-    Atelier 01, partie 3 : Images Docker (facultative)
+    Atelier 01, partie 4 : Dockerfile de l'API (facultative)
   
 
     
@@ -763,7 +793,7 @@
   <span class="md-ellipsis">
     
   
-    Atelier 01, partie 3 : Images Docker (facultative)
+    Atelier 01, partie 4 : Dockerfile de l'API (facultative)
   
 
     
@@ -1562,7 +1592,7 @@
   
 
 
-<h1 id="atelier-01-partie-3-facultative-construire-les-images-de-padel365">Atelier 01, partie 3 (facultative) : Construire les images de Padel365<a class="headerlink" href="#atelier-01-partie-3-facultative-construire-les-images-de-padel365" title="Permanent link">&para;</a></h1>
+<h1 id="atelier-01-partie-4-facultative-le-vrai-dockerfile-de-lapi">Atelier 01, partie 4 (facultative) : Le vrai Dockerfile de l'API<a class="headerlink" href="#atelier-01-partie-4-facultative-le-vrai-dockerfile-de-lapi" title="Permanent link">&para;</a></h1>
 <h3 id="objectifs-pedagogiques">Objectifs Pédagogiques :<a class="headerlink" href="#objectifs-pedagogiques" title="Permanent link">&para;</a></h3>
 <ul>
 <li><strong>Décrire</strong> la chaîne d'exécution de Docker (client, démon <code>dockerd</code>, <code>containerd</code>, <code>runc</code>) en l'observant sur une machine réelle.</li>
@@ -1583,9 +1613,9 @@
 </div>
 <hr />
 <h2 id="contexte-metier">Contexte Métier<a class="headerlink" href="#contexte-metier" title="Permanent link">&para;</a></h2>
-<p>À la partie 2, vous avez utilisé des images déjà prêtes. Aujourd'hui, l'application s'installe encore à la main : Java 21 chez Léa, Java 17 sur le serveur de recette, et un bug que personne ne reproduit. Chaque nouvel environnement demande deux heures d'installation.</p>
-<p>L'équipe décide de livrer Padel365 sous forme d'<strong>images</strong> : un modèle en lecture seule qui contient le code, ses dépendances et son environnement d'exécution. La même image servira du poste du développeur à la production.</p>
-<div class="language-text highlight"><pre><span></span><code><span id="__span-0-1"><a id="__codelineno-0-1" name="__codelineno-0-1" href="#__codelineno-0-1"></a>Dockerfile ──docker build──► image ──docker push──► registre de l'usine ──docker run / Kubernetes──► conteneurs
+<p>À la partie 2, votre Dockerfile tenait en deux lignes : une page, et un serveur web déjà prêt. L'API de Padel365 demande plus de travail : elle est écrite en Java, et il faut d'abord la <strong>construire</strong>.</p>
+<p>Léa veut une image légère, sans ses outils de construction, et qui ne tourne pas avec tous les droits. La même image servira de son poste à la production.</p>
+<div class="language-text highlight"><pre><span></span><code><span id="__span-0-1"><a id="__codelineno-0-1" name="__codelineno-0-1" href="#__codelineno-0-1"></a>Dockerfile ──docker build──► image ──docker push──► registre de l'usine ──docker run──► conteneurs
 </span><span id="__span-0-2"><a id="__codelineno-0-2" name="__codelineno-0-2" href="#__codelineno-0-2"></a>(la recette)                (le modèle)            (stockage, distribution)                         (les instances)
 </span></code></pre></div>
 <div class="admonition tip">
@@ -1605,13 +1635,13 @@
 </span></code></pre></div>
 <p><strong>Terminal <code>bootstrap</code>, dossier <code>~</code></strong></p>
 <div class="language-bash highlight"><pre><span></span><code><span id="__span-2-1"><a id="__codelineno-2-1" name="__codelineno-2-1" href="#__codelineno-2-1"></a><span class="c1"># Prépare le terminal pour cet atelier (Padel365 à jour, sur la branche de départ)</span>
-</span><span id="__span-2-2"><a id="__codelineno-2-2" name="__codelineno-2-2" href="#__codelineno-2-2"></a>atelier<span class="w"> </span><span class="m">01</span>-3
+</span><span id="__span-2-2"><a id="__codelineno-2-2" name="__codelineno-2-2" href="#__codelineno-2-2"></a>atelier<span class="w"> </span><span class="m">01</span>-4
 </span><span id="__span-2-3"><a id="__codelineno-2-3" name="__codelineno-2-3" href="#__codelineno-2-3"></a><span class="c1"># Liste le dossier de l'API (fichiers cachés compris)</span>
 </span><span id="__span-2-4"><a id="__codelineno-2-4" name="__codelineno-2-4" href="#__codelineno-2-4"></a>ls<span class="w"> </span>-a<span class="w"> </span>api
 </span></code></pre></div>
 <p>Le dossier <code>api</code> ne contient que <code>Dockerfile.simple</code>, <code>pom.xml</code> et <code>src</code> : le Dockerfile multi-stage reste à écrire.</p>
 <details class="info">
-<summary><strong>Que fait la commande <code>atelier 01-3</code> ?</strong></summary>
+<summary><strong>Que fait la commande <code>atelier 01-4</code> ?</strong></summary>
 <p>Elle rend l'atelier <strong>indépendant des précédents</strong> : vous pouvez le commencer même si vous n'avez pas fait les autres.</p>
 <ol>
 <li>Elle met à jour le dépôt de la formation et clone Padel365 dans <code>~/padel365</code> s'il n'y est pas encore (Git demande alors votre identifiant GitLab, puis votre <strong>jeton</strong> comme mot de passe).</li>
@@ -1650,7 +1680,7 @@
 </div>
 <details class="tip">
 <summary><strong>Indice : question 2</strong></summary>
-<p><code>ps -e</code> liste <strong>tous</strong> les processus de la machine, un par ligne : le numéro, le terminal (<code>?</code> : aucun), le temps de calcul, puis le nom. Comptez les lignes <code>nginx</code> : un processus principal et ses processus de travail. Relisez ensuite le bandeau de la diapo « Architecture de Docker » : « Un conteneur n'est pas une petite machine… ».</p>
+<p><code>ps -e</code> liste <strong>tous</strong> les processus de la machine, un par ligne : le numéro, le terminal (<code>?</code> : aucun), le temps de calcul, puis le nom. Comptez les lignes <code>nginx</code> : un processus principal et ses processus de travail.</p>
 </details>
 <hr />
 <h2 id="exercice-2-ecrire-le-dockerfile-de-lapi">Exercice 2 : Écrire le Dockerfile de l'API<a class="headerlink" href="#exercice-2-ecrire-le-dockerfile-de-lapi" title="Permanent link">&para;</a></h2>
