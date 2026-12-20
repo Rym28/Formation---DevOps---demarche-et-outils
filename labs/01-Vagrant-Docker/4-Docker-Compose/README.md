@@ -64,7 +64,7 @@ atelier 01-4
 docker login $REGISTRE
 ```
 
-Résultat attendu : `Login Succeeded`. **Notez l'adresse** affichée par `atelier 01-4` (`http://…:8080`) : elle sert dans tout l'atelier.
+Résultat attendu : `Login Succeeded`. **Notez l'adresse** affichée par `atelier 01-4` : `http://<IP publique de bootstrap>:8080`, la même qu'à la partie 2. Elle sert dans tout l'atelier. Perdue ? `curl -s https://checkip.amazonaws.com` affiche l'IP publique de `bootstrap` : ajoutez `:8080`.
 
 ---
 
@@ -116,7 +116,7 @@ micro compose.yaml
 
 ## Exercice 2 : Tout démarrer en une commande
 
-**À faire :** démarrez l'application, puis rechargez la page dans votre navigateur.
+**À faire :** démarrez l'application, puis ouvrez dans votre navigateur `http://<IP publique de bootstrap>:8080`, l'adresse notée à l'étape 0. Le service `web` y répond : c'est le port ③.
 
 **Terminal `bootstrap`, dossier `~/atelier-01-4`**
 

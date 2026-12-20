@@ -57,6 +57,22 @@ ls
 
 **Notez l'adresse** affichée (`http://…:8080`) : elle sert dans tout l'atelier.
 
+<div class="admonition info" markdown>
+<p class="admonition-title"><strong>D'où vient cette adresse ?</strong></p>
+
+Vos conteneurs tournent sur `bootstrap`, une machine d'AWS, et non sur votre poste. Votre navigateur la joint par :
+
+* son **adresse IP publique** : fixe pendant toute la formation ;
+* le **port 8080** : ouvert dans le pare-feu de `bootstrap` dès sa création.
+
+```text
+navigateur de votre poste ──► http://<IP publique de bootstrap>:8080 ──► bootstrap ──► conteneur (port 80)
+```
+
+Adresse perdue ? Sur `bootstrap`, `curl -s https://checkip.amazonaws.com` affiche l'IP publique : ajoutez `:8080`. Exemple : `http://203.0.113.10:8080`.
+
+</div>
+
 ---
 
 ## Exercice 1 : Lancer une image toute faite
@@ -69,7 +85,7 @@ ls
 
 </div>
 
-**À faire :** lancez un serveur web, puis ouvrez l'adresse notée à l'étape 0 dans votre navigateur.
+**À faire :** lancez un serveur web, puis ouvrez dans votre navigateur l'adresse notée à l'étape 0 : `http://<IP publique de bootstrap>:8080`.
 
 **Terminal `bootstrap`, dossier `~/atelier-01-2`**
 
