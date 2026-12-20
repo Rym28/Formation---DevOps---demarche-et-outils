@@ -67,43 +67,76 @@ ls
 <div class="admonition abstract" markdown>
 <p class="admonition-title"><strong>Ce que vous allez comprendre</strong></p>
 
-* Un `Vagrantfile` répond à trois questions : **quelle** machine de base, **quel** fournisseur, **quelle** configuration.
+* Un `Vagrantfile` répond à trois questions : **quelle** machine de base, **quelle** configuration (le script `socle.sh`), **quel** nom.
 * La configuration (*provisioning*) se joue une fois, à la création.
 
 </div>
 
-### Étape 1 : Lire et compléter
+### Étape 1 : Lire le script d'installation, socle.sh
 
-**À faire :** lisez le script de configuration, puis ouvrez le `Vagrantfile` et remplacez le `???` numéroté ①.
+Une machine neuve est vide : ni Git, ni outil pour parler à la base de données. Plutôt que d'installer ces outils à la main sur chaque poste, l'équipe les a écrits dans un petit script, `socle.sh`. Vagrant le jouera **une fois**, à la création de la machine.
+
+On le lit **avant** le `Vagrantfile`, parce que le `Vagrantfile` ne fait que l'appeler : il faut savoir ce qu'il fait, et comment il s'appelle.
 
 **Terminal `bootstrap`, dossier `~/atelier-01-1`**
 
 ```bash
-# Ce que la machine recevra à sa création
+# Affiche le script que la machine jouera à sa création
 cat socle.sh
-# Remplacez ??? (Ctrl+S pour enregistrer, Ctrl+Q pour quitter)
+```
+
+| Ligne de `socle.sh` | En gros |
+| :--- | :--- |
+| `#!/bin/bash` | c'est un script, lu par le terminal Linux |
+| `set -e` | s'arrêter à la première erreur |
+| `apt-get update`, puis `apt-get install … git postgresql-client` | installer Git et le client PostgreSQL, les mêmes pour toute l'équipe |
+| `echo "Socle prêt : …"` | afficher les versions installées, pour vérifier |
+
+Pas besoin de savoir écrire ce script : retenez **son nom** et **ce qu'il installe**.
+
+### Étape 2 : Compléter le Vagrantfile
+
+**À faire :** ouvrez le `Vagrantfile` et remplacez les trois `???` numérotés ①, ② et ③.
+
+**Terminal `bootstrap`, dossier `~/atelier-01-1`**
+
+```bash
+# Remplacez les ??? (Ctrl+S pour enregistrer, Ctrl+Q pour quitter)
 micro Vagrantfile
 ```
 
-<details class="success" markdown>
-<summary><strong>Réponse : ①</strong></summary>
+| À compléter | Ce qu'on attend | Où trouver la réponse |
+| :--- | :--- | :--- |
+| ① `path: "???"` | le nom du script à jouer à la création | l'étape 1 |
+| ② `define "???"` | le nom de la machine, pour Vagrant | le schéma du contexte : la machine s'appelle « dev » |
+| ③ `hostname = "???"` | le nom de la machine, vu de l'intérieur | le même nom, pour s'y retrouver |
 
-`config.vm.provision "shell", path: "socle.sh"`
+<details class="success" markdown>
+<summary><strong>Réponse : ①, ② et ③</strong></summary>
+
+```ruby
+  config.vm.provision "shell", path: "socle.sh"
+
+  config.vm.define "dev" do |dev|
+    dev.vm.hostname = "dev"
+  end
+```
 
 </details>
 
-### Étape 2 : Créer la machine et y entrer
+### Étape 3 : Créer la machine et y entrer
 
-**À faire :** créez la machine. `time` affiche la durée à la fin.
+**À faire :** créez la machine.
 
 **Terminal `bootstrap`, dossier `~/atelier-01-1`**
 
 ```bash
-# Démarre une machine, puis joue socle.sh
+# time, placé devant une commande, chronomètre cette commande
+# vagrant up crée la machine dev, puis joue socle.sh
 time vagrant up
 ```
 
-Résultat attendu : `Socle prêt : git version …, psql (PostgreSQL) 16…`, puis la durée sur la ligne `real`.
+Résultat attendu : `Socle prêt : git version …, psql (PostgreSQL) 16…`. Puis `time` affiche trois durées : lisez la ligne `real`, le temps réellement écoulé. Notez-le : vous le comparerez aux deux jours de Léa, et à la recréation de l'exercice 2.
 
 **À faire :** entrez dans la machine, créez un fichier dans le dossier partagé, puis ressortez.
 
@@ -130,7 +163,8 @@ exit
 <summary><strong>Indice : <code>vagrant up</code> échoue</strong></summary>
 
 * **`padel365/poste` … pull access denied** : la machine de base manque ; relancez `atelier 01-1`, puis complétez de nouveau le `???`.
-* **`path` … does not exist** : le `???` est mal remplacé ; le nom exact est `socle.sh`.
+* **`path` … does not exist** : le `???` ① est mal remplacé ; le nom exact est `socle.sh`.
+* **L'invite n'affiche pas `vagrant@dev`** : vérifiez ② et ③, écrits `dev`, en minuscules ; puis `vagrant destroy -f` et `vagrant up`.
 * **Une erreur de téléchargement** : relancez `vagrant up --provision`, il reprend où il s'est arrêté.
 * **Machine dans un état bizarre** : `vagrant destroy -f`, puis `vagrant up`.
 
@@ -138,7 +172,7 @@ exit
 
 ---
 
-## Exercice 2 : Jetable et reproductible
+## Exercice 2 : Jeter la machine, puis la refaire à l'identique
 
 <div class="admonition abstract" markdown>
 <p class="admonition-title"><strong>Ce que vous allez comprendre</strong></p>
@@ -175,7 +209,7 @@ vagrant ssh -c "ls /vagrant ~"
 
 Hugo veut essayer une nouvelle version d'un outil **sans risquer** sa machine de travail.
 
-**À faire :** dans le `Vagrantfile`, à la place du commentaire ②, ajoutez une machine `essai` sur le modèle de `dev`, puis créez-la.
+**À faire :** dans le `Vagrantfile`, à la place du commentaire ④, ajoutez une machine `essai` sur le modèle de `dev`, puis créez-la.
 
 **Terminal `bootstrap`, dossier `~/atelier-01-1`**
 
@@ -189,7 +223,7 @@ vagrant status
 ```
 
 <details class="success" markdown>
-<summary><strong>Réponse : ②</strong></summary>
+<summary><strong>Réponse : ④</strong></summary>
 
 ```ruby
   config.vm.define "essai" do |essai|

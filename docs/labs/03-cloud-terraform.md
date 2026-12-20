@@ -31,6 +31,14 @@ L'équipe veut que ses serveurs se recréent **depuis du code**. Un serveur qu'o
 | **03** (ici) | `terraform/` | **Terraform** | **Créer** le réseau et les machines. Déclaratif, avec un **état** : il ne change que l'écart entre le code et la réalité |
 | 04 | `ansible/` | **Ansible** | **Configurer** les machines existantes : paquets, comptes, SSH, Docker. Idempotent : relancé, il ne refait rien |
 
+| Mot | Ce qu'il veut dire, en gros |
+| :--- | :--- |
+| **VPC** | votre réseau privé chez AWS, isolé de celui des autres clients |
+| **Sous-réseau** | une partie de ce réseau, où l'on range les machines |
+| **Passerelle** | la porte entre votre réseau et Internet |
+| **Pare-feu** (groupe de sécurité) | la liste des portes (les ports) ouvertes vers une machine : par exemple SSH, pour s'y connecter |
+| **État** (`terraform.tfstate`) | le carnet où Terraform note ce qu'il a déjà créé |
+
 ```text
 terraform/  (Atelier 03)                             ansible/socle.yml  (Atelier 04)
 VPC + sous-réseau + passerelle + pare-feu   ──►   2 machines Ubuntu   ──►   paquets, compte, SSH durci, Docker

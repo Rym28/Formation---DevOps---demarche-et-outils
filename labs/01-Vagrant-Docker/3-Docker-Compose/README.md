@@ -33,6 +33,17 @@ navigateur ──► web (port 8080) ──► api ──► db (PostgreSQL) ─
 | **Registre** | l'endroit où l'on range les images, ici celui de GitLab |
 | **Volume** | un espace de stockage qui reste quand le conteneur disparaît |
 
+<div class="admonition info" markdown>
+<p class="admonition-title"><strong>Lire un fichier YAML (<code>.yaml</code>)</strong></p>
+
+`compose.yaml` est votre premier fichier **YAML**. Vous en reverrez dans tous les ateliers. Trois règles suffisent pour le lire :
+
+* `nom: valeur` : un réglage et sa valeur (`image: postgres:17-alpine`).
+* Le **décalage** (deux espaces) dit à quoi appartient une ligne : tout ce qui est décalé sous `db:` concerne le service `db`. Jamais de tabulation.
+* Un **tiret** `-` commence un élément de liste (sous `ports:`, chaque ligne `- "…"` est une porte ouverte).
+
+</div>
+
 ---
 
 ## Étape 0 : Préparer le terminal `bootstrap`

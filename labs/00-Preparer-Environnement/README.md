@@ -27,6 +27,17 @@ Votre navigateur -> AWS CloudShell -> ssh bootstrap -> vos serveurs EC2 (créés
                                            +--> usine partagée du formateur (HTTPS) : GitLab + registre d'images + GitLab Runner
 ```
 
+Beaucoup de mots nouveaux ce matin : pas d'inquiétude, chaque outil sera présenté au moment de s'en servir. Pour cet atelier, ceci suffit :
+
+| Mot | Ce qu'il veut dire, en gros | Présenté en détail |
+| :--- | :--- | :--- |
+| **AWS CloudShell** | un terminal Linux, ouvert dans votre navigateur | ici |
+| **`bootstrap`** | votre machine de travail, louée chez AWS, avec tous les outils déjà installés | ici |
+| **`ssh`** | la commande qui ouvre un terminal sur une autre machine | ici |
+| **GitLab** | le site où l'équipe range son code, commun à toute la salle | cet après-midi, avant l'Atelier Git |
+| **Jeton d'accès** | un mot de passe spécial, réservé aux outils, que l'on peut retirer à tout moment | ici |
+| **Registre d'images**, **GitLab Runner** | deux services de GitLab : l'un range les applications prêtes à lancer, l'autre fait le travail des pipelines | cet après-midi, à l'Atelier 02 |
+
 <div class="admonition warning" markdown>
 <p class="admonition-title"><strong>Budget AWS Academy : 50 $ pour toute la formation</strong></p>
 
@@ -149,7 +160,7 @@ Vous êtes connecté quand votre avatar s'affiche dans GitLab et que le projet `
 
 ![GitLab connecté : l'avatar en haut à droite et le projet padel365/padel365 ouvert, encadrés](img/atelier00-gitlab-connecte.png)
 
-**À faire :** créez votre jeton d'accès GitLab. Git, Docker et Ansible, sur `bootstrap`, l'utilisent à la place de votre mot de passe.
+**À faire :** créez votre jeton d'accès GitLab. Les outils des ateliers, sur `bootstrap`, l'utiliseront à la place de votre mot de passe.
 
 1. GitLab → votre avatar → *Edit profile* → *Access* → *Personal access tokens* → *Generate token* → *Legacy token* ;
 2. nom `formation`, portées `read_repository`, `write_repository`, `read_registry` et `write_registry`, puis *Generate token* ;

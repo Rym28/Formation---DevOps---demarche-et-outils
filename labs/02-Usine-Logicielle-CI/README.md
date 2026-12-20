@@ -26,7 +26,16 @@
 
 À l'Atelier 01, vous avez fabriqué une petite image à la main, puis lancé Padel365 avec des images déjà prêtes. Mais qui construit ces images, à chaque modification ? Rappelez-vous l'Activité 1 : l'attente la plus longue se trouve entre « le code est prêt » et « la version est testable ». Aujourd'hui, Léa, sur son poste, quand elle y pense, parfois sans lancer les tests. Personne ne sait de quel commit vient l'image qui tourne.
 
-L'équipe veut que **chaque commit** soit testé, puis transformé en une image **unique**, rangée dans le registre sous le nom de son commit. L'image devient l'artefact idéal : construite une fois, promue telle quelle de la recette à la production.
+L'équipe veut que **chaque commit** soit testé, puis transformé en une image **unique**, rangée dans le registre sous le nom de son commit. L'image devient **le livrable** : fabriquée une fois, puis installée telle quelle en recette, puis en production.
+
+| Mot | Ce qu'il veut dire, en gros |
+| :--- | :--- |
+| **Pipeline** | la suite d'étapes que GitLab lance à chaque envoi : tester, fabriquer l'image, l'analyser |
+| **`.gitlab-ci.yml`** | le fichier YAML, dans le dépôt, qui décrit ces étapes |
+| **Runner** | la machine qui fait le travail du pipeline ; ici, `usine-ci`, partagée par la salle |
+| **Maven** | l'outil de Léa pour le Java : il compile et lance les tests (vu avant le déjeuner, avec le Dockerfile de l'API) |
+| **Registre** | l'endroit où GitLab range les images fabriquées (vu à l'Atelier 01, partie 3) |
+| **Trivy** | un outil qui cherche les failles connues dans une image |
 
 ```text
 git push ──► GitLab ──► pipeline ──► runner ── tests (Maven) ──► image api:<commit> ──► registre ──► scan (Trivy)
