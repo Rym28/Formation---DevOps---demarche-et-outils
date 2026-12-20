@@ -74,6 +74,8 @@ git log --oneline -5
 git status
 ```
 
+Résultat attendu : une seule ligne d'histoire pour l'instant, `feat: application Padel365 1.4.0`, puis `On branch main` et `nothing to commit, working tree clean`.
+
 <div class="admonition question" markdown>
 <p class="admonition-title"><strong>À vous de répondre</strong></p>
 
