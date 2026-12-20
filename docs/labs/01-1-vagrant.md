@@ -215,7 +215,7 @@ Hugo veut essayer une nouvelle version d'un outil **sans risquer** sa machine de
 <div class="admonition warning" markdown>
 <p class="admonition-title"><strong>Attention</strong></p>
 
-Ne renommez pas `dev` en `essai` : Vagrant ne connaît que les machines écrites dans le fichier. Avec un seul bloc, vous n'aurez jamais qu'une machine.
+Ne renommez pas `dev` en `essai` : Vagrant ne connaît que les machines écrites dans le fichier. Avec un seul bloc, `vagrant status` n'affiche qu'une machine, et l'ancienne continue de tourner sans que Vagrant la voie. Si cela vous arrive, relancez `atelier 01-1` : elle repart de zéro et supprime ces machines oubliées.
 
 </div>
 

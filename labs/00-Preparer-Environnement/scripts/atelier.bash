@@ -41,7 +41,9 @@ atelier() {
   d=~/atelier-$n
   if [ -e "$d" ]; then
     local vieux; vieux="$d-essai-$(date +%d-%Hh%Mm%S)"
-    if [ "$n" = 01-1 ]; then (cd "$d" 2>/dev/null && vagrant destroy -f >/dev/null 2>&1); fi
+    if [ "$n" = 01-1 ]; then (cd "$d" 2>/dev/null && vagrant destroy -f >/dev/null 2>&1)
+      # Machines oubliées de Vagrant (un bloc renommé dans le Vagrantfile) : leurs conteneurs portent le nom du dossier
+      docker ps -aq --filter "name=^atelier-01-1_" | xargs -r docker rm -f >/dev/null; fi
     if [ "$n" = 06 ]; then docker compose -p elk down -v --remove-orphans >/dev/null 2>&1; fi
     cd ~ && mv "$d" "$vieux" && echo "    Essai précédent mis de côté : $vieux"
   fi
