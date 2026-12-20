@@ -87,8 +87,8 @@ nav:
           - "Atelier 01, partie 2 : Ma première image": labs/01-2-premiere-image.md
           - "Atelier 01, partie 3 : Docker Compose": labs/01-3-docker-compose.md
           - "Atelier 01, partie 4 : Dockerfile de l'API (facultative)": labs/01-4-images-docker.md
+          - "Atelier Git : les gestes de base": labs/02-0-git.md
           - "Atelier 02 : Usine logicielle": labs/02-usine-logicielle-ci.md
-          - "Atelier 02 bis : Git (facultatif)": labs/02-bis-git-remise-a-niveau.md
           - "Atelier 03 : Terraform": labs/03-cloud-terraform.md
       - "Jour 2":
           - "Atelier 04 : Ansible": labs/04-provisioning-ansible.md

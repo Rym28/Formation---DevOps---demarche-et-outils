@@ -6,7 +6,7 @@ L'usine est **partagée** par tout le groupe : un seul GitLab, un seul registre 
 
 | Service | Adresse | Sert à |
 | :--- | :--- | :--- |
-| GitLab | <https://gitlab.44-221-116-169.sslip.io> | dépôt `padel365/padel365`, Merge Requests, pipelines (Ateliers 00, 02, 03 et 04) |
+| GitLab | <https://gitlab.44-221-116-169.sslip.io> | dépôt `padel365/padel365`, pipelines (Ateliers 00, Git, 02, 03 et 04) |
 | Registre d'images | `registry.44-221-116-169.sslip.io` | images `api` et `web` de Padel365 (Ateliers 01, 02, 05 à 07) |
 
 GitLab s'ouvre dans le navigateur de votre poste. Le registre sert aux commandes `docker` : il ne s'ouvre pas dans un navigateur. Sur `bootstrap`, les adresses sont déjà dans des variables :

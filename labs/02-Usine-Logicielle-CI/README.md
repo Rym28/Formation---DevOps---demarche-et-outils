@@ -6,7 +6,6 @@
 * **Tracer** une image du registre jusqu'au commit qui l'a produite.
 * **Ajouter** une étape de **sécurité** au pipeline : l'analyse des vulnérabilités de l'image (Trivy).
 * **Constater** qu'un test en échec **bloque** la publication de l'image.
-* **Proposer** son travail dans une *Merge Request* et **relire** celui d'un collègue.
 
 
 <div class="admonition note" markdown>
@@ -54,9 +53,8 @@ git push ──► GitLab ──► pipeline ──► runner ── tests (Mave
 | Choisir | `git add <fichier>` | dit ce qui ira dans le prochain enregistrement |
 | Enregistrer | `git commit -m "pourquoi"` | garde une étape, avec son auteur et sa raison |
 | Partager | `git push` | envoie la branche à GitLab, qui lance le pipeline |
-| Proposer | Merge Request, dans GitLab | demande une relecture avant d'entrer dans `main` |
 
-Toutes les commandes sont données dans l'atelier. Vous découvrez Git et voulez pratiquer ? L'[Atelier 02 bis](../02-bis-Git-Remise-a-niveau/README.md), facultatif, reprend tout depuis le début.
+Toutes les commandes sont données dans l'atelier. Ces gestes, vous les avez pratiqués à l'[Atelier Git](../02-0-Git/README.md).
 
 </div>
 
@@ -506,36 +504,6 @@ git push
 
 ---
 
-## Exercice 6 : Proposer son travail dans une Merge Request
-
-<div class="admonition abstract" markdown>
-<p class="admonition-title"><strong>Ce que vous allez comprendre</strong></p>
-
-* Personne ne pousse sur `main` : on **propose** une modification, la machine vérifie, un collègue relit.
-* La *Merge Request* réunit au même endroit le code, le résultat du pipeline et la discussion.
-
-</div>
-
-**À faire :** quand votre pipeline est vert, ouvrez une Merge Request, puis échangez vos relectures en binôme.
-
-1. Dans GitLab : **Code** → **Merge requests** → **New merge request**.
-2. Branche source : `ci/<prenom>` ; branche cible : `main`. Cliquez sur **Compare branches and continue**.
-3. Titre : `CI : tester, construire et analyser l'API (<prenom>)`. Dans la description, dites en une phrase **pourquoi**.
-4. Choisissez votre binôme dans **Reviewer**, puis **Create merge request**.
-5. Chez votre binôme : onglet **Changes**, posez une question sur une ligne du pipeline, répondez à la sienne.
-
-Ne cherchez pas à fusionner : `main` est partagée par toute la salle, et seuls les responsables du projet fusionnent. C'est la règle que vous trouverez dans beaucoup d'entreprises.
-
-<div class="admonition question" markdown>
-<p class="admonition-title"><strong>À vous de répondre</strong></p>
-
-1. Qu'est-ce que la machine a déjà vérifié avant que votre binôme ouvre la Merge Request ? Que lui reste-t-il à regarder ?
-2. Et chez vous, qui relit une modification avant la production ? Où en reste-t-il une trace ?
-
-</div>
-
----
-
 <div class="admonition example" markdown>
 <p class="admonition-title"><strong>Côté décision : que rapporte une usine logicielle ?</strong></p>
 
@@ -571,7 +539,6 @@ Le livrable est maintenant standard : testé, analysé, unique, traçable. Il lu
 - [ ] L'image `api:<SHA court>` est dans le Container Registry, et vous avez retrouvé le commit qui porte le même numéro.
 - [ ] Le pipeline a trois stages, `test`, `image` et `scan`, et vous savez lire le tableau de Trivy dans le journal de `scan-api`.
 - [ ] Le pipeline de la régression est rouge sur `tests`, sans exécution de `image-api` ni de `scan-api` ; celui du `revert` est de nouveau vert.
-- [ ] Votre Merge Request est ouverte, et vous avez commenté celle de votre binôme.
 
 ---
 

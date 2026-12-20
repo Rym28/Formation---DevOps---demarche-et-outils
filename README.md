@@ -18,6 +18,7 @@ Tout le contenu de la formation est publié sur le site :
 | :---: | :--- | :--- |
 | 00 | Préparer l'environnement | AWS CloudShell, GitLab |
 | 01 | Virtualiser les environnements | Vagrant, Docker, Docker Compose |
+| Git | Les gestes de base | Git, GitLab |
 | 02 | L'usine logicielle : tester, construire, analyser | GitLab CI, Trivy |
 | 03 | Créer des serveurs dans le cloud | Terraform |
 | 04 | Préparer les serveurs | Ansible |
@@ -25,7 +26,7 @@ Tout le contenu de la formation est publié sur le site :
 | 06 | Comprendre un incident | ELK |
 | 07 | Déployer depuis la messagerie | Hubot |
 
-Facultatifs : 01, partie 4 (le vrai Dockerfile de l'API) et 02 bis (remise à niveau Git).
+Facultatif : 01, partie 4 (le vrai Dockerfile de l'API).
 
 ## Contenu du dépôt
 
