@@ -4,7 +4,8 @@
 #   vagrant destroy   la supprime (le dossier du projet, lui, reste)
 Vagrant.configure("2") do |config|
 
-  # Le fournisseur : ici Docker. Sur un PC, ce serait VirtualBox, VMware ou Hyper-V.
+  # Le fournisseur, celui qui fabrique la machine : ici Docker, présenté après l'atelier.
+  # Sur un PC, ce serait VirtualBox. Rien à modifier dans ce bloc.
   config.vm.provider "docker" do |d|
     d.image   = "padel365/poste"       # la machine de base, déjà préparée
     d.has_ssh = true

@@ -10,7 +10,7 @@
 <p class="admonition-title"><strong>Prérequis et modalités</strong></p>
 
 * **Objectif de la formation :** 6 · standardiser les livrables (chapitre 2, la virtualisation des environnements).
-* **Environnement :** celui de l'[Atelier 00](../../00-Preparer-Environnement/README.md). Vagrant et Docker sont installés sur `bootstrap`.
+* **Environnement :** celui de l'[Atelier 00](../../00-Preparer-Environnement/README.md). Vagrant est installé sur `bootstrap`. Aucune connaissance de Docker n'est demandée.
 * Le libellé en gras au-dessus de chaque bloc indique le terminal et le **dossier** où vous placer.
 
 </div>
@@ -32,9 +32,11 @@ Vagrantfile  ──vagrant up──►  machine « dev »  ──socle.sh──�
 ```
 
 <div class="admonition info" markdown>
-<p class="admonition-title"><strong>VirtualBox ici ? Non, Docker</strong></p>
+<p class="admonition-title"><strong>Pas besoin de connaître Docker</strong></p>
 
-Vagrant ne crée pas les machines lui-même : il pilote un **fournisseur** (*provider*). Sur un PC, c'est en général VirtualBox, VMware ou Hyper-V, et Vagrant crée de vraies machines virtuelles. `bootstrap` est **déjà** une machine virtuelle d'AWS, qui ne permet pas d'en créer d'autres à l'intérieur : nous utilisons le fournisseur **Docker**. Le `Vagrantfile` et les commandes sont les mêmes ; seul le bloc du fournisseur change.
+Vagrant ne fabrique pas les machines lui-même : il demande à un autre logiciel, le **fournisseur** (*provider*). Sur un PC, c'est en général VirtualBox. `bootstrap` est déjà une machine virtuelle d'AWS, qui ne peut pas en créer d'autres à l'intérieur : ici, le fournisseur s'appelle **Docker**.
+
+Vous ne taperez que des commandes `vagrant`. Docker travaille en coulisses, et nous le présentons juste après cet atelier.
 
 </div>
 
@@ -199,13 +201,11 @@ vagrant status
 
 Résultat attendu : `dev` et `essai` à l'état `running`.
 
-**À faire :** comparez le coût de ces machines, puis supprimez-les.
+**À faire :** supprimez les deux machines.
 
 **Terminal `bootstrap`, dossier `~/atelier-01-1`**
 
 ```bash
-# Mémoire et processeur utilisés par chaque machine
-docker stats --no-stream
 # Supprime les deux machines
 vagrant destroy -f
 ```
@@ -214,7 +214,7 @@ vagrant destroy -f
 
 ## Exercice 3 : Quand utiliser quoi ?
 
-**À faire :** complétez ce tableau en binôme avec ce que vous venez de mesurer et de voir dans le cours, puis répondez à la question.
+**À faire :** complétez la colonne Vagrant en binôme, avec ce que vous venez de faire, puis répondez à la question. La colonne Docker est remplie pour vous : le conteneur est présenté juste après cet atelier. Revenez-y après la partie 2.
 
 | | VM du cloud (EC2) | Machine Vagrant | Conteneur Docker |
 | :--- | :--- | :--- | :--- |
@@ -222,7 +222,7 @@ vagrant destroy -f
 | Décrite par | un fichier Terraform, `main.tf` | `Vagrantfile` | un `Dockerfile` (partie 2) |
 | Système d'exploitation | complet, dédié | complet (une VM, avec VirtualBox) | noyau partagé avec l'hôte |
 | Où elle tourne | chez AWS, facturée à l'heure | sur le poste du développeur | partout, du poste à la production |
-| Usage typique | … | … | … |
+| Usage typique | … | … | livrer une application, du poste jusqu'à la production |
 
 <div class="admonition question" markdown>
 <p class="admonition-title"><strong>À vous de répondre</strong></p>
