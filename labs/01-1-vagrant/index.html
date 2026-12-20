@@ -1538,7 +1538,7 @@
 <p class="admonition-title"><strong>Prérequis et modalités</strong></p>
 <ul>
 <li><strong>Objectif de la formation :</strong> 6 · standardiser les livrables (chapitre 2, la virtualisation des environnements).</li>
-<li><strong>Environnement :</strong> celui de l'<a href="../00-preparer-environnement/">Atelier 00</a>. Vagrant et Docker sont installés sur <code>bootstrap</code>.</li>
+<li><strong>Environnement :</strong> celui de l'<a href="../00-preparer-environnement/">Atelier 00</a>. Vagrant est installé sur <code>bootstrap</code>. Aucune connaissance de Docker n'est demandée.</li>
 <li>Le libellé en gras au-dessus de chaque bloc indique le terminal et le <strong>dossier</strong> où vous placer.</li>
 </ul>
 </div>
@@ -1552,8 +1552,9 @@
 </span><span id="__span-0-3"><a id="__codelineno-0-3" name="__codelineno-0-3" href="#__codelineno-0-3"></a>                                  └── /vagrant = le dossier du projet, partagé avec le poste
 </span></code></pre></div>
 <div class="admonition info">
-<p class="admonition-title"><strong>VirtualBox ici ? Non, Docker</strong></p>
-<p>Vagrant ne crée pas les machines lui-même : il pilote un <strong>fournisseur</strong> (<em>provider</em>). Sur un PC, c'est en général VirtualBox, VMware ou Hyper-V, et Vagrant crée de vraies machines virtuelles. <code>bootstrap</code> est <strong>déjà</strong> une machine virtuelle d'AWS, qui ne permet pas d'en créer d'autres à l'intérieur : nous utilisons le fournisseur <strong>Docker</strong>. Le <code>Vagrantfile</code> et les commandes sont les mêmes ; seul le bloc du fournisseur change.</p>
+<p class="admonition-title"><strong>Pas besoin de connaître Docker</strong></p>
+<p>Vagrant ne fabrique pas les machines lui-même : il demande à un autre logiciel, le <strong>fournisseur</strong> (<em>provider</em>). Sur un PC, c'est en général VirtualBox. <code>bootstrap</code> est déjà une machine virtuelle d'AWS, qui ne peut pas en créer d'autres à l'intérieur : ici, le fournisseur s'appelle <strong>Docker</strong>.</p>
+<p>Vous ne taperez que des commandes <code>vagrant</code>. Docker travaille en coulisses, et nous le présentons juste après cet atelier.</p>
 </div>
 <hr />
 <h2 id="etape-0-preparer-le-terminal-bootstrap">Étape 0 : Préparer le terminal <code>bootstrap</code><a class="headerlink" href="#etape-0-preparer-le-terminal-bootstrap" title="Permanent link">&para;</a></h2>
@@ -1663,16 +1664,14 @@
 </span></code></pre></div>
 </details>
 <p>Résultat attendu : <code>dev</code> et <code>essai</code> à l'état <code>running</code>.</p>
-<p><strong>À faire :</strong> comparez le coût de ces machines, puis supprimez-les.</p>
+<p><strong>À faire :</strong> supprimez les deux machines.</p>
 <p><strong>Terminal <code>bootstrap</code>, dossier <code>~/atelier-01-1</code></strong></p>
-<div class="language-bash highlight"><pre><span></span><code><span id="__span-10-1"><a id="__codelineno-10-1" name="__codelineno-10-1" href="#__codelineno-10-1"></a><span class="c1"># Mémoire et processeur utilisés par chaque machine</span>
-</span><span id="__span-10-2"><a id="__codelineno-10-2" name="__codelineno-10-2" href="#__codelineno-10-2"></a>docker<span class="w"> </span>stats<span class="w"> </span>--no-stream
-</span><span id="__span-10-3"><a id="__codelineno-10-3" name="__codelineno-10-3" href="#__codelineno-10-3"></a><span class="c1"># Supprime les deux machines</span>
-</span><span id="__span-10-4"><a id="__codelineno-10-4" name="__codelineno-10-4" href="#__codelineno-10-4"></a>vagrant<span class="w"> </span>destroy<span class="w"> </span>-f
+<div class="language-bash highlight"><pre><span></span><code><span id="__span-10-1"><a id="__codelineno-10-1" name="__codelineno-10-1" href="#__codelineno-10-1"></a><span class="c1"># Supprime les deux machines</span>
+</span><span id="__span-10-2"><a id="__codelineno-10-2" name="__codelineno-10-2" href="#__codelineno-10-2"></a>vagrant<span class="w"> </span>destroy<span class="w"> </span>-f
 </span></code></pre></div>
 <hr />
 <h2 id="exercice-3-quand-utiliser-quoi">Exercice 3 : Quand utiliser quoi ?<a class="headerlink" href="#exercice-3-quand-utiliser-quoi" title="Permanent link">&para;</a></h2>
-<p><strong>À faire :</strong> complétez ce tableau en binôme avec ce que vous venez de mesurer et de voir dans le cours, puis répondez à la question.</p>
+<p><strong>À faire :</strong> complétez la colonne Vagrant en binôme, avec ce que vous venez de faire, puis répondez à la question. La colonne Docker est remplie pour vous : le conteneur est présenté juste après cet atelier. Revenez-y après la partie 2.</p>
 <table>
 <thead>
 <tr>
@@ -1711,7 +1710,7 @@
 <td style="text-align: left;">Usage typique</td>
 <td style="text-align: left;">…</td>
 <td style="text-align: left;">…</td>
-<td style="text-align: left;">…</td>
+<td style="text-align: left;">livrer une application, du poste jusqu'à la production</td>
 </tr>
 </tbody>
 </table>
