@@ -1073,34 +1073,6 @@
     </span>
   </a>
   
-    <nav class="md-nav" aria-label="Exercice 1 : Mettre les secrets au coffre">
-      <ul class="md-nav__list">
-        
-          <li class="md-nav__item">
-  <a href="#etape-1-lire-le-modele-du-coffre" class="md-nav__link">
-    <span class="md-ellipsis">
-      
-        Étape 1 : Lire le modèle du coffre
-      
-    </span>
-  </a>
-  
-</li>
-        
-          <li class="md-nav__item">
-  <a href="#etape-2-remplir-puis-chiffrer" class="md-nav__link">
-    <span class="md-ellipsis">
-      
-        Étape 2 : Remplir, puis chiffrer
-      
-    </span>
-  </a>
-  
-</li>
-        
-      </ul>
-    </nav>
-  
 </li>
       
         <li class="md-nav__item">
@@ -1476,34 +1448,6 @@
     </span>
   </a>
   
-    <nav class="md-nav" aria-label="Exercice 1 : Mettre les secrets au coffre">
-      <ul class="md-nav__list">
-        
-          <li class="md-nav__item">
-  <a href="#etape-1-lire-le-modele-du-coffre" class="md-nav__link">
-    <span class="md-ellipsis">
-      
-        Étape 1 : Lire le modèle du coffre
-      
-    </span>
-  </a>
-  
-</li>
-        
-          <li class="md-nav__item">
-  <a href="#etape-2-remplir-puis-chiffrer" class="md-nav__link">
-    <span class="md-ellipsis">
-      
-        Étape 2 : Remplir, puis chiffrer
-      
-    </span>
-  </a>
-  
-</li>
-        
-      </ul>
-    </nav>
-  
 </li>
       
         <li class="md-nav__item">
@@ -1699,32 +1643,11 @@
 </span><span id="__span-0-4"><a id="__codelineno-0-4" name="__codelineno-0-4" href="#__codelineno-0-4"></a>
 </span><span id="__span-0-5"><a id="__codelineno-0-5" name="__codelineno-0-5" href="#__codelineno-0-5"></a>changelog.sql (Git) ─► migrer.yml    -e cible=…  ──► Liquibase ──► PostgreSQL
 </span></code></pre></div>
-<table>
-<thead>
-<tr>
-<th style="text-align: left;">Outil</th>
-<th style="text-align: left;">Son rôle ici</th>
-<th style="text-align: left;">Équivalents cités dans le cours</th>
-</tr>
-</thead>
-<tbody>
-<tr>
-<td style="text-align: left;"><strong>Ansible</strong></td>
-<td style="text-align: left;">déployer l'application : copier la configuration, démarrer la bonne version, vérifier</td>
-<td style="text-align: left;">Capistrano, Fabric, Salt</td>
-</tr>
-<tr>
-<td style="text-align: left;"><strong>Ansible Vault</strong></td>
-<td style="text-align: left;">chiffrer les mots de passe dans un fichier</td>
-<td style="text-align: left;">HashiCorp Vault, AWS Secrets Manager</td>
-</tr>
-<tr>
-<td style="text-align: left;"><strong>Liquibase</strong></td>
-<td style="text-align: left;">faire évoluer la base, dans l'ordre, une seule fois</td>
-<td style="text-align: left;">Flyway</td>
-</tr>
-</tbody>
-</table>
+<ul>
+<li><strong>Ansible</strong> déploie l'application : il copie la configuration, démarre la bonne version, vérifie (ailleurs : Capistrano, Fabric, Salt).</li>
+<li><strong>Ansible Vault</strong> chiffre les mots de passe dans un fichier (ailleurs : HashiCorp Vault, AWS Secrets Manager).</li>
+<li><strong>Liquibase</strong> fait évoluer la base, dans l'ordre, une seule fois (ailleurs : Flyway).</li>
+</ul>
 <div class="admonition info">
 <p class="admonition-title"><strong>Pas besoin de connaître Liquibase</strong></p>
 <p>Liquibase tient le <strong>carnet</strong> des changements de la base de données : il sait lesquels elle a déjà reçus, et n'applique que les autres. Ici, il tourne dans un conteneur sur chaque serveur, et c'est Ansible qui le lance (<code>migrer.yml</code>) : vous ne taperez que des commandes <code>ansible-playbook</code>.</p>
@@ -1744,40 +1667,14 @@
 <p>Résultat attendu : deux serveurs <code>running</code>. <strong>Notez les deux adresses</strong> de la dernière colonne : elles servent dans tout l'atelier.</p>
 <details class="info">
 <summary><strong>Les fichiers du dossier <code>~/atelier-05</code></strong></summary>
-<table>
-<thead>
-<tr>
-<th style="text-align: left;">Fichier</th>
-<th style="text-align: left;">Rôle</th>
-</tr>
-</thead>
-<tbody>
-<tr>
-<td style="text-align: left;"><code>inventaire</code></td>
-<td style="text-align: left;">les serveurs, rangés par environnement</td>
-</tr>
-<tr>
-<td style="text-align: left;"><code>deployer.yml</code></td>
-<td style="text-align: left;">installe une version de Padel365 sur un environnement (<strong>à compléter</strong>)</td>
-</tr>
-<tr>
-<td style="text-align: left;"><code>modeles/compose.yaml.j2</code></td>
-<td style="text-align: left;">la description de l'application ; <code>{{ version }}</code> et <code>{{ registre }}</code> sont remplacés par Ansible</td>
-</tr>
-<tr>
-<td style="text-align: left;"><code>secrets.exemple.yml</code></td>
-<td style="text-align: left;">le modèle du coffre</td>
-</tr>
-<tr>
-<td style="text-align: left;"><code>migrer.yml</code></td>
-<td style="text-align: left;">lance Liquibase sur un environnement</td>
-</tr>
-<tr>
-<td style="text-align: left;"><code>liquibase/changelog.sql</code></td>
-<td style="text-align: left;">le journal des évolutions de la base (<strong>à compléter</strong>)</td>
-</tr>
-</tbody>
-</table>
+<ul>
+<li><code>inventaire</code> : les serveurs, rangés par environnement ;</li>
+<li><code>deployer.yml</code> : installe une version de Padel365 (<strong>à compléter</strong>) ;</li>
+<li><code>modeles/compose.yaml.j2</code> : la description de l'application, où Ansible remplace <code>{{ version }}</code> et <code>{{ registre }}</code> ;</li>
+<li><code>secrets.exemple.yml</code> : le modèle du coffre ;</li>
+<li><code>migrer.yml</code> : lance Liquibase ;</li>
+<li><code>liquibase/changelog.sql</code> : le journal des évolutions de la base (<strong>à compléter</strong>).</li>
+</ul>
 </details>
 <hr />
 <h2 id="exercice-1-mettre-les-secrets-au-coffre">Exercice 1 : Mettre les secrets au coffre<a class="headerlink" href="#exercice-1-mettre-les-secrets-au-coffre" title="Permanent link">&para;</a></h2>
@@ -1788,36 +1685,7 @@
 <li>Un coffre chiffré peut vivre à côté du code : sans la clé, il ne vaut rien.</li>
 </ul>
 </div>
-<h3 id="etape-1-lire-le-modele-du-coffre">Étape 1 : Lire le modèle du coffre<a class="headerlink" href="#etape-1-lire-le-modele-du-coffre" title="Permanent link">&para;</a></h3>
-<p>Le fichier <code>secrets.exemple.yml</code> contient trois lignes, une par secret :</p>
-<table>
-<thead>
-<tr>
-<th style="text-align: left;">Ligne</th>
-<th style="text-align: left;">Ce que vous écrirez</th>
-<th style="text-align: left;">À quoi elle sert</th>
-</tr>
-</thead>
-<tbody>
-<tr>
-<td style="text-align: left;"><code>registre_utilisateur: "…"</code></td>
-<td style="text-align: left;">votre identifiant GitLab</td>
-<td style="text-align: left;">le serveur se connecte au registre pour télécharger les images de Padel365</td>
-</tr>
-<tr>
-<td style="text-align: left;"><code>registre_jeton: "…"</code></td>
-<td style="text-align: left;">votre jeton GitLab, créé à l'Atelier 00</td>
-<td style="text-align: left;">le mot de passe de cette connexion</td>
-</tr>
-<tr>
-<td style="text-align: left;"><code>db_mot_de_passe: "…"</code></td>
-<td style="text-align: left;">un mot de passe que vous inventez</td>
-<td style="text-align: left;">le mot de passe de la base PostgreSQL de Padel365</td>
-</tr>
-</tbody>
-</table>
-<h3 id="etape-2-remplir-puis-chiffrer">Étape 2 : Remplir, puis chiffrer<a class="headerlink" href="#etape-2-remplir-puis-chiffrer" title="Permanent link">&para;</a></h3>
-<p><strong>À faire :</strong> créez le fichier de secrets, remplissez les trois valeurs, puis chiffrez-le.</p>
+<p><strong>À faire :</strong> créez le fichier de secrets et remplissez ses trois lignes : votre identifiant GitLab et votre jeton (pour télécharger les images du registre), puis un mot de passe de base que vous inventez. Chiffrez-le ensuite.</p>
 <p><strong>Terminal <code>bootstrap</code>, dossier <code>~/atelier-05</code></strong></p>
 <div class="language-bash highlight"><pre><span></span><code><span id="__span-3-1"><a id="__codelineno-3-1" name="__codelineno-3-1" href="#__codelineno-3-1"></a><span class="c1"># Part du modèle fourni</span>
 </span><span id="__span-3-2"><a id="__codelineno-3-2" name="__codelineno-3-2" href="#__codelineno-3-2"></a>cp<span class="w"> </span>secrets.exemple.yml<span class="w"> </span>secrets.yml
@@ -1831,33 +1699,7 @@
 </span><span id="__span-3-10"><a id="__codelineno-3-10" name="__codelineno-3-10" href="#__codelineno-3-10"></a>ansible-vault<span class="w"> </span>view<span class="w"> </span>secrets.yml
 </span></code></pre></div>
 <p>Résultat attendu : <code>cat</code> affiche <code>$ANSIBLE_VAULT;1.1;AES256</code>, puis des chiffres ; <code>view</code> affiche vos trois valeurs.</p>
-<table>
-<thead>
-<tr>
-<th style="text-align: left;">Commande</th>
-<th style="text-align: left;">En gros</th>
-</tr>
-</thead>
-<tbody>
-<tr>
-<td style="text-align: left;"><code>cp secrets.exemple.yml secrets.yml</code></td>
-<td style="text-align: left;">copier le modèle ; on travaille sur la copie</td>
-</tr>
-<tr>
-<td style="text-align: left;"><code>ansible-vault encrypt secrets.yml</code></td>
-<td style="text-align: left;">chiffrer le fichier ; la clé est dans <code>.vault-pass</code>, préparé par <code>atelier 05</code></td>
-</tr>
-<tr>
-<td style="text-align: left;"><code>cat secrets.yml</code></td>
-<td style="text-align: left;">afficher le fichier tel qu'il est sur le disque : illisible</td>
-</tr>
-<tr>
-<td style="text-align: left;"><code>ansible-vault view secrets.yml</code></td>
-<td style="text-align: left;">afficher le contenu en clair, avec la clé, sans rien modifier</td>
-</tr>
-</tbody>
-</table>
-<p>Pendant le déploiement, Ansible déchiffre le coffre tout seul, en mémoire : le fichier reste chiffré sur le disque.</p>
+<p>La clé du coffre, <code>.vault-pass</code>, a été préparée par <code>atelier 05</code>. Pendant le déploiement, Ansible déchiffre le coffre en mémoire : le fichier reste chiffré sur le disque.</p>
 <details class="tip">
 <summary><strong>Indice : une faute dans secrets.yml, déjà chiffré</strong></summary>
 <p><code>ansible-vault edit secrets.yml</code> : le fichier s'ouvre en clair dans <code>micro</code>, et se rechiffre tout seul à l'enregistrement.</p>
@@ -1891,84 +1733,20 @@
 <div class="language-bash highlight"><pre><span></span><code><span id="__span-4-1"><a id="__codelineno-4-1" name="__codelineno-4-1" href="#__codelineno-4-1"></a><span class="c1"># Affiche le playbook de déploiement</span>
 </span><span id="__span-4-2"><a id="__codelineno-4-2" name="__codelineno-4-2" href="#__codelineno-4-2"></a>cat<span class="w"> </span>deployer.yml
 </span></code></pre></div>
-<table>
-<thead>
-<tr>
-<th style="text-align: left;">Ligne ou tâche (<code>name:</code>)</th>
-<th style="text-align: left;">En gros</th>
-</tr>
-</thead>
-<tbody>
-<tr>
-<td style="text-align: left;"><code>hosts: "{{ ??? }}"</code> ①</td>
-<td style="text-align: left;">sur quels serveurs : ceux de l'environnement donné au lancement</td>
-</tr>
-<tr>
-<td style="text-align: left;"><code>vars_files: [secrets.yml]</code></td>
-<td style="text-align: left;">lire le coffre de l'exercice 1</td>
-</tr>
-<tr>
-<td style="text-align: left;"><code>version_web</code>, <code>taux_erreurs</code></td>
-<td style="text-align: left;">des réglages fixés ici ; <code>taux_erreurs</code> servira à l'Atelier 06</td>
-</tr>
-<tr>
-<td style="text-align: left;">Dossier de l'application</td>
-<td style="text-align: left;">créer <code>/opt/padel365</code> sur le serveur</td>
-</tr>
-<tr>
-<td style="text-align: left;">Description de l'application</td>
-<td style="text-align: left;">copier <code>compose.yaml</code>, avec la version et le registre remplis à partir du modèle <code>.j2</code></td>
-</tr>
-<tr>
-<td style="text-align: left;">Réglages et mot de passe de la base</td>
-<td style="text-align: left;">écrire le fichier <code>.env</code>, qui contient le mot de passe ; <code>mode</code> ② fixe qui peut le lire ; <code>no_log</code> cache le secret à l'écran</td>
-</tr>
-<tr>
-<td style="text-align: left;">Connexion au registre d'images</td>
-<td style="text-align: left;"><code>docker login</code> avec votre identifiant et votre jeton</td>
-</tr>
-<tr>
-<td style="text-align: left;">Application démarrée</td>
-<td style="text-align: left;">Docker Compose télécharge l'image de la version demandée et la démarre</td>
-</tr>
-<tr>
-<td style="text-align: left;">L'API répond, dans la bonne version</td>
-<td style="text-align: left;">interroger <code>/api/version</code> jusqu'à ce que l'application annonce la bonne version ③ : 40 essais, toutes les 3 secondes</td>
-</tr>
-<tr>
-<td style="text-align: left;">Résultat</td>
-<td style="text-align: left;">afficher « Padel365 1.4.0 tourne en recette. »</td>
-</tr>
-</tbody>
-</table>
+<p>En résumé, sur les serveurs de l'environnement demandé (①), le playbook :</p>
+<ol>
+<li>copie la description de l'application et écrit le mot de passe de la base dans <code>.env</code>, lisible par son seul propriétaire (②) ;</li>
+<li>se connecte au registre avec les secrets du coffre ;</li>
+<li>démarre la version demandée avec Docker Compose ;</li>
+<li><strong>vérifie</strong> : il interroge <code>/api/version</code> jusqu'à ce que l'application annonce la bonne version (③).</li>
+</ol>
 <h3 id="etape-2-completer-le-playbook">Étape 2 : Compléter le playbook<a class="headerlink" href="#etape-2-completer-le-playbook" title="Permanent link">&para;</a></h3>
 <p><strong>À faire :</strong> ouvrez <code>deployer.yml</code> et remplacez les trois <code>???</code>.</p>
-<table>
-<thead>
-<tr>
-<th style="text-align: center;">N°</th>
-<th style="text-align: left;">Ce qu'il faut écrire</th>
-<th style="text-align: left;">Où trouver la réponse</th>
-</tr>
-</thead>
-<tbody>
-<tr>
-<td style="text-align: center;">①</td>
-<td style="text-align: left;">le nom de la variable qui désigne l'environnement</td>
-<td style="text-align: left;">la commande de l'étape 3 : <code>-e cible=recette</code></td>
-</tr>
-<tr>
-<td style="text-align: center;">②</td>
-<td style="text-align: left;">les droits du fichier <code>.env</code> : lecture et écriture pour son propriétaire, rien pour les autres</td>
-<td style="text-align: left;">l'indice ②</td>
-</tr>
-<tr>
-<td style="text-align: center;">③</td>
-<td style="text-align: left;">le nom de la variable qui contient la version demandée</td>
-<td style="text-align: left;">la commande de l'étape 3 : <code>-e version=1.4.0</code></td>
-</tr>
-</tbody>
-</table>
+<ul>
+<li>① la variable de l'environnement : regardez <code>-e cible=recette</code> dans la commande de l'étape 3 ;</li>
+<li>② les droits du fichier <code>.env</code> : lecture et écriture pour son propriétaire, rien pour les autres ;</li>
+<li>③ la variable de la version : regardez <code>-e version=1.4.0</code>.</li>
+</ul>
 <p><strong>Terminal <code>bootstrap</code>, dossier <code>~/atelier-05</code></strong></p>
 <div class="language-bash highlight"><pre><span></span><code><span id="__span-5-1"><a id="__codelineno-5-1" name="__codelineno-5-1" href="#__codelineno-5-1"></a><span class="c1"># Remplacez les trois ???</span>
 </span><span id="__span-5-2"><a id="__codelineno-5-2" name="__codelineno-5-2" href="#__codelineno-5-2"></a>micro<span class="w"> </span>deployer.yml
@@ -1983,28 +1761,7 @@
 </details>
 <details class="success">
 <summary><strong>Réponse : les trois <code>???</code></strong></summary>
-<table>
-<thead>
-<tr>
-<th style="text-align: center;">N°</th>
-<th style="text-align: left;">Réponse</th>
-</tr>
-</thead>
-<tbody>
-<tr>
-<td style="text-align: center;">①</td>
-<td style="text-align: left;"><code>hosts: "{{ cible }}"</code></td>
-</tr>
-<tr>
-<td style="text-align: center;">②</td>
-<td style="text-align: left;"><code>mode: "0600"</code></td>
-</tr>
-<tr>
-<td style="text-align: center;">③</td>
-<td style="text-align: left;"><code>reponse.json.commit == version</code></td>
-</tr>
-</tbody>
-</table>
+<p>① <code>hosts: "{{ cible }}"</code> ; ② <code>mode: "0600"</code> ; ③ <code>reponse.json.commit == version</code>.</p>
 </details>
 <h3 id="etape-3-deployer-deux-fois">Étape 3 : Déployer, deux fois<a class="headerlink" href="#etape-3-deployer-deux-fois" title="Permanent link">&para;</a></h3>
 <p><strong>À faire :</strong> déployez la version 1.4.0 en recette, puis relancez exactement la même commande.</p>
@@ -2055,39 +1812,10 @@
 <div class="language-bash highlight"><pre><span></span><code><span id="__span-7-1"><a id="__codelineno-7-1" name="__codelineno-7-1" href="#__codelineno-7-1"></a><span class="c1"># Affiche le journal des évolutions de la base</span>
 </span><span id="__span-7-2"><a id="__codelineno-7-2" name="__codelineno-7-2" href="#__codelineno-7-2"></a>cat<span class="w"> </span>liquibase/changelog.sql
 </span></code></pre></div>
-<table>
-<thead>
-<tr>
-<th style="text-align: left;">Ligne</th>
-<th style="text-align: left;">En gros</th>
-</tr>
-</thead>
-<tbody>
-<tr>
-<td style="text-align: left;"><code>--liquibase formatted sql</code></td>
-<td style="text-align: left;">« ce fichier contient des consignes pour Liquibase » ; une seule fois, en haut</td>
-</tr>
-<tr>
-<td style="text-align: left;"><code>--changeset padel365:1-table-terrains</code></td>
-<td style="text-align: left;">le début d'une évolution : un auteur (<code>padel365</code>) et un nom unique (<code>1-table-terrains</code>)</td>
-</tr>
-<tr>
-<td style="text-align: left;"><code>--comment …</code></td>
-<td style="text-align: left;">pourquoi cette évolution, pour les collègues</td>
-</tr>
-<tr>
-<td style="text-align: left;"><code>CREATE TABLE terrains (…);</code></td>
-<td style="text-align: left;">du SQL ordinaire : créer la table des terrains</td>
-</tr>
-<tr>
-<td style="text-align: left;"><code>--rollback DROP TABLE terrains;</code></td>
-<td style="text-align: left;">comment annuler cette évolution</td>
-</tr>
-</tbody>
-</table>
+<p>Une évolution tient en trois parties : <code>--changeset auteur:nom</code> (son nom unique), du SQL ordinaire, puis <code>--rollback</code> (comment l'annuler).</p>
 <div class="admonition info">
 <p class="admonition-title"><strong>Comment Liquibase se souvient-il ?</strong></p>
-<p>Dans la base elle-même : une table, <code>DATABASECHANGELOG</code>, reçoit une ligne par évolution jouée (auteur, nom, date, empreinte du texte). Avant de jouer, Liquibase compare le fichier à cette table et ne joue que ce qui manque. Si l'on modifie une évolution déjà jouée, son empreinte change et Liquibase s'arrête : on ajoute plutôt une nouvelle évolution.</p>
+<p>Il note chaque évolution jouée dans une table de la base, <code>DATABASECHANGELOG</code>, et ne joue que ce qui manque. Modifier une évolution déjà jouée l'arrête : on en ajoute une nouvelle.</p>
 </div>
 <h3 id="etape-2-ecrire-une-evolution">Étape 2 : Écrire une évolution<a class="headerlink" href="#etape-2-ecrire-une-evolution" title="Permanent link">&para;</a></h3>
 <p>Padel365 prépare la réservation de terrains. La table <code>terrains</code> est déjà décrite dans le changelog. Les joueurs demandent maintenant si un terrain est <strong>couvert</strong>.</p>
@@ -2102,27 +1830,7 @@
 </span><span id="__span-9-4"><a id="__codelineno-9-4" name="__codelineno-9-4" href="#__codelineno-9-4"></a><span class="c1">--rollback ALTER TABLE terrains DROP COLUMN couvert;</span>
 </span></code></pre></div>
 <p>La dernière ligne, <code>--rollback</code>, dit comment <strong>annuler</strong> cette évolution.</p>
-<table>
-<thead>
-<tr>
-<th style="text-align: center;"><code>???</code></th>
-<th style="text-align: left;">Ce qu'on attend</th>
-<th style="text-align: left;">Où trouver la réponse</th>
-</tr>
-</thead>
-<tbody>
-<tr>
-<td style="text-align: center;">le premier</td>
-<td style="text-align: left;">le nom de la table à modifier</td>
-<td style="text-align: left;">la première évolution, que vous venez de lire</td>
-</tr>
-<tr>
-<td style="text-align: center;">le second</td>
-<td style="text-align: left;">le nom de la colonne à ajouter</td>
-<td style="text-align: left;">la ligne <code>--rollback</code>, qui la retire</td>
-</tr>
-</tbody>
-</table>
+<p>La table est celle de la première évolution ; la colonne est nommée dans la ligne <code>--rollback</code>, qui la retire.</p>
 <details class="tip">
 <summary><strong>Indice : la forme de la ligne</strong></summary>
 <p><code>ALTER TABLE &lt;table&gt; ADD COLUMN &lt;colonne&gt; BOOLEAN NOT NULL DEFAULT false;</code> : « modifier la table, ajouter une colonne oui ou non, qui vaut non par défaut ».</p>
@@ -2142,41 +1850,7 @@
 </span><span id="__span-10-6"><a id="__codelineno-10-6" name="__codelineno-10-6" href="#__codelineno-10-6"></a>ansible-playbook<span class="w"> </span>migrer.yml<span class="w"> </span>-e<span class="w"> </span><span class="nv">cible</span><span class="o">=</span>recette<span class="w"> </span>-e<span class="w"> </span><span class="nv">commande</span><span class="o">=</span>historique
 </span></code></pre></div>
 <p>Résultat attendu : <code>Run: 2</code> après l'application, puis deux lignes dans l'historique.</p>
-<table>
-<thead>
-<tr>
-<th style="text-align: left;">Notre mot (<code>-e commande=</code>)</th>
-<th style="text-align: left;">Commande Liquibase lancée</th>
-<th style="text-align: left;">Ce que vous voyez</th>
-</tr>
-</thead>
-<tbody>
-<tr>
-<td style="text-align: left;"><code>apercu</code></td>
-<td style="text-align: left;"><code>update-sql</code></td>
-<td style="text-align: left;">le SQL qui <strong>serait</strong> joué ; rien n'est exécuté</td>
-</tr>
-<tr>
-<td style="text-align: left;"><code>appliquer</code></td>
-<td style="text-align: left;"><code>update</code></td>
-<td style="text-align: left;"><code>Run: 2</code> : deux évolutions jouées, aucune n'était encore passée</td>
-</tr>
-<tr>
-<td style="text-align: left;"><code>historique</code></td>
-<td style="text-align: left;"><code>history</code></td>
-<td style="text-align: left;">une ligne par évolution reçue, avec sa date</td>
-</tr>
-<tr>
-<td style="text-align: left;"><code>annuler</code></td>
-<td style="text-align: left;"><code>rollback-count 1</code></td>
-<td style="text-align: left;"><code>Rolling Back Changeset</code> : la ligne <code>--rollback</code> de la dernière évolution est jouée</td>
-</tr>
-</tbody>
-</table>
-<details class="info">
-<summary><strong>Ce que fait migrer.yml</strong></summary>
-<p>Il copie votre <code>changelog.sql</code> sur le serveur visé, puis lance le conteneur Liquibase avec la commande correspondant à votre mot. Liquibase se connecte à la base de ce serveur avec le mot de passe du coffre.</p>
-</details>
+<p>Derrière chaque mot, <code>migrer.yml</code> copie votre changelog sur le serveur et lance Liquibase : <code>apercu</code> = <code>update-sql</code>, <code>appliquer</code> = <code>update</code>, <code>historique</code> = <code>history</code>, <code>annuler</code> = <code>rollback-count 1</code>.</p>
 <h3 id="etape-4-annuler-puis-rejouer">Étape 4 : Annuler, puis rejouer<a class="headerlink" href="#etape-4-annuler-puis-rejouer" title="Permanent link">&para;</a></h3>
 <p><strong>À faire :</strong> annulez la dernière évolution, puis relancez la mise à jour.</p>
 <p><strong>Terminal <code>bootstrap</code>, dossier <code>~/atelier-05</code></strong></p>

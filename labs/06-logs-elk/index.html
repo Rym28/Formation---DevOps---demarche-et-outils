@@ -1619,37 +1619,7 @@
 </span><span id="__span-0-3"><a id="__codelineno-0-3" name="__codelineno-0-3" href="#__codelineno-0-3"></a>padel365-production  ── Filebeat ──┘    découpe       range, indexe     montre
 </span><span id="__span-0-4"><a id="__codelineno-0-4" name="__codelineno-0-4" href="#__codelineno-0-4"></a>                                        └──────────── sur bootstrap ───────────┘
 </span></code></pre></div>
-<table>
-<thead>
-<tr>
-<th style="text-align: center;">Lettre</th>
-<th style="text-align: left;">Outil</th>
-<th style="text-align: left;">Rôle</th>
-</tr>
-</thead>
-<tbody>
-<tr>
-<td style="text-align: center;"><strong>E</strong></td>
-<td style="text-align: left;">Elasticsearch</td>
-<td style="text-align: left;">range les journaux et y cherche très vite</td>
-</tr>
-<tr>
-<td style="text-align: center;"><strong>L</strong></td>
-<td style="text-align: left;">Logstash</td>
-<td style="text-align: left;">reçoit, découpe, enrichit</td>
-</tr>
-<tr>
-<td style="text-align: center;"><strong>K</strong></td>
-<td style="text-align: left;">Kibana</td>
-<td style="text-align: left;">montre : recherches, graphiques, tableaux de bord</td>
-</tr>
-<tr>
-<td style="text-align: center;">(+)</td>
-<td style="text-align: left;">Filebeat</td>
-<td style="text-align: left;">l'agent léger, sur chaque serveur, qui envoie les journaux</td>
-</tr>
-</tbody>
-</table>
+<p><strong>E</strong>lasticsearch range les journaux et y cherche très vite ; <strong>L</strong>ogstash les reçoit et les découpe ; <strong>K</strong>ibana les montre. Sur chaque serveur, un petit agent, <strong>Filebeat</strong>, les envoie.</p>
 <div class="admonition info">
 <p class="admonition-title"><strong>Pas besoin de connaître ELK</strong></p>
 <p>Un <strong>journal</strong> (<em>log</em>) est un fichier où un programme écrit une ligne à chaque événement : une page demandée, une erreur. ELK réunit les journaux de tous les serveurs au même endroit, les découpe en <strong>champs</strong> (l'heure, la page, le code d'erreur) et permet de les chercher depuis un navigateur. Tout est déjà installé sur <code>bootstrap</code>, dans des conteneurs.</p>
@@ -1677,108 +1647,21 @@
 <p>Voici une ligne écrite par Nginx, le frontend de Padel365, à chaque page demandée :</p>
 <div class="language-text highlight"><pre><span></span><code><span id="__span-3-1"><a id="__codelineno-3-1" name="__codelineno-3-1" href="#__codelineno-3-1"></a>172.26.0.4 - - [18/Dec/2026:21:18:03 +0000] "GET /api/classement HTTP/1.1" 503 1065 "-" "curl/8.5.0"
 </span></code></pre></div>
-<table>
-<thead>
-<tr>
-<th style="text-align: left;">Morceau</th>
-<th style="text-align: left;">En gros</th>
-</tr>
-</thead>
-<tbody>
-<tr>
-<td style="text-align: left;"><code>172.26.0.4</code></td>
-<td style="text-align: left;">l'adresse de celui qui demande</td>
-</tr>
-<tr>
-<td style="text-align: left;"><code>[18/Dec/2026:21:18:03 +0000]</code></td>
-<td style="text-align: left;">l'heure de la demande</td>
-</tr>
-<tr>
-<td style="text-align: left;"><code>"GET /api/classement HTTP/1.1"</code></td>
-<td style="text-align: left;">la page demandée : le classement</td>
-</tr>
-<tr>
-<td style="text-align: left;"><code>503</code></td>
-<td style="text-align: left;">le code de réponse : ici, le serveur a échoué</td>
-</tr>
-<tr>
-<td style="text-align: left;"><code>1065</code></td>
-<td style="text-align: left;">la taille de la réponse, en octets</td>
-</tr>
-<tr>
-<td style="text-align: left;"><code>"curl/8.5.0"</code></td>
-<td style="text-align: left;">le logiciel du visiteur</td>
-</tr>
-</tbody>
-</table>
-<p>Pour un humain, c'est lisible. Pour compter « toutes les 503 depuis 10 h », il faut que chaque morceau devienne un <strong>champ</strong>, avec un nom. C'est le travail de Logstash.</p>
+<p>On y lit, dans l'ordre : l'adresse du visiteur, l'heure, la page demandée (<code>/api/classement</code>), le code de réponse (<code>503</code> : le serveur a échoué), la taille de la réponse et le logiciel du visiteur.</p>
+<p>Pour compter « toutes les 503 depuis 10 h », chaque morceau doit devenir un <strong>champ</strong>, avec un nom. C'est le travail de Logstash.</p>
 <h3 id="etape-2-lire-le-fichier-de-logstash">Étape 2 : Lire le fichier de Logstash<a class="headerlink" href="#etape-2-lire-le-fichier-de-logstash" title="Permanent link">&para;</a></h3>
 <p><strong>Terminal <code>bootstrap</code>, dossier <code>~/atelier-06</code></strong></p>
 <div class="language-bash highlight"><pre><span></span><code><span id="__span-4-1"><a id="__codelineno-4-1" name="__codelineno-4-1" href="#__codelineno-4-1"></a><span class="c1"># Affiche la consigne de Logstash : recevoir, découper, ranger</span>
 </span><span id="__span-4-2"><a id="__codelineno-4-2" name="__codelineno-4-2" href="#__codelineno-4-2"></a>cat<span class="w"> </span>elk/logstash/padel365.conf
 </span></code></pre></div>
-<table>
-<thead>
-<tr>
-<th style="text-align: left;">Bloc</th>
-<th style="text-align: left;">En gros</th>
-</tr>
-</thead>
-<tbody>
-<tr>
-<td style="text-align: left;"><code>input { beats { port =&gt; 5044 } }</code></td>
-<td style="text-align: left;">recevoir les lignes envoyées par Filebeat, depuis les serveurs</td>
-</tr>
-<tr>
-<td style="text-align: left;"><code>if [container][name] =~ "web"</code></td>
-<td style="text-align: left;">ne découper que les journaux du frontend, Nginx</td>
-</tr>
-<tr>
-<td style="text-align: left;"><code>grok { match =&gt; … "%{???}" }</code></td>
-<td style="text-align: left;">découper la phrase avec un <strong>modèle tout fait</strong> : Logstash connaît déjà le format de Nginx</td>
-</tr>
-<tr>
-<td style="text-align: left;"><code>date { … }</code></td>
-<td style="text-align: left;">l'heure écrite dans la ligne devient l'heure du journal</td>
-</tr>
-<tr>
-<td style="text-align: left;"><code>if … status_code &gt;= ??? { mutate … }</code></td>
-<td style="text-align: left;">ajouter le champ <code>niveau : erreur</code> quand le serveur a échoué</td>
-</tr>
-<tr>
-<td style="text-align: left;"><code>output { elasticsearch { index =&gt; "???-…" } }</code></td>
-<td style="text-align: left;">ranger dans Elasticsearch, un <strong>index</strong> (un tiroir) par jour</td>
-</tr>
-</tbody>
-</table>
+<p>Trois parties, toujours les mêmes : <code>input</code> reçoit les lignes de Filebeat ; <code>filter</code> les découpe (<code>grok</code>, avec un modèle tout fait pour Nginx), met la bonne heure (<code>date</code>) et ajoute <code>niveau : erreur</code> quand le serveur échoue ; <code>output</code> les range dans Elasticsearch, un <strong>index</strong> (un tiroir) par jour.</p>
 <h3 id="etape-3-completer-les-trois">Étape 3 : Compléter les trois ???<a class="headerlink" href="#etape-3-completer-les-trois" title="Permanent link">&para;</a></h3>
 <p><strong>À faire :</strong> ouvrez <code>elk/logstash/padel365.conf</code> et remplacez les trois <code>???</code>.</p>
-<table>
-<thead>
-<tr>
-<th style="text-align: left;">Ligne</th>
-<th style="text-align: left;">Ce qu'il faut écrire</th>
-<th style="text-align: left;">Où trouver la réponse</th>
-</tr>
-</thead>
-<tbody>
-<tr>
-<td style="text-align: left;"><code>match =&gt; { "message" =&gt; "%{???}" }</code></td>
-<td style="text-align: left;">le nom du modèle fourni par Logstash pour ce format de journal</td>
-<td style="text-align: left;">il est donné : <code>HTTPD_COMBINEDLOG</code></td>
-</tr>
-<tr>
-<td style="text-align: left;"><code>[status_code] &gt;= ???</code></td>
-<td style="text-align: left;">le premier code qui signale une erreur <strong>du serveur</strong></td>
-<td style="text-align: left;">l'indice sur les codes HTTP</td>
-</tr>
-<tr>
-<td style="text-align: left;"><code>index =&gt; "???-%{+YYYY.MM.dd}"</code></td>
-<td style="text-align: left;">le nom de l'application, en minuscules : il servira à retrouver ses journaux</td>
-<td style="text-align: left;">le titre de l'atelier ; l'exercice 2 cherche <code>padel365-*</code></td>
-</tr>
-</tbody>
-</table>
+<ul>
+<li>le modèle de <code>grok</code> : il est donné, <code>HTTPD_COMBINEDLOG</code> ;</li>
+<li>le premier code qui signale une erreur <strong>du serveur</strong> (voir l'indice) ;</li>
+<li>le début du nom de l'index : le nom de l'application, en minuscules ; l'exercice 2 cherchera <code>padel365-*</code>.</li>
+</ul>
 <p><strong>Terminal <code>bootstrap</code>, dossier <code>~/atelier-06</code></strong></p>
 <div class="language-bash highlight"><pre><span></span><code><span id="__span-5-1"><a id="__codelineno-5-1" name="__codelineno-5-1" href="#__codelineno-5-1"></a><span class="c1"># Remplacez les trois ???</span>
 </span><span id="__span-5-2"><a id="__codelineno-5-2" name="__codelineno-5-2" href="#__codelineno-5-2"></a>micro<span class="w"> </span>elk/logstash/padel365.conf
@@ -1802,28 +1685,7 @@
 </span><span id="__span-6-6"><a id="__codelineno-6-6" name="__codelineno-6-6" href="#__codelineno-6-6"></a>trafic<span class="w"> </span>recette<span class="w"> </span><span class="m">40</span>
 </span><span id="__span-6-7"><a id="__codelineno-6-7" name="__codelineno-6-7" href="#__codelineno-6-7"></a>trafic<span class="w"> </span>production<span class="w"> </span><span class="m">40</span>
 </span></code></pre></div>
-<table>
-<thead>
-<tr>
-<th style="text-align: left;">Commande</th>
-<th style="text-align: left;">En gros</th>
-</tr>
-</thead>
-<tbody>
-<tr>
-<td style="text-align: left;"><code>docker compose up -d --wait</code></td>
-<td style="text-align: left;">démarrer Elasticsearch, Logstash, Kibana et <code>acces</code>, la porte qui demande un mot de passe avant Kibana ; attendre qu'ils soient prêts</td>
-</tr>
-<tr>
-<td style="text-align: left;"><code>ansible-playbook collecte.yml</code></td>
-<td style="text-align: left;">installer Filebeat sur la recette et la production : il lit les journaux des conteneurs et les envoie à Logstash, sur <code>bootstrap</code></td>
-</tr>
-<tr>
-<td style="text-align: left;"><code>trafic recette 40</code></td>
-<td style="text-align: left;">simuler 40 visiteurs sur la recette, pour avoir des journaux</td>
-</tr>
-</tbody>
-</table>
+<p>Le quatrième conteneur, <code>acces</code>, est la porte qui demande un mot de passe avant Kibana.</p>
 <details class="tip">
 <summary><strong>Indice : un conteneur ne démarre pas</strong></summary>
 <ul>
@@ -1859,29 +1721,7 @@
 </span><span id="__span-7-5"><a id="__codelineno-7-5" name="__codelineno-7-5" href="#__codelineno-7-5"></a>trafic<span class="w"> </span>recette<span class="w"> </span><span class="m">200</span>
 </span></code></pre></div>
 <p><strong>À faire :</strong> dans Discover, menez l'enquête. Votre seule source : Kibana.</p>
-<table>
-<thead>
-<tr>
-<th style="text-align: left;">Dans la barre de recherche</th>
-<th style="text-align: left;">Ce que Kibana montre</th>
-</tr>
-</thead>
-<tbody>
-<tr>
-<td style="text-align: left;"><code>niveau : erreur</code></td>
-<td style="text-align: left;">les journaux où Logstash a ajouté <code>niveau : erreur</code></td>
-</tr>
-<tr>
-<td style="text-align: left;"><code>niveau : erreur and environnement : production</code></td>
-<td style="text-align: left;">les erreurs de la production seulement</td>
-</tr>
-<tr>
-<td style="text-align: left;"><code>url.original : "/api/classement"</code></td>
-<td style="text-align: left;">une seule page ; les guillemets entourent une valeur avec des <code>/</code></td>
-</tr>
-</tbody>
-</table>
-<p>La forme est toujours <code>champ : valeur</code>, combinée avec <code>and</code>, <code>or</code>, <code>not</code>. La période se choisit en haut à droite.</p>
+<p>Une recherche s'écrit <code>champ : valeur</code>, combinée avec <code>and</code>, <code>or</code>, <code>not</code> ; par exemple <code>niveau : erreur and environnement : production</code>. La période se choisit en haut à droite.</p>
 <ol>
 <li>Dans la barre de recherche, tapez <code>niveau : erreur</code>, puis <strong>Entrée</strong>.</li>
 <li>Dans la liste des champs à gauche, passez la souris sur <code>environnement</code>, <code>http.response.status_code</code> et <code>url.original</code>, et cliquez sur <strong>+</strong> : ils deviennent des colonnes.</li>
