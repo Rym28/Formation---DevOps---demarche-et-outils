@@ -4,7 +4,6 @@
 * **Décrire** un environnement de développement dans un fichier, le `Vagrantfile`.
 * **Créer**, **utiliser** et **détruire** cet environnement avec trois commandes.
 * **Distinguer** ce qui est jetable (la machine) de ce qui reste (le projet).
-* **Comparer** VM du cloud, machine Vagrant et conteneur : quand utiliser quoi ?
 
 <div class="admonition note" markdown>
 <p class="admonition-title"><strong>Prérequis et modalités</strong></p>
@@ -303,27 +302,6 @@ vagrant destroy -f
 
 ---
 
-## Exercice 3 : Quand utiliser quoi ?
-
-**À faire :** complétez la colonne Vagrant en binôme, avec ce que vous venez de faire, puis répondez à la question. La colonne Docker est remplie pour vous : le conteneur est présenté juste après cet atelier. Revenez-y après la partie 2.
-
-| | VM du cloud (EC2) | Machine Vagrant | Conteneur Docker |
-| :--- | :--- | :--- | :--- |
-| Temps de création | une à deux minutes (Atelier 03) | … | quelques secondes (partie 2) |
-| Décrite par | un fichier Terraform, `main.tf` | `Vagrantfile` | un `Dockerfile` (partie 2) |
-| Système d'exploitation | complet, dédié | complet (une VM, avec VirtualBox) | noyau partagé avec l'hôte |
-| Où elle tourne | chez AWS, facturée à l'heure | sur le poste du développeur | partout, du poste à la production |
-| Usage typique | … | … | livrer une application, du poste jusqu'à la production |
-
-<div class="admonition question" markdown>
-<p class="admonition-title"><strong>À vous de répondre</strong></p>
-
-1. Votre entreprise démarre un projet. Laquelle de ces trois solutions choisir pour les postes de développement, la recette et la production ? Justifiez en une phrase chacune.
-
-</div>
-
----
-
 <div class="admonition example" markdown>
 <p class="admonition-title"><strong>Côté décision : un environnement par développeur ?</strong></p>
 
@@ -347,7 +325,7 @@ vagrant destroy -f
 * Vagrant pilote un **fournisseur** (VirtualBox, VMware, Hyper-V, Docker). Il garde tout son intérêt quand il faut un système **complet** : tester un noyau, un service système, un Windows.
 * Pour livrer une application, le **conteneur** l'a largement remplacé : plus léger, et identique jusqu'en production.
 
-La partie 2 lance Padel365 **au complet** (base, API, frontend) avec Docker Compose.
+La partie 2 présente le conteneur, puis vous fabriquez votre première image Docker.
 
 ---
 
@@ -356,7 +334,6 @@ La partie 2 lance Padel365 **au complet** (base, API, frontend) avec Docker Comp
 - [ ] `vagrant up` a affiché `Socle prêt`.
 - [ ] Après `destroy` puis `up`, `projet.txt` est toujours là et `brouillon.txt` a disparu.
 - [ ] `vagrant status` a montré deux machines `running`.
-- [ ] Vous savez dire quand choisir une VM du cloud, Vagrant ou un conteneur.
 
 ---
 
