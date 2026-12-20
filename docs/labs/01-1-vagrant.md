@@ -210,7 +210,14 @@ vagrant ssh -c "ls /vagrant ~"
 
 Hugo veut essayer une nouvelle version d'un outil **sans risquer** sa machine de travail.
 
-**À faire :** dans le `Vagrantfile`, à la place du commentaire ④, ajoutez une machine `essai` sur le modèle de `dev`, puis créez-la.
+**À faire :** dans le `Vagrantfile`, **gardez le bloc de `dev`** et ajoutez **en dessous** un deuxième bloc, pour une machine `essai`, sur le même modèle. Remplacez seulement la ligne du commentaire ④. Puis créez la machine.
+
+<div class="admonition warning" markdown>
+<p class="admonition-title"><strong>Attention</strong></p>
+
+Ne renommez pas `dev` en `essai` : Vagrant ne connaît que les machines écrites dans le fichier. Avec un seul bloc, vous n'aurez jamais qu'une machine.
+
+</div>
 
 **Terminal `bootstrap`, dossier `~/atelier-01-1`**
 
@@ -224,17 +231,31 @@ vagrant status
 ```
 
 <details class="success" markdown>
-<summary><strong>Réponse : ④</strong></summary>
+<summary><strong>Réponse : ④, avec le bloc de dev au-dessus</strong></summary>
 
 ```ruby
+  config.vm.define "dev" do |dev|
+    dev.vm.hostname = "dev"
+  end
+
   config.vm.define "essai" do |essai|
     essai.vm.hostname = "essai"
   end
+end
 ```
+
+Deux blocs `config.vm.define`, l'un sous l'autre, avant le dernier `end`.
 
 </details>
 
-Résultat attendu : `dev` et `essai` à l'état `running`.
+Résultat attendu : `vagrant up` crée seulement `essai` (`dev` existe déjà), puis `vagrant status` affiche deux lignes :
+
+```text
+dev                       running (docker)
+essai                     running (docker)
+```
+
+Avec deux machines, `vagrant ssh` demande un nom : `vagrant ssh essai`.
 
 **À faire :** supprimez les deux machines.
 

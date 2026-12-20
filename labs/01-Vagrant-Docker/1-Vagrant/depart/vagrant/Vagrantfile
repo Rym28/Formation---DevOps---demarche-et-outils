@@ -20,5 +20,5 @@ Vagrant.configure("2") do |config|
     dev.vm.hostname = "???"         # ③ son nom à l'intérieur (l'invite vagrant@<nom>)
   end
 
-  # ④ Deuxième machine : à ajouter à l'exercice 2
+  # ④ Deuxième machine, à l'exercice 2 : un bloc « essai » ici, en gardant celui de dev au-dessus
 end
