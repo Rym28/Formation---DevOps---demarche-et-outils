@@ -13,7 +13,7 @@ Formez des groupes qui réunissent des profils différents : développement, arc
 
 ## Activités flash : le cours en pratique
 
-Cinq activités courtes, pour manipuler les idées des chapitres 1, 3 et 4 juste après les avoir vues. Répondez d'abord seul ou en binôme, puis cliquez sur **Vérifier** : les bonnes réponses passent en vert, les autres en rouge.
+Cinq activités courtes, pour manipuler les idées des chapitres 1, 3 et 4 juste après les avoir vues. Répondez d'abord seul ou en binôme, puis comparez avec votre binôme : la correction se fait ensemble, avec le formateur.
 
 ### Flash 1 : DevOps ou pas DevOps ?
 
@@ -27,34 +27,28 @@ Voici six situations vues chez Padel365.
 <table>
 <thead><tr><th>Situation</th><th>Cela rapproche ou éloigne de DevOps ?</th><th>Quelle lettre de CALMS ?</th></tr></thead>
 <tbody>
-<tr><td>1. Après une panne, l'équipe cherche ce qui a rendu l'erreur possible, pas un coupable.</td><td><select data-act="f1-1-sens" data-bon="rapproche" aria-label="Sens, situation 1"><option value="">choisir…</option><option>rapproche</option><option>éloigne</option></select></td><td><select data-act="f1-1-lettre" data-bon="Culture" aria-label="CALMS, situation 1"><option value="">choisir…</option><option>Culture</option><option>Automatisation</option><option>Lean (petits lots)</option><option>Mesure</option><option>Partage</option></select></td></tr>
-<tr><td>2. On garde les nouveautés de trois mois pour ne faire qu'une seule mise en production.</td><td><select data-act="f1-2-sens" data-bon="éloigne" aria-label="Sens, situation 2"><option value="">choisir…</option><option>rapproche</option><option>éloigne</option></select></td><td><select data-act="f1-2-lettre" data-bon="Lean (petits lots)" aria-label="CALMS, situation 2"><option value="">choisir…</option><option>Culture</option><option>Automatisation</option><option>Lean (petits lots)</option><option>Mesure</option><option>Partage</option></select></td></tr>
-<tr><td>3. À chaque modification, les tests se lancent tout seuls.</td><td><select data-act="f1-3-sens" data-bon="rapproche" aria-label="Sens, situation 3"><option value="">choisir…</option><option>rapproche</option><option>éloigne</option></select></td><td><select data-act="f1-3-lettre" data-bon="Automatisation" aria-label="CALMS, situation 3"><option value="">choisir…</option><option>Culture</option><option>Automatisation</option><option>Lean (petits lots)</option><option>Mesure</option><option>Partage</option></select></td></tr>
-<tr><td>4. Personne ne sait combien de temps met une modification pour arriver en production.</td><td><select data-act="f1-4-sens" data-bon="éloigne" aria-label="Sens, situation 4"><option value="">choisir…</option><option>rapproche</option><option>éloigne</option></select></td><td><select data-act="f1-4-lettre" data-bon="Mesure" aria-label="CALMS, situation 4"><option value="">choisir…</option><option>Culture</option><option>Automatisation</option><option>Lean (petits lots)</option><option>Mesure</option><option>Partage</option></select></td></tr>
-<tr><td>5. Hugo montre son script d'installation à toute l'équipe et le met à disposition de chacun.</td><td><select data-act="f1-5-sens" data-bon="rapproche" aria-label="Sens, situation 5"><option value="">choisir…</option><option>rapproche</option><option>éloigne</option></select></td><td><select data-act="f1-5-lettre" data-bon="Partage" aria-label="CALMS, situation 5"><option value="">choisir…</option><option>Culture</option><option>Automatisation</option><option>Lean (petits lots)</option><option>Mesure</option><option>Partage</option></select></td></tr>
-<tr><td>6. On crée une « équipe DevOps » : les autres lui envoient un ticket et n'y pensent plus.</td><td><select data-act="f1-6-sens" data-bon="éloigne" aria-label="Sens, situation 6"><option value="">choisir…</option><option>rapproche</option><option>éloigne</option></select></td><td><select data-act="f1-6-lettre" data-bon="Culture" aria-label="CALMS, situation 6"><option value="">choisir…</option><option>Culture</option><option>Automatisation</option><option>Lean (petits lots)</option><option>Mesure</option><option>Partage</option></select></td></tr>
+<tr><td>1. Après une panne, l'équipe cherche ce qui a rendu l'erreur possible, pas un coupable.</td><td><select data-act="f1-1-sens" aria-label="Sens, situation 1"><option value="">choisir…</option><option>rapproche</option><option>éloigne</option></select></td><td><select data-act="f1-1-lettre" aria-label="CALMS, situation 1"><option value="">choisir…</option><option>Culture</option><option>Automatisation</option><option>Lean (petits lots)</option><option>Mesure</option><option>Partage</option></select></td></tr>
+<tr><td>2. On garde les nouveautés de trois mois pour ne faire qu'une seule mise en production.</td><td><select data-act="f1-2-sens" aria-label="Sens, situation 2"><option value="">choisir…</option><option>rapproche</option><option>éloigne</option></select></td><td><select data-act="f1-2-lettre" aria-label="CALMS, situation 2"><option value="">choisir…</option><option>Culture</option><option>Automatisation</option><option>Lean (petits lots)</option><option>Mesure</option><option>Partage</option></select></td></tr>
+<tr><td>3. À chaque modification, les tests se lancent tout seuls.</td><td><select data-act="f1-3-sens" aria-label="Sens, situation 3"><option value="">choisir…</option><option>rapproche</option><option>éloigne</option></select></td><td><select data-act="f1-3-lettre" aria-label="CALMS, situation 3"><option value="">choisir…</option><option>Culture</option><option>Automatisation</option><option>Lean (petits lots)</option><option>Mesure</option><option>Partage</option></select></td></tr>
+<tr><td>4. Personne ne sait combien de temps met une modification pour arriver en production.</td><td><select data-act="f1-4-sens" aria-label="Sens, situation 4"><option value="">choisir…</option><option>rapproche</option><option>éloigne</option></select></td><td><select data-act="f1-4-lettre" aria-label="CALMS, situation 4"><option value="">choisir…</option><option>Culture</option><option>Automatisation</option><option>Lean (petits lots)</option><option>Mesure</option><option>Partage</option></select></td></tr>
+<tr><td>5. Hugo montre son script d'installation à toute l'équipe et le met à disposition de chacun.</td><td><select data-act="f1-5-sens" aria-label="Sens, situation 5"><option value="">choisir…</option><option>rapproche</option><option>éloigne</option></select></td><td><select data-act="f1-5-lettre" aria-label="CALMS, situation 5"><option value="">choisir…</option><option>Culture</option><option>Automatisation</option><option>Lean (petits lots)</option><option>Mesure</option><option>Partage</option></select></td></tr>
+<tr><td>6. On crée une « équipe DevOps » : les autres lui envoient un ticket et n'y pensent plus.</td><td><select data-act="f1-6-sens" aria-label="Sens, situation 6"><option value="">choisir…</option><option>rapproche</option><option>éloigne</option></select></td><td><select data-act="f1-6-lettre" aria-label="CALMS, situation 6"><option value="">choisir…</option><option>Culture</option><option>Automatisation</option><option>Lean (petits lots)</option><option>Mesure</option><option>Partage</option></select></td></tr>
 </tbody>
 </table>
 <div class="act-bar">
-<button type="button" class="md-button md-button--primary act-check" data-scope="f1">Vérifier</button>
+<!-- corrige:verifier:f1 -->
 <button type="button" class="md-button act-copy" data-scope="f1">Copier</button>
 <span class="act-msg" aria-live="polite"></span>
 </div>
 </div>
 
-<details class="success" markdown>
-<summary><strong>Réponses commentées</strong></summary>
+<!-- corrige:0 -->
+<div class="admonition info" markdown>
+<p class="admonition-title"><strong>Correction en séance</strong></p>
 
-1. **Rapproche, Culture.** Quand personne n'a peur d'être désigné, les erreurs se disent et se corrigent.
-2. **Éloigne, Lean.** Plus le lot est gros, plus la panne est probable et difficile à comprendre.
-3. **Rapproche, Automatisation.** Le contrôle ne dépend plus de la mémoire de quelqu'un.
-4. **Éloigne, Mesure.** Sans mesure de départ, impossible de prouver un progrès.
-5. **Rapproche, Partage.** Le savoir ne repose plus sur une seule personne.
-6. **Éloigne, Culture.** Le mur entre deux équipes est devenu deux murs. Une équipe qui fournit des outils et **transmet**, elle, peut aider.
+Les réponses commentées sont données par le formateur, après votre réflexion.
 
-Certaines situations touchent deux lettres : si vous savez défendre votre choix, il est bon.
-
-</details>
+</div>
 
 ### Flash 2 : Le thermomètre CALMS de mon équipe
 
@@ -106,30 +100,26 @@ Voici toutes les mises en production d'un mois.
 <table>
 <thead><tr><th>Indicateur</th><th>Valeur chez Padel365</th><th>Débit ou stabilité ?</th></tr></thead>
 <tbody>
-<tr><td>1. Fréquence de déploiement</td><td><select data-act="f3-1-valeur" data-bon="une fois par semaine" aria-label="Fréquence de déploiement"><option value="">choisir…</option><option>une fois par jour</option><option>une fois par semaine</option><option>une fois par mois</option></select></td><td><select data-act="f3-1-famille" data-bon="débit" aria-label="Famille, Fréquence de déploiement"><option value="">choisir…</option><option>débit</option><option>stabilité</option></select></td></tr>
-<tr><td>2. Délai moyen, du code prêt à la production</td><td><select data-act="f3-2-valeur" data-bon="environ 10 jours" aria-label="Délai moyen, du code prêt à la production"><option value="">choisir…</option><option>1 jour</option><option>environ 10 jours</option><option>17 jours</option></select></td><td><select data-act="f3-2-famille" data-bon="débit" aria-label="Famille, Délai moyen, du code prêt à la production"><option value="">choisir…</option><option>débit</option><option>stabilité</option></select></td></tr>
-<tr><td>3. Taux d'échec des changements</td><td><select data-act="f3-3-valeur" data-bon="50 %" aria-label="Taux d'échec des changements"><option value="">choisir…</option><option>25 %</option><option>50 %</option><option>75 %</option></select></td><td><select data-act="f3-3-famille" data-bon="stabilité" aria-label="Famille, Taux d'échec des changements"><option value="">choisir…</option><option>débit</option><option>stabilité</option></select></td></tr>
-<tr><td>4. Temps moyen de rétablissement</td><td><select data-act="f3-4-valeur" data-bon="4 heures" aria-label="Temps moyen de rétablissement"><option value="">choisir…</option><option>2 heures</option><option>4 heures</option><option>6 heures</option></select></td><td><select data-act="f3-4-famille" data-bon="stabilité" aria-label="Famille, Temps moyen de rétablissement"><option value="">choisir…</option><option>débit</option><option>stabilité</option></select></td></tr>
+<tr><td>1. Fréquence de déploiement</td><td><select data-act="f3-1-valeur" aria-label="Fréquence de déploiement"><option value="">choisir…</option><option>une fois par jour</option><option>une fois par semaine</option><option>une fois par mois</option></select></td><td><select data-act="f3-1-famille" aria-label="Famille, Fréquence de déploiement"><option value="">choisir…</option><option>débit</option><option>stabilité</option></select></td></tr>
+<tr><td>2. Délai moyen, du code prêt à la production</td><td><select data-act="f3-2-valeur" aria-label="Délai moyen, du code prêt à la production"><option value="">choisir…</option><option>1 jour</option><option>environ 10 jours</option><option>17 jours</option></select></td><td><select data-act="f3-2-famille" aria-label="Famille, Délai moyen, du code prêt à la production"><option value="">choisir…</option><option>débit</option><option>stabilité</option></select></td></tr>
+<tr><td>3. Taux d'échec des changements</td><td><select data-act="f3-3-valeur" aria-label="Taux d'échec des changements"><option value="">choisir…</option><option>25 %</option><option>50 %</option><option>75 %</option></select></td><td><select data-act="f3-3-famille" aria-label="Famille, Taux d'échec des changements"><option value="">choisir…</option><option>débit</option><option>stabilité</option></select></td></tr>
+<tr><td>4. Temps moyen de rétablissement</td><td><select data-act="f3-4-valeur" aria-label="Temps moyen de rétablissement"><option value="">choisir…</option><option>2 heures</option><option>4 heures</option><option>6 heures</option></select></td><td><select data-act="f3-4-famille" aria-label="Famille, Temps moyen de rétablissement"><option value="">choisir…</option><option>débit</option><option>stabilité</option></select></td></tr>
 </tbody>
 </table>
 <div class="act-bar">
-<button type="button" class="md-button md-button--primary act-check" data-scope="f3">Vérifier</button>
+<!-- corrige:verifier:f3 -->
 <button type="button" class="md-button act-copy" data-scope="f3">Copier</button>
 <span class="act-msg" aria-live="polite"></span>
 </div>
 </div>
 
-<details class="success" markdown>
-<summary><strong>Réponses commentées</strong></summary>
+<!-- corrige:1 -->
+<div class="admonition info" markdown>
+<p class="admonition-title"><strong>Correction en séance</strong></p>
 
-1. **Une fois par semaine**, débit : quatre mises en production en un mois.
-2. **Environ 10 jours**, débit : (10 + 14 + 1 + 17) ÷ 4 = 10,5 jours.
-3. **50 %**, stabilité : deux mises en production sur quatre ont causé un incident.
-4. **4 heures**, stabilité : (6 + 2) ÷ 2.
+Les réponses commentées sont données par le formateur, après votre réflexion.
 
-La version 1.2.1, petite et livrée en un jour, n'a rien cassé. Les deux versions qui ont attendu le plus longtemps sont celles qui ont échoué. Quatre lignes ne prouvent rien, mais c'est la bonne question à poser à vos propres chiffres.
-
-</details>
+</div>
 
 <div class="admonition question" markdown>
 <p class="admonition-title"><strong>À discuter ensemble</strong></p>
@@ -149,32 +139,28 @@ La version 1.2.1, petite et livrée en un jour, n'a rien cassé. Les deux versio
 <table>
 <thead><tr><th>Le problème chez Padel365</th><th>Le poste de l'usine qui l'aurait évité</th></tr></thead>
 <tbody>
-<tr><td>1. Léa a écrasé, sans le savoir, le travail d'un collègue.</td><td><select data-act="f4-1-poste" data-bon="Dépôt de code" aria-label="Poste, problème 1"><option value="">choisir…</option><option>Dépôt de code</option><option>Pipeline</option><option>Contrôles</option><option>Registre</option><option>Déploiement</option><option>Surveillance</option></select></td></tr>
-<tr><td>2. Une erreur de calcul du classement est arrivée jusqu'aux joueurs.</td><td><select data-act="f4-2-poste" data-bon="Contrôles" aria-label="Poste, problème 2"><option value="">choisir…</option><option>Dépôt de code</option><option>Pipeline</option><option>Contrôles</option><option>Registre</option><option>Déploiement</option><option>Surveillance</option></select></td></tr>
-<tr><td>3. L'application est fabriquée sur le PC de Léa ; quand elle est en congé, personne ne sait faire.</td><td><select data-act="f4-3-poste" data-bon="Pipeline" aria-label="Poste, problème 3"><option value="">choisir…</option><option>Dépôt de code</option><option>Pipeline</option><option>Contrôles</option><option>Registre</option><option>Déploiement</option><option>Surveillance</option></select></td></tr>
-<tr><td>4. On voudrait remettre la version d'il y a deux mois, mais on ne la retrouve pas.</td><td><select data-act="f4-4-poste" data-bon="Registre" aria-label="Poste, problème 4"><option value="">choisir…</option><option>Dépôt de code</option><option>Pipeline</option><option>Contrôles</option><option>Registre</option><option>Déploiement</option><option>Surveillance</option></select></td></tr>
-<tr><td>5. En installant en production, Hugo a oublié une étape.</td><td><select data-act="f4-5-poste" data-bon="Déploiement" aria-label="Poste, problème 5"><option value="">choisir…</option><option>Dépôt de code</option><option>Pipeline</option><option>Contrôles</option><option>Registre</option><option>Déploiement</option><option>Surveillance</option></select></td></tr>
-<tr><td>6. Ce sont les joueurs qui signalent les pannes.</td><td><select data-act="f4-6-poste" data-bon="Surveillance" aria-label="Poste, problème 6"><option value="">choisir…</option><option>Dépôt de code</option><option>Pipeline</option><option>Contrôles</option><option>Registre</option><option>Déploiement</option><option>Surveillance</option></select></td></tr>
+<tr><td>1. Léa a écrasé, sans le savoir, le travail d'un collègue.</td><td><select data-act="f4-1-poste" aria-label="Poste, problème 1"><option value="">choisir…</option><option>Dépôt de code</option><option>Pipeline</option><option>Contrôles</option><option>Registre</option><option>Déploiement</option><option>Surveillance</option></select></td></tr>
+<tr><td>2. Une erreur de calcul du classement est arrivée jusqu'aux joueurs.</td><td><select data-act="f4-2-poste" aria-label="Poste, problème 2"><option value="">choisir…</option><option>Dépôt de code</option><option>Pipeline</option><option>Contrôles</option><option>Registre</option><option>Déploiement</option><option>Surveillance</option></select></td></tr>
+<tr><td>3. L'application est fabriquée sur le PC de Léa ; quand elle est en congé, personne ne sait faire.</td><td><select data-act="f4-3-poste" aria-label="Poste, problème 3"><option value="">choisir…</option><option>Dépôt de code</option><option>Pipeline</option><option>Contrôles</option><option>Registre</option><option>Déploiement</option><option>Surveillance</option></select></td></tr>
+<tr><td>4. On voudrait remettre la version d'il y a deux mois, mais on ne la retrouve pas.</td><td><select data-act="f4-4-poste" aria-label="Poste, problème 4"><option value="">choisir…</option><option>Dépôt de code</option><option>Pipeline</option><option>Contrôles</option><option>Registre</option><option>Déploiement</option><option>Surveillance</option></select></td></tr>
+<tr><td>5. En installant en production, Hugo a oublié une étape.</td><td><select data-act="f4-5-poste" aria-label="Poste, problème 5"><option value="">choisir…</option><option>Dépôt de code</option><option>Pipeline</option><option>Contrôles</option><option>Registre</option><option>Déploiement</option><option>Surveillance</option></select></td></tr>
+<tr><td>6. Ce sont les joueurs qui signalent les pannes.</td><td><select data-act="f4-6-poste" aria-label="Poste, problème 6"><option value="">choisir…</option><option>Dépôt de code</option><option>Pipeline</option><option>Contrôles</option><option>Registre</option><option>Déploiement</option><option>Surveillance</option></select></td></tr>
 </tbody>
 </table>
 <div class="act-bar">
-<button type="button" class="md-button md-button--primary act-check" data-scope="f4">Vérifier</button>
+<!-- corrige:verifier:f4 -->
 <button type="button" class="md-button act-copy" data-scope="f4">Copier</button>
 <span class="act-msg" aria-live="polite"></span>
 </div>
 </div>
 
-<details class="success" markdown>
-<summary><strong>Réponses commentées</strong></summary>
+<!-- corrige:2 -->
+<div class="admonition info" markdown>
+<p class="admonition-title"><strong>Correction en séance</strong></p>
 
-1. **Dépôt de code** : il garde toutes les versions et signale les modifications qui se contredisent.
-2. **Contrôles** : un test du calcul aurait arrêté la livraison.
-3. **Pipeline** : la fabrication est écrite dans un fichier et tourne sur une machine commune.
-4. **Registre** : chaque version y est rangée, avec son numéro.
-5. **Déploiement** automatisé : les mêmes étapes, dans le même ordre, à chaque fois.
-6. **Surveillance** : l'équipe est prévenue avant les joueurs.
+Les réponses commentées sont données par le formateur, après votre réflexion.
 
-</details>
+</div>
 
 ### Flash 5 : Qui gère quoi ?
 
@@ -186,38 +172,34 @@ La version 1.2.1, petite et livrée en un jour, n'a rien cassé. Les deux versio
 <table>
 <thead><tr><th>La situation</th><th>Le modèle</th></tr></thead>
 <tbody>
-<tr><td>1. Vous louez une machine virtuelle et vous y installez PostgreSQL vous-même.</td><td><select data-act="f5-1-modele" data-bon="IaaS" aria-label="Modèle, situation 1"><option value="">choisir…</option><option>IaaS</option><option>CaaS</option><option>PaaS</option><option>FaaS</option><option>SaaS</option></select></td></tr>
-<tr><td>2. Votre messagerie s'ouvre dans le navigateur ; vous ne gérez que les comptes.</td><td><select data-act="f5-2-modele" data-bon="SaaS" aria-label="Modèle, situation 2"><option value="">choisir…</option><option>IaaS</option><option>CaaS</option><option>PaaS</option><option>FaaS</option><option>SaaS</option></select></td></tr>
-<tr><td>3. Vous déposez votre code ; la plateforme le fait tourner en continu et met à jour le système.</td><td><select data-act="f5-3-modele" data-bon="PaaS" aria-label="Modèle, situation 3"><option value="">choisir…</option><option>IaaS</option><option>CaaS</option><option>PaaS</option><option>FaaS</option><option>SaaS</option></select></td></tr>
-<tr><td>4. Vous fournissez une image de conteneur ; la plateforme trouve où la faire tourner.</td><td><select data-act="f5-4-modele" data-bon="CaaS" aria-label="Modèle, situation 4"><option value="">choisir…</option><option>IaaS</option><option>CaaS</option><option>PaaS</option><option>FaaS</option><option>SaaS</option></select></td></tr>
-<tr><td>5. Un petit traitement se lance à chaque photo envoyée ; vous payez à l'exécution.</td><td><select data-act="f5-5-modele" data-bon="FaaS" aria-label="Modèle, situation 5"><option value="">choisir…</option><option>IaaS</option><option>CaaS</option><option>PaaS</option><option>FaaS</option><option>SaaS</option></select></td></tr>
-<tr><td>6. Une faille touche le système d'exploitation de votre machine IaaS. Qui la corrige ?</td><td><select data-act="f5-6-qui" data-bon="vous" aria-label="Qui corrige"><option value="">choisir…</option><option>vous</option><option>le fournisseur</option></select></td></tr>
+<tr><td>1. Vous louez une machine virtuelle et vous y installez PostgreSQL vous-même.</td><td><select data-act="f5-1-modele" aria-label="Modèle, situation 1"><option value="">choisir…</option><option>IaaS</option><option>CaaS</option><option>PaaS</option><option>FaaS</option><option>SaaS</option></select></td></tr>
+<tr><td>2. Votre messagerie s'ouvre dans le navigateur ; vous ne gérez que les comptes.</td><td><select data-act="f5-2-modele" aria-label="Modèle, situation 2"><option value="">choisir…</option><option>IaaS</option><option>CaaS</option><option>PaaS</option><option>FaaS</option><option>SaaS</option></select></td></tr>
+<tr><td>3. Vous déposez votre code ; la plateforme le fait tourner en continu et met à jour le système.</td><td><select data-act="f5-3-modele" aria-label="Modèle, situation 3"><option value="">choisir…</option><option>IaaS</option><option>CaaS</option><option>PaaS</option><option>FaaS</option><option>SaaS</option></select></td></tr>
+<tr><td>4. Vous fournissez une image de conteneur ; la plateforme trouve où la faire tourner.</td><td><select data-act="f5-4-modele" aria-label="Modèle, situation 4"><option value="">choisir…</option><option>IaaS</option><option>CaaS</option><option>PaaS</option><option>FaaS</option><option>SaaS</option></select></td></tr>
+<tr><td>5. Un petit traitement se lance à chaque photo envoyée ; vous payez à l'exécution.</td><td><select data-act="f5-5-modele" aria-label="Modèle, situation 5"><option value="">choisir…</option><option>IaaS</option><option>CaaS</option><option>PaaS</option><option>FaaS</option><option>SaaS</option></select></td></tr>
+<tr><td>6. Une faille touche le système d'exploitation de votre machine IaaS. Qui la corrige ?</td><td><select data-act="f5-6-qui" aria-label="Qui corrige"><option value="">choisir…</option><option>vous</option><option>le fournisseur</option></select></td></tr>
 </tbody>
 </table>
 <div class="act-bar">
-<button type="button" class="md-button md-button--primary act-check" data-scope="f5">Vérifier</button>
+<!-- corrige:verifier:f5 -->
 <button type="button" class="md-button act-copy" data-scope="f5">Copier</button>
 <span class="act-msg" aria-live="polite"></span>
 </div>
 </div>
 
-<details class="success" markdown>
-<summary><strong>Réponses commentées</strong></summary>
+<!-- corrige:3 -->
+<div class="admonition info" markdown>
+<p class="admonition-title"><strong>Correction en séance</strong></p>
 
-1. **IaaS** : le fournisseur s'arrête à la machine virtuelle.
-2. **SaaS** : vous utilisez une application finie.
-3. **PaaS** : vous apportez le code et les données, rien d'autre.
-4. **CaaS** : vous apportez un conteneur.
-5. **FaaS** : vous apportez une fonction, lancée par un événement.
-6. **Vous.** En IaaS, le système d'exploitation est de votre côté. C'est l'une des surprises les plus fréquentes : « c'est dans le cloud » ne veut pas dire « quelqu'un s'en occupe ».
+Les réponses commentées sont données par le formateur, après votre réflexion.
 
-</details>
+</div>
 
 ---
 
 ## Activité 1 : Où part le temps ?
 
-**Chapitre 1 · en groupe.**
+**Chapitre 1 · en binôme ou en petit groupe, puis mise en commun.**
 
 Les joueurs demandent une petite modification : **afficher si un terrain est couvert**. Voici son trajet chez Padel365, de la demande à la production.
 
