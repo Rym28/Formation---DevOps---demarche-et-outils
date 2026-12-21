@@ -96,6 +96,18 @@ Voici toutes les mises en production d'un mois.
 
 **À faire :** retrouvez les quatre indicateurs DORA, et dites ce que chacun mesure : le débit ou la stabilité.
 
+<details class="tip" markdown>
+<summary><strong>Indices pour calculer</strong></summary>
+
+1. **Fréquence de déploiement :** comptez les lignes du tableau, c'est-à-dire les mises en production du mois. Un mois compte environ quatre semaines.
+2. **Délai moyen :** pour chaque version, comptez les jours entre « Code prêt » et « En production ». Exemple : du 2 au 12 mars, cela fait 10 jours. Additionnez les quatre délais, puis divisez par 4.
+3. **Taux d'échec :** divisez le nombre de versions qui ont causé un incident par le nombre total de versions.
+4. **Temps moyen de rétablissement :** faites la moyenne des durées de la dernière colonne, seulement pour les versions qui ont eu un incident.
+
+**Débit ou stabilité ?** Le débit dit à quelle vitesse on livre : combien de fois, en combien de temps. La stabilité dit ce que valent les livraisons : combien cassent, et en combien de temps on répare.
+
+</details>
+
 <div class="activite" markdown="0">
 <table>
 <thead><tr><th>Indicateur</th><th>Valeur chez Padel365</th><th>Débit ou stabilité ?</th></tr></thead>

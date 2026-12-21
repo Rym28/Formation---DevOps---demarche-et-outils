@@ -492,13 +492,15 @@ git push
 | 3 | Le nombre de tests en échec (**failures**). |
 | 4 | Le job `tests` : cliquez sur la ligne pour voir **quel** test a échoué et la valeur attendue. |
 
-**À faire :** quand le pipeline est rouge, annulez la régression par un nouveau commit et poussez-le.
+**À faire :** quand le pipeline est rouge, réparez le test avec les gestes de l'Atelier Git : corriger, enregistrer, envoyer.
 
 **Terminal `bootstrap`, dossier `~/padel365`**
 
 ```bash
-# Crée un commit inverse du dernier : l'historique garde l'erreur et sa correction
-git revert HEAD --no-edit
+# Le même test (ligne 15) : remettez Equipe.A à la place de Equipe.B, puis Ctrl+S et Ctrl+Q
+micro api/src/test/java/fr/padel365/match/ScoreTest.java
+# Valide la correction : l'historique garde l'erreur et sa réparation
+git commit -am "test: régression corrigée"
 # Pousse la correction : le pipeline redevient vert
 git push
 ```
@@ -547,7 +549,7 @@ Le livrable est maintenant standard : testé, analysé, unique, traçable. Il lu
 - [ ] Le premier pipeline de `ci/<prenom>` est vert, avec ses tests dans l'onglet **Tests**.
 - [ ] L'image `api:<SHA court>` est dans le Container Registry, et vous avez retrouvé le commit qui porte le même numéro.
 - [ ] Le pipeline a trois stages, `test`, `image` et `scan`, et vous savez lire le tableau de Trivy dans le journal de `scan-api`.
-- [ ] Le pipeline de la régression est rouge sur `tests`, sans exécution de `image-api` ni de `scan-api` ; celui du `revert` est de nouveau vert.
+- [ ] Le pipeline de la régression est rouge sur `tests`, sans exécution de `image-api` ni de `scan-api` ; celui de la correction est de nouveau vert.
 
 ---
 
