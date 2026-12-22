@@ -164,16 +164,35 @@ Le quatrième conteneur, `acces`, est la porte qui demande un mot de passe avant
 
 ### Étape 1 : Ouvrir les journaux de Padel365
 
-**À faire :** dans votre navigateur, ouvrez l'adresse de Kibana et connectez-vous. Puis :
+**À faire :** dans votre navigateur, ouvrez l'adresse de Kibana et connectez-vous. Puis suivez les repères rouges des captures.
 
-1. Menu **☰** → **Discover**.
-2. À gauche, cliquez sur **Tous les logs**, puis **Créer une vue de données**.
-3. **Modèle d'indexation** : `padel365-*`. Kibana répond que le modèle correspond à une source.
-4. **Enregistrer la vue de données dans Kibana**.
+**Kibana s'ouvre sur Discover**, la page qui montre les journaux :
 
-![Création de la vue de données padel365 dans Kibana : le modèle d'indexation padel365-* correspond à une source](img/atelier06-kibana-vue-de-donnees.png)
+![Kibana ouvert sur Discover : repère 1, le nom de la page ; repère 2, la croix qui ferme l'avertissement de sécurité](img/atelier06-kibana-01-ouverture.png)
 
-Kibana vous prévient que « vos données ne sont pas sécurisées » : il a raison. Pour la formation, Elasticsearch est isolé sur un réseau interne et Kibana est derrière un mot de passe ; en production, on active la sécurité d'Elasticsearch et le chiffrement.
+* ① Le nom de la page : **Discover**. Vous êtes ailleurs ? Menu **☰** → **Discover**.
+* ② Kibana prévient que « vos données ne sont pas sécurisées » : il a raison. Pour la formation, Elasticsearch est isolé sur un réseau interne et Kibana est derrière un mot de passe ; en production, on active la sécurité d'Elasticsearch et le chiffrement. Fermez l'avertissement avec sa croix.
+
+**Créer la vue de données** : la vue dit à Kibana quels journaux lire.
+
+![Le sélecteur des vues de données, en haut à gauche : repère 1 sur Tous les logs](img/atelier06-kibana-02-tous-les-logs.png)
+
+* ① En haut à gauche, cliquez sur **Tous les logs**.
+
+![La liste des vues de données ouverte : repère 1 sur Créer une vue de données](img/atelier06-kibana-03-creer-une-vue.png)
+
+* ① Cliquez sur **Créer une vue de données**.
+
+![Le formulaire Créer une vue de données : repère 1, le modèle padel365-* ; repère 2, le message qui confirme une source ; repère 3, le bouton Enregistrer la vue de données dans Kibana](img/atelier06-kibana-04-modele-padel365.png)
+
+* ① **Modèle d'indexation** : tapez `padel365-`, **sans** l'étoile : Kibana l'ajoute tout seul et affiche `padel365-*`.
+* ② À droite, Kibana confirme : « Votre modèle d'indexation correspond à 1 source ». Laissez le reste tel quel.
+* ③ Cliquez sur **Enregistrer la vue de données dans Kibana**.
+
+![La vue padel365-* sélectionnée : repère 1 sur son nom, repère 2 sur la période affichée](img/atelier06-kibana-05-vue-creee.png)
+
+* ① La vue `padel365-*` est sélectionnée : les journaux de Padel365 s'affichent.
+* ② La période, ici les 15 dernières minutes : elle se change en haut à droite.
 
 ### Étape 2 : Provoquer l'incident, puis enquêter
 
@@ -193,11 +212,39 @@ trafic recette 200
 
 Une recherche s'écrit `champ : valeur`, combinée avec `and`, `or`, `not` ; par exemple `niveau : erreur and environnement : production`. La période se choisit en haut à droite.
 
-1. Dans la barre de recherche, tapez `niveau : erreur`, puis **Entrée**.
-2. Dans la liste des champs à gauche, passez la souris sur `environnement`, `http.response.status_code` et `url.original`, et cliquez sur **+** : ils deviennent des colonnes.
-3. Au-dessus du graphique, remplacez **Pas de répartition** par `environnement.keyword`.
+**1. Ne garder que les erreurs**
 
-![Journaux filtrés sur les erreurs dans Kibana : environnement, code de réponse et page demandée, avec un graphique dans le temps](img/atelier06-kibana-erreurs.png)
+![La recherche niveau : erreur : repère 1 sur la barre de recherche, repère 2 sur le nombre de journaux trouvés](img/atelier06-kibana-06-niveau-erreur.png)
+
+* ① Dans la barre de recherche, tapez `niveau : erreur`, puis **Entrée**.
+* ② Le nombre de journaux trouvés. Le graphique montre **quand** ils sont arrivés.
+
+**2. Trois colonnes lisibles**, une par champ : `environnement`, puis `http.response.status_code`, puis `url.original`.
+
+![Ajouter une colonne : repère 1, la recherche de champ ; repère 2, le bouton + du champ environnement](img/atelier06-kibana-07-ajouter-une-colonne.png)
+
+* ① Dans **Rechercher les noms de champs**, à gauche, tapez le nom du champ. La liste en compte plus de cinquante : chercher est plus rapide que faire défiler.
+* ② Passez la souris sur le champ, puis cliquez sur son **+** : il devient une colonne.
+* Recommencez pour les deux autres champs.
+
+![Les trois colonnes ajoutées : environnement, code de réponse et page demandée](img/atelier06-kibana-08-trois-colonnes.png)
+
+* ① ② ③ Les trois colonnes : **où**, **quel code**, **quelle page**.
+
+**3. Une couleur par environnement**
+
+![Le bouton Pas de répartition au-dessus du graphique : repère 1](img/atelier06-kibana-09-pas-de-repartition.png)
+
+* ① Au-dessus du graphique, cliquez sur **Pas de répartition**.
+
+![La liste Sélectionner le champ de répartition, filtrée sur environnement : repère 1 sur environnement.keyword](img/atelier06-kibana-10-choisir-environnement.png)
+
+* ① Tapez `environnement`, puis choisissez `environnement.keyword`.
+
+![Les erreurs réparties par environnement : repère 1 sur Répartir par environnement.keyword, repère 2 sur la légende des environnements](img/atelier06-kibana-11-erreurs-par-environnement.png)
+
+* ① Le bouton affiche maintenant **Répartir par environnement.keyword**.
+* ② La légende : une couleur par environnement touché.
 
 <div class="admonition question" markdown>
 <p class="admonition-title"><strong>À vous de répondre</strong></p>
