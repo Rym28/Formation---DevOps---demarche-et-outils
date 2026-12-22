@@ -151,7 +151,7 @@ Résultat attendu : trois services `Up`, et le classement des joueurs dans votre
 * **`denied` ou `unauthorized`** : la connexion au registre a échoué. Relancez `docker login $REGISTRE`.
 * **`api` est `unhealthy`** : le nom de la base (②) est mal écrit. Corrigez, puis relancez `docker compose up -d --wait`.
 * **La page ne s'ouvre pas** : vérifiez l'adresse : `http://` et non `https://`, port `8080`.
-* **Erreur 403 en ajoutant un joueur** : votre `compose.yaml` date d'avant la correction. Relancez `atelier 01-4`, ou ajoutez sous `SPRING_DATASOURCE_PASSWORD:` la ligne `PADEL365_CORS_ORIGINES: "*"` (même décalage). Puis `docker compose up -d --wait`.
+* **Erreur 403 en ajoutant un joueur** : `bootstrap` garde une ancienne image du site. Tapez `docker compose down`, puis `docker compose pull` et `docker compose up -d --wait`.
 
 </details>
 

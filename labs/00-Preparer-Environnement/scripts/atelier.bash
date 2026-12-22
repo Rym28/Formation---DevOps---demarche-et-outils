@@ -184,6 +184,8 @@ _atelier_adresse() { # le port 8080 de bootstrap est ouvert dès sa création, p
 _atelier_compose() {
   # Le registre et un mot de passe tiré au hasard, lus par compose.yaml
   printf 'REGISTRE=%s\nDB_PASSWORD=%s\n' "$REGISTRE" "$(openssl rand -hex 8)" > .env
+  # Ancienne image du site oubliée en cache (avant le 22/12/2026 : ajout d'un joueur refusé, 403) : retéléchargée
+  docker rmi "$REGISTRE/padel365/padel365/web:1.4.0" >/dev/null 2>&1 || true
 }
 
 # Atelier 03 : les trous les plus techniques sont remplis d'avance, il en reste six
