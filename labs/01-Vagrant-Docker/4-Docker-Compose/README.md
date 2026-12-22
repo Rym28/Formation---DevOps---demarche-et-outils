@@ -116,7 +116,7 @@ micro compose.yaml
 
 ## Exercice 2 : Tout démarrer en une commande
 
-**À faire :** démarrez l'application, puis ouvrez dans votre navigateur `http://<IP publique de bootstrap>:8080`, l'adresse notée à l'étape 0. Le service `web` y répond : c'est le port ③.
+**À faire :** démarrez l'application, puis affichez l'adresse du frontend.
 
 **Terminal `bootstrap`, dossier `~/atelier-01-4`**
 
@@ -125,7 +125,20 @@ micro compose.yaml
 docker compose up -d --wait
 # L'état des trois services
 docker compose ps
+# L'adresse du frontend : l'IP publique de bootstrap, suivie du port 8080
+echo "http://$(curl -s https://checkip.amazonaws.com):8080"
 ```
+
+<div class="admonition info" markdown>
+<p class="admonition-title"><strong>Ouvrir le frontend dans votre navigateur</strong></p>
+
+Copiez l'adresse affichée par la dernière commande, par exemple `http://203.0.113.10:8080`, et ouvrez-la dans le navigateur de **votre poste**.
+
+* C'est l'**adresse IP publique** de `bootstrap`, la machine AWS où tournent les conteneurs. N'utilisez ni `localhost` ni l'adresse privée en `172.31…` : votre poste ne les joint pas.
+* `8080` est le port ③ : le service `web` (le frontend) y répond.
+* C'est la même adresse qu'à la partie 2 : elle ne change pas pendant la formation.
+
+</div>
 
 Résultat attendu : trois services `Up`, et le classement des joueurs dans votre navigateur.
 
