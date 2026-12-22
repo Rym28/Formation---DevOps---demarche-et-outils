@@ -436,7 +436,7 @@ git push
 | Ce que vous voyez | Ce que cela veut dire |
 | :--- | :--- |
 | `scan-api` **vert** | aucune faille HIGH ou CRITICAL corrigeable dans l'image : le **Report Summary** affiche `0` pour chaque cible, et il n'y a pas d'autre tableau |
-| `scan-api` **orange** (point d'exclamation), pipeline **vert** | des failles ont été trouvées ; `allow_failure: true` laisse passer le pipeline, mais l'équipe est prévenue |
+| `scan-api` **orange** (point d'exclamation), pipeline **orange** (*Warning*) | des failles ont été trouvées ; `allow_failure: true` laisse passer le pipeline, mais l'équipe est prévenue. C'est le cas aujourd'hui : l'image de l'API contient une faille connue |
 | `scan-api` en `pending` une à deux minutes | Trivy télécharge d'abord sa base de vulnérabilités : c'est normal |
 
 <details class="tip" markdown>
@@ -501,7 +501,7 @@ git push
 micro api/src/test/java/fr/padel365/match/ScoreTest.java
 # Valide la correction : l'historique garde l'erreur et sa réparation
 git commit -am "test: régression corrigée"
-# Pousse la correction : le pipeline redevient vert
+# Pousse la correction : le pipeline repasse en orange (Warning), comme à l'exercice 4 : les tests et l'image sont verts, seul le scan prévient
 git push
 ```
 
@@ -549,7 +549,7 @@ Le livrable est maintenant standard : testé, analysé, unique, traçable. Il lu
 - [ ] Le premier pipeline de `ci/<prenom>` est vert, avec ses tests dans l'onglet **Tests**.
 - [ ] L'image `api:<SHA court>` est dans le Container Registry, et vous avez retrouvé le commit qui porte le même numéro.
 - [ ] Le pipeline a trois stages, `test`, `image` et `scan`, et vous savez lire le tableau de Trivy dans le journal de `scan-api`.
-- [ ] Le pipeline de la régression est rouge sur `tests`, sans exécution de `image-api` ni de `scan-api` ; celui de la correction est de nouveau vert.
+- [ ] Le pipeline de la régression est rouge sur `tests`, sans exécution de `image-api` ni de `scan-api` ; celui de la correction repasse en orange (*Warning*) : `tests` et `image-api` verts, `scan-api` orange.
 
 ---
 
