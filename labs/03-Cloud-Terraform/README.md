@@ -294,6 +294,18 @@ terraform apply -var-file=formation.tfvars
 
 Résultat attendu : le plan montre `"CC-9999" -> "CC-1042"` et `1 to change`. Après `apply`, rechargez la console : l'étiquette est revenue à `CC-1042`.
 
+<details class="info" markdown>
+<summary><strong>Pourquoi le plan affiche aussi <code>"CC-9999" -> null</code> ?</strong></summary>
+
+Terraform range les étiquettes de la machine dans deux listes : `tags`, celles écrites sur la machine elle-même, et `tags_all`, toutes ses étiquettes, y compris celles posées une fois pour toutes dans le bloc `provider` (`default_tags`).
+
+* Dans `tags`, `"CC-9999" -> null` : l'étiquette ajoutée à la main n'est pas dans le code de la machine ; Terraform la retire de cette liste.
+* Dans `tags_all`, `"CC-9999" -> "CC-1042"` : la valeur écrite dans le `provider` revient.
+
+Les deux lignes décrivent **une seule** modification, d'où `1 to change`.
+
+</details>
+
 <div class="admonition question" markdown>
 <p class="admonition-title"><strong>À vous de répondre</strong></p>
 

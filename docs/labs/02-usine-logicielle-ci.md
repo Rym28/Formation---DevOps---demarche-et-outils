@@ -431,11 +431,11 @@ git commit -am "ci: analyser l'image avec Trivy"
 git push
 ```
 
-**À faire :** ouvrez le nouveau pipeline (**Build** → **Pipelines**, repère 1 de la première capture) : il a maintenant **trois** colonnes, `test`, `image` et `scan`. Quand `scan-api` est terminé, cliquez dessus et lisez la **fin** de son journal : un tableau par cible analysée (le système de l'image, puis les bibliothèques Java), avec pour chaque faille sa bibliothèque, son identifiant `CVE-…`, sa gravité et la version qui la corrige.
+**À faire :** ouvrez le nouveau pipeline (**Build** → **Pipelines**, repère 1 de la première capture) : il a maintenant **trois** colonnes, `test`, `image` et `scan`. Quand `scan-api` est terminé, cliquez dessus et lisez la **fin** de son journal. Le tableau **Report Summary** donne une ligne par cible analysée (le système de l'image, puis les bibliothèques Java) et, dans la colonne **Vulnerabilities**, le nombre de failles trouvées. S'il y en a, Trivy ajoute ensuite un tableau par cible, avec une ligne `Total:`, puis pour chaque faille sa bibliothèque, son identifiant `CVE-…`, sa gravité et la version qui la corrige.
 
 | Ce que vous voyez | Ce que cela veut dire |
 | :--- | :--- |
-| `scan-api` **vert** | aucune faille HIGH ou CRITICAL corrigeable dans l'image |
+| `scan-api` **vert** | aucune faille HIGH ou CRITICAL corrigeable dans l'image : le **Report Summary** affiche `0` pour chaque cible, et il n'y a pas d'autre tableau |
 | `scan-api` **orange** (point d'exclamation), pipeline **vert** | des failles ont été trouvées ; `allow_failure: true` laisse passer le pipeline, mais l'équipe est prévenue |
 | `scan-api` en `pending` une à deux minutes | Trivy télécharge d'abord sa base de vulnérabilités : c'est normal |
 
@@ -451,7 +451,7 @@ git push
 <div class="admonition question" markdown>
 <p class="admonition-title"><strong>À vous de répondre</strong></p>
 
-1. Votre job `scan-api` est-il vert ou orange ? Combien de failles HIGH et CRITICAL indique la ligne `Total:` ?
+1. Votre job `scan-api` est-il vert ou orange ? Combien de failles HIGH et CRITICAL le tableau **Report Summary** indique-t-il pour chaque cible ?
 2. Que faudrait-il changer pour que le scan **bloque** vraiment le pipeline ?
 
 </div>
