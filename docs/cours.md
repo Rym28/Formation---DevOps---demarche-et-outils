@@ -2,13 +2,6 @@
 
 Le support de présentation de la formation **DevOps : démarche et outils** (MG708), en lecture seule.
 
-<div class="admonition tip" markdown>
-<p class="admonition-title"><strong>Télécharger</strong></p>
-
-* [Support de cours, PDF (137 diapositives, 2 Mo)](assets/MG708_support_de_cours.pdf){ download }
-
-</div>
-
 <div class="admonition info" markdown>
 <p class="admonition-title"><strong>Naviguer dans le support</strong></p>
 
