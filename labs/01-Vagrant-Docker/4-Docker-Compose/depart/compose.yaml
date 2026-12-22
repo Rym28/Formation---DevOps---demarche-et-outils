@@ -23,6 +23,7 @@ services:
       SPRING_DATASOURCE_URL: jdbc:postgresql://???:5432/padel365   # ② le nom du service de la base
       SPRING_DATASOURCE_USERNAME: postgres
       SPRING_DATASOURCE_PASSWORD: ${DB_PASSWORD}
+      PADEL365_CORS_ORIGINES: "*"            # accepte les ajouts envoyés par le navigateur (sinon : erreur 403)
 
   web:                                       # le site
     image: ${REGISTRE}/padel365/padel365/web:1.4.0
