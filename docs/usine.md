@@ -2,6 +2,10 @@
 
 L'usine est **partagée** par tout le groupe : un seul GitLab, un seul registre d'images, un seul exécuteur de pipelines (*runner*). Vos serveurs, eux, sont dans **votre** compte AWS Academy (Atelier 00).
 
+<!-- pdf -->
+[:material-file-pdf-box: Fiche usine du stagiaire, PDF (adresses, compte, jeton, dépannage)](assets/MG708_usine_stagiaires.pdf){ .md-button download }
+<!-- /pdf -->
+
 ## Les adresses
 
 | Service | Adresse | Sert à |
