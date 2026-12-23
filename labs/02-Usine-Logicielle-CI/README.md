@@ -220,7 +220,7 @@ Ce fichier est l'extrait GitLab de l'**exercice 1**, avec quelques lignes de plu
 
 ```yaml
 # Pipeline Padel365 : tester l'API, puis construire et publier son image
-stages: [???, ???]                    # ① les deux stages, dans l'ordre
+stages: [???, ???]                    # ① les stages, dans l'ordre
 
 variables:
   IMAGE_API: $CI_REGISTRY_IMAGE/api   # le nom de l'image dans le registre du projet
@@ -374,6 +374,8 @@ git push -u origin ci/<prenom>
 | 4 | Quand l'image a été publiée, et le début de son **digest** : le même que dans le journal du job. |
 
 **Remonter au code** : copiez votre tag, puis ouvrez **Code** → **Commits** et choisissez votre branche `ci/<prenom>`. Le commit qui porte ce numéro est là : cliquez dessus pour voir **qui** a changé **quoi**, et le pipeline qui l'a vérifié.
+
+Le tag et le numéro court du commit font **8 caractères**.
 
 <div class="admonition question" markdown>
 <p class="admonition-title"><strong>À vous de répondre</strong></p>

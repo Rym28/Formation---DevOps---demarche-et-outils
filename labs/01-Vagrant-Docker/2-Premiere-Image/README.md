@@ -98,7 +98,7 @@ docker ps
 
 Résultat attendu : le navigateur affiche `Welcome to nginx!`.
 
-**À faire :** supprimez ce conteneur, puis rechargez la page : elle ne répond plus.
+**À faire :** supprimez ce conteneur, puis rechargez la page (F5) : elle ne répond plus.
 
 **Terminal `bootstrap`, dossier `~/atelier-01-2`**
 

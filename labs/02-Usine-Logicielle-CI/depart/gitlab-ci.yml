@@ -1,5 +1,5 @@
 # Pipeline Padel365 : tester l'API, puis construire et publier son image
-stages: [???, ???]                    # ① les deux stages, dans l'ordre
+stages: [???, ???]                    # ① les stages, dans l'ordre
 
 variables:
   IMAGE_API: $CI_REGISTRY_IMAGE/api   # le nom de l'image dans le registre du projet

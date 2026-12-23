@@ -215,7 +215,7 @@ docker compose stop db
 docker compose ps
 ```
 
-Rechargez la page : le site s'affiche, mais le classement ne vient plus.
+Rechargez la page : le site s'affiche, mais le classement ne vient plus : « Chargement… », puis « Erreur 500 » au bout de 30 secondes.
 
 ```bash
 # Remet la base en marche, puis rechargez la page
