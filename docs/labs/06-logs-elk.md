@@ -260,7 +260,7 @@ Une recherche s'écrit `champ : valeur`, combinée avec `and`, `or`, `not` ; par
 <summary><strong>Indice : répondre aux questions avec Kibana</strong></summary>
 
 * **Depuis quand :** regardez où les barres du graphique montent, puis comparez avec l'heure de votre commande `ansible-playbook deployer.yml`.
-* **Où :** la répartition `environnement.keyword` colore le graphique, une couleur par environnement.
+* **Où :** la répartition `environnement.keyword` colore le graphique, une couleur par environnement. Ne comptez pas les `502` sur `/api/version` : ce sont les vérifications des déploiements (question 4).
 * **Quoi :** cliquez sur le champ `url.original` dans la liste à gauche : Kibana affiche ses valeurs les plus fréquentes.
 * **Question 4 :** diapositive « Remplacer l'ancienne version : quatre façons ». L'atelier utilise la première : on arrête, on remplace. Que voit le frontend pendant les quelques secondes où l'API redémarre ?
 * La méthode : diapositive « Enquêter : quatre questions, dans l'ordre ». Les gestes : diapositive « Kibana : chercher et compter ».
