@@ -96,6 +96,7 @@ nav:
           - "Atelier 05 : Déployer, Liquibase": labs/05-deploiement-liquibase.md
           - "Atelier 06 : Journaux avec ELK": labs/06-logs-elk.md
           - "Atelier 07 : ChatOps": labs/07-chatops-hubot.md
+  - "Corrigés": corriges.md
   - "Usine : adresses et comptes": usine.md
   - Glossaire: glossaire.md
   - Évaluation des Acquis: evaluation.md
