@@ -1681,6 +1681,23 @@
 </span><span id="__span-2-2"><a id="__codelineno-2-2" name="__codelineno-2-2" href="#__codelineno-2-2"></a>atelier<span class="w"> </span><span class="m">06</span>
 </span></code></pre></div>
 <p><strong>Notez</strong> l'adresse, l'identifiant et le mot de passe de Kibana. Pour les relire : <code>cat kibana.txt</code>.</p>
+<details class="tip">
+<summary><strong>Indice : <code>atelier 06</code> demande votre jeton GitLab</strong></summary>
+<p>Quand les serveurs de Padel365 ne sont pas encore prêts, <code>atelier 06</code> les crée et y déploie l'application. Elle demande alors votre identifiant GitLab, puis votre <strong>jeton d'accès</strong> : il sert à télécharger les images du registre. Rien ne s'affiche pendant que vous le collez : c'est normal.</p>
+<p>Reprenez le jeton créé à l'Atelier 00. Si vous ne l'avez plus, créez-en un nouveau (GitLab n'affiche un jeton qu'une seule fois) :</p>
+<ol>
+<li>GitLab → votre avatar → <em>Edit profile</em> → <em>Access</em> → <em>Personal access tokens</em> → <em>Generate token</em> → <em>Legacy token</em> ;</li>
+<li>nom <code>formation</code>, portées <code>read_repository</code>, <code>write_repository</code>, <code>read_registry</code> et <code>write_registry</code>, puis <em>Generate token</em> ;</li>
+<li>copiez le jeton tout de suite, collez-le dans le terminal, et ne l'écrivez jamais dans un fichier du dépôt.</li>
+</ol>
+<p><strong>Point 1 :</strong> sur la page <em>Personal access tokens</em>, le bouton <em>Generate token</em> ouvre un menu ; choisissez <em>Legacy token</em>.</p>
+<p><img alt="Page Personal access tokens : le bouton Generate token et l'entrée Legacy token du menu, encadrés" src="../img/atelier06-gitlab-jeton-menu.png" /></p>
+<p><strong>Point 2 :</strong> le nom du jeton. La date d'expiration proposée par défaut convient.</p>
+<p><img alt="Formulaire Generate legacy token : le champ Token name rempli avec formation, encadré" src="../img/atelier06-gitlab-jeton-nom.png" /></p>
+<p>Plus bas, les quatre portées cochées, puis le bouton <em>Generate token</em>.</p>
+<p><img alt="Les portées read_repository, read_registry, write_repository et write_registry cochées, et le bouton Generate token, encadrés" src="../img/atelier06-gitlab-jeton-portees.png" /></p>
+<p>Le jeton est refusé (<code>Déploiement en échec (jeton GitLab incorrect ?)</code>) : relancez <code>atelier 06</code> et collez-le de nouveau, ou créez-en un autre.</p>
+</details>
 <hr />
 <h2 id="exercice-1-decouper-une-ligne-de-journal">Exercice 1 : Découper une ligne de journal<a class="headerlink" href="#exercice-1-decouper-une-ligne-de-journal" title="Permanent link">&para;</a></h2>
 <div class="admonition abstract">
@@ -1753,7 +1770,7 @@
 <p><img alt="Kibana ouvert sur Discover : repère 1, le nom de la page ; repère 2, la croix qui ferme l'avertissement de sécurité" src="../img/atelier06-kibana-01-ouverture.png" /></p>
 <ul>
 <li>① Le nom de la page : <strong>Discover</strong>. Vous êtes ailleurs ? Menu <strong>☰</strong> → <strong>Discover</strong>.</li>
-<li>② Kibana prévient que « vos données ne sont pas sécurisées » : il a raison. Pour la formation, Elasticsearch est isolé sur un réseau interne et Kibana est derrière un mot de passe ; en production, on active la sécurité d'Elasticsearch et le chiffrement. Fermez l'avertissement avec sa croix.</li>
+<li>② Kibana prévient que « vos données ne sont pas sécurisées » : il a raison. Pour la formation, Elasticsearch est isolé sur un réseau interne et Kibana est derrière un mot de passe ; en production, on active la sécurité d'Elasticsearch et le chiffrement. Cochez <strong>Ne plus afficher</strong>, puis fermez l'avertissement avec sa croix : sans la case, il revient à chaque ouverture de Kibana.</li>
 </ul>
 <p><strong>Créer la vue de données</strong> : la vue dit à Kibana quels journaux lire.</p>
 <p><img alt="Le sélecteur des vues de données, en haut à gauche : repère 1 sur Tous les logs" src="../img/atelier06-kibana-02-tous-les-logs.png" /></p>
@@ -1778,11 +1795,13 @@
 <h3 id="etape-2-provoquer-lincident-puis-enqueter">Étape 2 : Provoquer l'incident, puis enquêter<a class="headerlink" href="#etape-2-provoquer-lincident-puis-enqueter" title="Permanent link">&para;</a></h3>
 <p><strong>À faire :</strong> redéployez la production avec 30 % d'erreurs simulées sur l'API, et envoyez des visiteurs.</p>
 <p><strong>Terminal <code>bootstrap</code>, dossier <code>~/atelier-06</code></strong></p>
-<div class="language-bash highlight"><pre><span></span><code><span id="__span-7-1"><a id="__codelineno-7-1" name="__codelineno-7-1" href="#__codelineno-7-1"></a><span class="c1"># La même version, mais trois requêtes sur dix échouent</span>
-</span><span id="__span-7-2"><a id="__codelineno-7-2" name="__codelineno-7-2" href="#__codelineno-7-2"></a>ansible-playbook<span class="w"> </span>deployer.yml<span class="w"> </span>-e<span class="w"> </span><span class="nv">cible</span><span class="o">=</span>production<span class="w"> </span>-e<span class="w"> </span><span class="nv">version</span><span class="o">=</span><span class="m">1</span>.4.0<span class="w"> </span>-e<span class="w"> </span><span class="nv">taux_erreurs</span><span class="o">=</span><span class="m">0</span>.3
-</span><span id="__span-7-3"><a id="__codelineno-7-3" name="__codelineno-7-3" href="#__codelineno-7-3"></a><span class="c1"># Du trafic sur les deux environnements</span>
-</span><span id="__span-7-4"><a id="__codelineno-7-4" name="__codelineno-7-4" href="#__codelineno-7-4"></a>trafic<span class="w"> </span>production<span class="w"> </span><span class="m">200</span>
-</span><span id="__span-7-5"><a id="__codelineno-7-5" name="__codelineno-7-5" href="#__codelineno-7-5"></a>trafic<span class="w"> </span>recette<span class="w"> </span><span class="m">200</span>
+<div class="language-bash highlight"><pre><span></span><code><span id="__span-7-1"><a id="__codelineno-7-1" name="__codelineno-7-1" href="#__codelineno-7-1"></a><span class="c1"># L'heure de Paris, celle qu'affiche Kibana : notez-la, c'est le début de l'incident</span>
+</span><span id="__span-7-2"><a id="__codelineno-7-2" name="__codelineno-7-2" href="#__codelineno-7-2"></a><span class="nv">TZ</span><span class="o">=</span>Europe/Paris<span class="w"> </span>date<span class="w"> </span>+%H:%M
+</span><span id="__span-7-3"><a id="__codelineno-7-3" name="__codelineno-7-3" href="#__codelineno-7-3"></a><span class="c1"># La même version, mais trois requêtes sur dix échouent</span>
+</span><span id="__span-7-4"><a id="__codelineno-7-4" name="__codelineno-7-4" href="#__codelineno-7-4"></a>ansible-playbook<span class="w"> </span>deployer.yml<span class="w"> </span>-e<span class="w"> </span><span class="nv">cible</span><span class="o">=</span>production<span class="w"> </span>-e<span class="w"> </span><span class="nv">version</span><span class="o">=</span><span class="m">1</span>.4.0<span class="w"> </span>-e<span class="w"> </span><span class="nv">taux_erreurs</span><span class="o">=</span><span class="m">0</span>.3
+</span><span id="__span-7-5"><a id="__codelineno-7-5" name="__codelineno-7-5" href="#__codelineno-7-5"></a><span class="c1"># Du trafic sur les deux environnements</span>
+</span><span id="__span-7-6"><a id="__codelineno-7-6" name="__codelineno-7-6" href="#__codelineno-7-6"></a>trafic<span class="w"> </span>production<span class="w"> </span><span class="m">200</span>
+</span><span id="__span-7-7"><a id="__codelineno-7-7" name="__codelineno-7-7" href="#__codelineno-7-7"></a>trafic<span class="w"> </span>recette<span class="w"> </span><span class="m">200</span>
 </span></code></pre></div>
 <p><strong>À faire :</strong> dans Discover, menez l'enquête. Votre seule source : Kibana.</p>
 <p>Une recherche s'écrit <code>champ : valeur</code>, combinée avec <code>and</code>, <code>or</code>, <code>not</code> ; par exemple <code>niveau : erreur and environnement : production</code>. La période se choisit en haut à droite.</p>
@@ -1829,7 +1848,7 @@
 <details class="tip">
 <summary><strong>Indice : répondre aux questions avec Kibana</strong></summary>
 <ul>
-<li><strong>Depuis quand :</strong> regardez où les barres du graphique montent, puis comparez avec l'heure de votre commande <code>ansible-playbook deployer.yml</code>.</li>
+<li><strong>Depuis quand :</strong> regardez où les barres du graphique montent, puis comparez avec l'heure notée juste avant la commande <code>ansible-playbook deployer.yml</code>. Sans <code>TZ=Europe/Paris</code>, <code>date</code> donne l'heure UTC de <code>bootstrap</code>, une heure de moins que Kibana en hiver.</li>
 <li><strong>Où :</strong> la répartition <code>environnement.keyword</code> colore le graphique, une couleur par environnement. Ne comptez pas les <code>502</code> sur <code>/api/version</code> : ce sont les vérifications des déploiements (question 4).</li>
 <li><strong>Quoi :</strong> cliquez sur le champ <code>url.original</code> dans la liste à gauche : Kibana affiche ses valeurs les plus fréquentes.</li>
 <li><strong>Question 4 :</strong> diapositive « Remplacer l'ancienne version : quatre façons ». L'atelier utilise la première : on arrête, on remplace. Que voit le frontend pendant les quelques secondes où l'API redémarre ?</li>
@@ -1844,6 +1863,7 @@
 </span><span id="__span-8-3"><a id="__codelineno-8-3" name="__codelineno-8-3" href="#__codelineno-8-3"></a><span class="c1"># De nouveaux visiteurs</span>
 </span><span id="__span-8-4"><a id="__codelineno-8-4" name="__codelineno-8-4" href="#__codelineno-8-4"></a>trafic<span class="w"> </span>production<span class="w"> </span><span class="m">100</span>
 </span></code></pre></div>
+<p>Pendant le redéploiement, quelques <code>502</code> sur <code>/api/version</code> s'ajoutent encore : ce sont ses vérifications, comme à la question 4. Ce qui compte : plus aucune erreur après, sous le nouveau trafic.</p>
 <hr />
 <h2 id="exercice-3-ecrire-le-plan-de-monitoring">Exercice 3 : Écrire le plan de monitoring<a class="headerlink" href="#exercice-3-ecrire-le-plan-de-monitoring" title="Permanent link">&para;</a></h2>
 <div class="admonition abstract">
