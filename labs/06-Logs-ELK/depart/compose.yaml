@@ -23,7 +23,9 @@ services:
     environment:
       LS_JAVA_OPTS: -Xms512m -Xmx512m
       XPACK_MONITORING_ENABLED: "false"
-    volumes: [./elk/logstash/padel365.conf:/usr/share/logstash/pipeline/logstash.conf:ro]
+    volumes:
+      - ./elk/logstash/historique.conf:/usr/share/logstash/pipeline/0-historique.conf:ro   # lu en premier
+      - ./elk/logstash/padel365.conf:/usr/share/logstash/pipeline/logstash.conf:ro
     ports: ["5044:5044"]                  # les Filebeat des serveurs arrivent ici
 
   kibana:

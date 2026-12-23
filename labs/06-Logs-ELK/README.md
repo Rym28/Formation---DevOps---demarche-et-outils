@@ -170,6 +170,8 @@ trafic production 40
 
 Le quatrième conteneur, `acces`, est la porte qui demande un mot de passe avant Kibana.
 
+Logstash écarte les journaux écrits avant son démarrage (fichier `elk/logstash/historique.conf`) : Kibana ne montre que ce qui se passe pendant l'atelier, pas les déploiements préparés par `atelier 06`.
+
 <details class="tip" markdown>
 <summary><strong>Indice : un conteneur ne démarre pas</strong></summary>
 
