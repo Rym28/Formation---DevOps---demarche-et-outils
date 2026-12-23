@@ -27,7 +27,9 @@
         cmd: docker compose --progress quiet run --rm -T liquibase {{ liquibase_commandes[commande] }}
         chdir: "{{ dossier }}"
       register: liquibase
-      changed_when: "'Running Changeset' in (liquibase.stdout + liquibase.stderr) or 'Rolling Back' in (liquibase.stdout + liquibase.stderr)"
+      changed_when: >-               # seules appliquer et annuler modifient la base
+        commande in ['appliquer', 'annuler'] and
+        ('Running Changeset' in (liquibase.stdout + liquibase.stderr) or 'Rolling Back' in (liquibase.stdout + liquibase.stderr))
 
     - name: Résultat
       ansible.builtin.debug:

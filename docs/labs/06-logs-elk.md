@@ -62,6 +62,33 @@ atelier 06
 
 **Notez** l'adresse, l'identifiant et le mot de passe de Kibana. Pour les relire : `cat kibana.txt`.
 
+<details class="tip" markdown>
+<summary><strong>Indice : <code>atelier 06</code> demande votre jeton GitLab</strong></summary>
+
+Quand les serveurs de Padel365 ne sont pas encore prêts, `atelier 06` les crée et y déploie l'application. Elle demande alors votre identifiant GitLab, puis votre **jeton d'accès** : il sert à télécharger les images du registre. Rien ne s'affiche pendant que vous le collez : c'est normal.
+
+Reprenez le jeton créé à l'Atelier 00. Si vous ne l'avez plus, créez-en un nouveau (GitLab n'affiche un jeton qu'une seule fois) :
+
+1. GitLab → votre avatar → *Edit profile* → *Access* → *Personal access tokens* → *Generate token* → *Legacy token* ;
+2. nom `formation`, portées `read_repository`, `write_repository`, `read_registry` et `write_registry`, puis *Generate token* ;
+3. copiez le jeton tout de suite, collez-le dans le terminal, et ne l'écrivez jamais dans un fichier du dépôt.
+
+**Point 1 :** sur la page *Personal access tokens*, le bouton *Generate token* ouvre un menu ; choisissez *Legacy token*.
+
+![Page Personal access tokens : le bouton Generate token et l'entrée Legacy token du menu, encadrés](img/atelier06-gitlab-jeton-menu.png)
+
+**Point 2 :** le nom du jeton. La date d'expiration proposée par défaut convient.
+
+![Formulaire Generate legacy token : le champ Token name rempli avec formation, encadré](img/atelier06-gitlab-jeton-nom.png)
+
+Plus bas, les quatre portées cochées, puis le bouton *Generate token*.
+
+![Les portées read_repository, read_registry, write_repository et write_registry cochées, et le bouton Generate token, encadrés](img/atelier06-gitlab-jeton-portees.png)
+
+Le jeton est refusé (`Déploiement en échec (jeton GitLab incorrect ?)`) : relancez `atelier 06` et collez-le de nouveau, ou créez-en un autre.
+
+</details>
+
 ---
 
 ## Exercice 1 : Découper une ligne de journal
@@ -171,7 +198,7 @@ Le quatrième conteneur, `acces`, est la porte qui demande un mot de passe avant
 ![Kibana ouvert sur Discover : repère 1, le nom de la page ; repère 2, la croix qui ferme l'avertissement de sécurité](img/atelier06-kibana-01-ouverture.png)
 
 * ① Le nom de la page : **Discover**. Vous êtes ailleurs ? Menu **☰** → **Discover**.
-* ② Kibana prévient que « vos données ne sont pas sécurisées » : il a raison. Pour la formation, Elasticsearch est isolé sur un réseau interne et Kibana est derrière un mot de passe ; en production, on active la sécurité d'Elasticsearch et le chiffrement. Fermez l'avertissement avec sa croix.
+* ② Kibana prévient que « vos données ne sont pas sécurisées » : il a raison. Pour la formation, Elasticsearch est isolé sur un réseau interne et Kibana est derrière un mot de passe ; en production, on active la sécurité d'Elasticsearch et le chiffrement. Cochez **Ne plus afficher**, puis fermez l'avertissement avec sa croix : sans la case, il revient à chaque ouverture de Kibana.
 
 **Créer la vue de données** : la vue dit à Kibana quels journaux lire.
 
@@ -201,6 +228,8 @@ Le quatrième conteneur, `acces`, est la porte qui demande un mot de passe avant
 **Terminal `bootstrap`, dossier `~/atelier-06`**
 
 ```bash
+# L'heure de Paris, celle qu'affiche Kibana : notez-la, c'est le début de l'incident
+TZ=Europe/Paris date +%H:%M
 # La même version, mais trois requêtes sur dix échouent
 ansible-playbook deployer.yml -e cible=production -e version=1.4.0 -e taux_erreurs=0.3
 # Du trafic sur les deux environnements
@@ -259,7 +288,7 @@ Une recherche s'écrit `champ : valeur`, combinée avec `and`, `or`, `not` ; par
 <details class="tip" markdown>
 <summary><strong>Indice : répondre aux questions avec Kibana</strong></summary>
 
-* **Depuis quand :** regardez où les barres du graphique montent, puis comparez avec l'heure de votre commande `ansible-playbook deployer.yml`.
+* **Depuis quand :** regardez où les barres du graphique montent, puis comparez avec l'heure notée juste avant la commande `ansible-playbook deployer.yml`. Sans `TZ=Europe/Paris`, `date` donne l'heure UTC de `bootstrap`, une heure de moins que Kibana en hiver.
 * **Où :** la répartition `environnement.keyword` colore le graphique, une couleur par environnement. Ne comptez pas les `502` sur `/api/version` : ce sont les vérifications des déploiements (question 4).
 * **Quoi :** cliquez sur le champ `url.original` dans la liste à gauche : Kibana affiche ses valeurs les plus fréquentes.
 * **Question 4 :** diapositive « Remplacer l'ancienne version : quatre façons ». L'atelier utilise la première : on arrête, on remplace. Que voit le frontend pendant les quelques secondes où l'API redémarre ?
@@ -279,6 +308,8 @@ ansible-playbook deployer.yml -e cible=production -e version=1.4.0
 # De nouveaux visiteurs
 trafic production 100
 ```
+
+Pendant le redéploiement, quelques `502` sur `/api/version` s'ajoutent encore : ce sont ses vérifications, comme à la question 4. Ce qui compte : plus aucune erreur après, sous le nouveau trafic.
 
 ---
 

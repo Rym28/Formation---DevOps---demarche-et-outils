@@ -217,6 +217,8 @@ ansible-playbook deployer.yml -e cible=recette -e version=1.4.0
 
 Résultat attendu : `Padel365 1.4.0 tourne en recette.`, puis `changed=0` au deuxième passage.
 
+Pendant le premier passage, des lignes `FAILED - RETRYING` peuvent s'afficher sur la tâche de vérification : ce n'est pas une panne. L'application démarre ; Ansible la réinterroge toutes les 3 secondes, 40 fois au plus. Seul un `fatal` final signale un échec.
+
 **À faire :** ouvrez l'adresse de la recette dans votre navigateur. Ajoutez `/api/version` à la fin de l'adresse : l'application annonce elle-même sa version, `1.4.0`.
 
 <details class="tip" markdown>
@@ -332,6 +334,8 @@ ansible-playbook migrer.yml -e cible=recette -e commande=historique
 ```
 
 Résultat attendu : `Run: 2` après l'application, puis deux lignes dans l'historique.
+
+À l'aperçu, `changed=1` vient de la copie de votre changelog sur le serveur : la base, elle, n'est pas touchée. Seules `appliquer` et `annuler` la modifient.
 
 Derrière chaque mot, `migrer.yml` copie votre changelog sur le serveur et lance Liquibase : `apercu` = `update-sql`, `appliquer` = `update`, `historique` = `history`, `annuler` = `rollback-count 1`.
 
