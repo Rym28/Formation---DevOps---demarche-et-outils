@@ -244,6 +244,25 @@
   
   
     <li class="md-tabs__item">
+      <a href="../../attentes/" class="md-tabs__link">
+        
+  
+  
+    
+  
+  Vos attentes
+
+      </a>
+    </li>
+  
+
+      
+        
+  
+  
+  
+  
+    <li class="md-tabs__item">
       <a href="../../cours/" class="md-tabs__link">
         
   
@@ -442,6 +461,33 @@
   
   
     <li class="md-nav__item">
+      <a href="../../attentes/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Vos attentes
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
       <a href="../../cours/" class="md-nav__link">
         
   
@@ -526,7 +572,7 @@
       
         
         
-        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_4" checked>
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_5" checked>
         
           
           <div class="md-nav__link md-nav__container">
@@ -548,14 +594,14 @@
             </a>
             
               
-              <label class="md-nav__link " for="__nav_4" id="__nav_4_label" tabindex="">
+              <label class="md-nav__link " for="__nav_5" id="__nav_5_label" tabindex="">
                 <span class="md-nav__icon md-icon"></span>
               </label>
             
           </div>
         
-        <nav class="md-nav" data-md-level="1" aria-labelledby="__nav_4_label" aria-expanded="true">
-          <label class="md-nav__title" for="__nav_4">
+        <nav class="md-nav" data-md-level="1" aria-labelledby="__nav_5_label" aria-expanded="true">
+          <label class="md-nav__title" for="__nav_5">
             <span class="md-nav__icon md-icon"></span>
             
   
@@ -636,10 +682,10 @@
       
         
         
-        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_4_3" checked>
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_5_3" checked>
         
           
-          <label class="md-nav__link" for="__nav_4_3" id="__nav_4_3_label" tabindex="">
+          <label class="md-nav__link" for="__nav_5_3" id="__nav_5_3_label" tabindex="">
             
   
   
@@ -657,8 +703,8 @@
             <span class="md-nav__icon md-icon"></span>
           </label>
         
-        <nav class="md-nav" data-md-level="2" aria-labelledby="__nav_4_3_label" aria-expanded="true">
-          <label class="md-nav__title" for="__nav_4_3">
+        <nav class="md-nav" data-md-level="2" aria-labelledby="__nav_5_3_label" aria-expanded="true">
+          <label class="md-nav__title" for="__nav_5_3">
             <span class="md-nav__icon md-icon"></span>
             
   
@@ -1118,10 +1164,10 @@
       
         
         
-        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_4_4" >
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_5_4" >
         
           
-          <label class="md-nav__link" for="__nav_4_4" id="__nav_4_4_label" tabindex="">
+          <label class="md-nav__link" for="__nav_5_4" id="__nav_5_4_label" tabindex="">
             
   
   
@@ -1139,8 +1185,8 @@
             <span class="md-nav__icon md-icon"></span>
           </label>
         
-        <nav class="md-nav" data-md-level="2" aria-labelledby="__nav_4_4_label" aria-expanded="false">
-          <label class="md-nav__title" for="__nav_4_4">
+        <nav class="md-nav" data-md-level="2" aria-labelledby="__nav_5_4_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_5_4">
             <span class="md-nav__icon md-icon"></span>
             
   
@@ -1867,6 +1913,15 @@
 </span><span id="__span-9-4"><a id="__codelineno-9-4" name="__codelineno-9-4" href="#__codelineno-9-4"></a>terraform<span class="w"> </span>apply<span class="w"> </span>-var-file<span class="o">=</span>formation.tfvars
 </span></code></pre></div>
 <p>Résultat attendu : le plan montre <code>"CC-9999" -&gt; "CC-1042"</code> et <code>1 to change</code>. Après <code>apply</code>, rechargez la console : l'étiquette est revenue à <code>CC-1042</code>.</p>
+<details class="info">
+<summary><strong>Pourquoi le plan affiche aussi <code>"CC-9999" -&gt; null</code> ?</strong></summary>
+<p>Terraform range les étiquettes de la machine dans deux listes : <code>tags</code>, celles écrites sur la machine elle-même, et <code>tags_all</code>, toutes ses étiquettes, y compris celles posées une fois pour toutes dans le bloc <code>provider</code> (<code>default_tags</code>).</p>
+<ul>
+<li>Dans <code>tags</code>, <code>"CC-9999" -&gt; null</code> : l'étiquette ajoutée à la main n'est pas dans le code de la machine ; Terraform la retire de cette liste.</li>
+<li>Dans <code>tags_all</code>, <code>"CC-9999" -&gt; "CC-1042"</code> : la valeur écrite dans le <code>provider</code> revient.</li>
+</ul>
+<p>Les deux lignes décrivent <strong>une seule</strong> modification, d'où <code>1 to change</code>.</p>
+</details>
 <div class="admonition question">
 <p class="admonition-title"><strong>À vous de répondre</strong></p>
 <ol>

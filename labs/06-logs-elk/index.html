@@ -244,6 +244,25 @@
   
   
     <li class="md-tabs__item">
+      <a href="../../attentes/" class="md-tabs__link">
+        
+  
+  
+    
+  
+  Vos attentes
+
+      </a>
+    </li>
+  
+
+      
+        
+  
+  
+  
+  
+    <li class="md-tabs__item">
       <a href="../../cours/" class="md-tabs__link">
         
   
@@ -442,6 +461,33 @@
   
   
     <li class="md-nav__item">
+      <a href="../../attentes/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Vos attentes
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
       <a href="../../cours/" class="md-nav__link">
         
   
@@ -526,7 +572,7 @@
       
         
         
-        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_4" checked>
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_5" checked>
         
           
           <div class="md-nav__link md-nav__container">
@@ -548,14 +594,14 @@
             </a>
             
               
-              <label class="md-nav__link " for="__nav_4" id="__nav_4_label" tabindex="">
+              <label class="md-nav__link " for="__nav_5" id="__nav_5_label" tabindex="">
                 <span class="md-nav__icon md-icon"></span>
               </label>
             
           </div>
         
-        <nav class="md-nav" data-md-level="1" aria-labelledby="__nav_4_label" aria-expanded="true">
-          <label class="md-nav__title" for="__nav_4">
+        <nav class="md-nav" data-md-level="1" aria-labelledby="__nav_5_label" aria-expanded="true">
+          <label class="md-nav__title" for="__nav_5">
             <span class="md-nav__icon md-icon"></span>
             
   
@@ -634,10 +680,10 @@
       
         
         
-        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_4_3" >
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_5_3" >
         
           
-          <label class="md-nav__link" for="__nav_4_3" id="__nav_4_3_label" tabindex="">
+          <label class="md-nav__link" for="__nav_5_3" id="__nav_5_3_label" tabindex="">
             
   
   
@@ -655,8 +701,8 @@
             <span class="md-nav__icon md-icon"></span>
           </label>
         
-        <nav class="md-nav" data-md-level="2" aria-labelledby="__nav_4_3_label" aria-expanded="false">
-          <label class="md-nav__title" for="__nav_4_3">
+        <nav class="md-nav" data-md-level="2" aria-labelledby="__nav_5_3_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_5_3">
             <span class="md-nav__icon md-icon"></span>
             
   
@@ -905,10 +951,10 @@
       
         
         
-        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_4_4" checked>
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_5_4" checked>
         
           
-          <label class="md-nav__link" for="__nav_4_4" id="__nav_4_4_label" tabindex="">
+          <label class="md-nav__link" for="__nav_5_4" id="__nav_5_4_label" tabindex="">
             
   
   
@@ -926,8 +972,8 @@
             <span class="md-nav__icon md-icon"></span>
           </label>
         
-        <nav class="md-nav" data-md-level="2" aria-labelledby="__nav_4_4_label" aria-expanded="true">
-          <label class="md-nav__title" for="__nav_4_4">
+        <nav class="md-nav" data-md-level="2" aria-labelledby="__nav_5_4_label" aria-expanded="true">
+          <label class="md-nav__title" for="__nav_5_4">
             <span class="md-nav__icon md-icon"></span>
             
   
@@ -1702,15 +1748,33 @@
 </ul>
 </div>
 <h3 id="etape-1-ouvrir-les-journaux-de-padel365">Étape 1 : Ouvrir les journaux de Padel365<a class="headerlink" href="#etape-1-ouvrir-les-journaux-de-padel365" title="Permanent link">&para;</a></h3>
-<p><strong>À faire :</strong> dans votre navigateur, ouvrez l'adresse de Kibana et connectez-vous. Puis :</p>
-<ol>
-<li>Menu <strong>☰</strong> → <strong>Discover</strong>.</li>
-<li>À gauche, cliquez sur <strong>Tous les logs</strong>, puis <strong>Créer une vue de données</strong>.</li>
-<li><strong>Modèle d'indexation</strong> : <code>padel365-*</code>. Kibana répond que le modèle correspond à une source.</li>
-<li><strong>Enregistrer la vue de données dans Kibana</strong>.</li>
-</ol>
-<p><img alt="Création de la vue de données padel365 dans Kibana : le modèle d'indexation padel365-* correspond à une source" src="../img/atelier06-kibana-vue-de-donnees.png" /></p>
-<p>Kibana vous prévient que « vos données ne sont pas sécurisées » : il a raison. Pour la formation, Elasticsearch est isolé sur un réseau interne et Kibana est derrière un mot de passe ; en production, on active la sécurité d'Elasticsearch et le chiffrement.</p>
+<p><strong>À faire :</strong> dans votre navigateur, ouvrez l'adresse de Kibana et connectez-vous. Puis suivez les repères rouges des captures.</p>
+<p><strong>Kibana s'ouvre sur Discover</strong>, la page qui montre les journaux :</p>
+<p><img alt="Kibana ouvert sur Discover : repère 1, le nom de la page ; repère 2, la croix qui ferme l'avertissement de sécurité" src="../img/atelier06-kibana-01-ouverture.png" /></p>
+<ul>
+<li>① Le nom de la page : <strong>Discover</strong>. Vous êtes ailleurs ? Menu <strong>☰</strong> → <strong>Discover</strong>.</li>
+<li>② Kibana prévient que « vos données ne sont pas sécurisées » : il a raison. Pour la formation, Elasticsearch est isolé sur un réseau interne et Kibana est derrière un mot de passe ; en production, on active la sécurité d'Elasticsearch et le chiffrement. Fermez l'avertissement avec sa croix.</li>
+</ul>
+<p><strong>Créer la vue de données</strong> : la vue dit à Kibana quels journaux lire.</p>
+<p><img alt="Le sélecteur des vues de données, en haut à gauche : repère 1 sur Tous les logs" src="../img/atelier06-kibana-02-tous-les-logs.png" /></p>
+<ul>
+<li>① En haut à gauche, cliquez sur <strong>Tous les logs</strong>.</li>
+</ul>
+<p><img alt="La liste des vues de données ouverte : repère 1 sur Créer une vue de données" src="../img/atelier06-kibana-03-creer-une-vue.png" /></p>
+<ul>
+<li>① Cliquez sur <strong>Créer une vue de données</strong>.</li>
+</ul>
+<p><img alt="Le formulaire Créer une vue de données : repère 1, le modèle padel365-* ; repère 2, le message qui confirme une source ; repère 3, le bouton Enregistrer la vue de données dans Kibana" src="../img/atelier06-kibana-04-modele-padel365.png" /></p>
+<ul>
+<li>① <strong>Modèle d'indexation</strong> : tapez <code>padel365-</code>, <strong>sans</strong> l'étoile : Kibana l'ajoute tout seul et affiche <code>padel365-*</code>.</li>
+<li>② À droite, Kibana confirme : « Votre modèle d'indexation correspond à 1 source ». Laissez le reste tel quel.</li>
+<li>③ Cliquez sur <strong>Enregistrer la vue de données dans Kibana</strong>.</li>
+</ul>
+<p><img alt="La vue padel365-* sélectionnée : repère 1 sur son nom, repère 2 sur la période affichée" src="../img/atelier06-kibana-05-vue-creee.png" /></p>
+<ul>
+<li>① La vue <code>padel365-*</code> est sélectionnée : les journaux de Padel365 s'affichent.</li>
+<li>② La période, ici les 15 dernières minutes : elle se change en haut à droite.</li>
+</ul>
 <h3 id="etape-2-provoquer-lincident-puis-enqueter">Étape 2 : Provoquer l'incident, puis enquêter<a class="headerlink" href="#etape-2-provoquer-lincident-puis-enqueter" title="Permanent link">&para;</a></h3>
 <p><strong>À faire :</strong> redéployez la production avec 30 % d'erreurs simulées sur l'API, et envoyez des visiteurs.</p>
 <p><strong>Terminal <code>bootstrap</code>, dossier <code>~/atelier-06</code></strong></p>
@@ -1722,12 +1786,37 @@
 </span></code></pre></div>
 <p><strong>À faire :</strong> dans Discover, menez l'enquête. Votre seule source : Kibana.</p>
 <p>Une recherche s'écrit <code>champ : valeur</code>, combinée avec <code>and</code>, <code>or</code>, <code>not</code> ; par exemple <code>niveau : erreur and environnement : production</code>. La période se choisit en haut à droite.</p>
-<ol>
-<li>Dans la barre de recherche, tapez <code>niveau : erreur</code>, puis <strong>Entrée</strong>.</li>
-<li>Dans la liste des champs à gauche, passez la souris sur <code>environnement</code>, <code>http.response.status_code</code> et <code>url.original</code>, et cliquez sur <strong>+</strong> : ils deviennent des colonnes.</li>
-<li>Au-dessus du graphique, remplacez <strong>Pas de répartition</strong> par <code>environnement.keyword</code>.</li>
-</ol>
-<p><img alt="Journaux filtrés sur les erreurs dans Kibana : environnement, code de réponse et page demandée, avec un graphique dans le temps" src="../img/atelier06-kibana-erreurs.png" /></p>
+<p><strong>1. Ne garder que les erreurs</strong></p>
+<p><img alt="La recherche niveau : erreur : repère 1 sur la barre de recherche, repère 2 sur le nombre de journaux trouvés" src="../img/atelier06-kibana-06-niveau-erreur.png" /></p>
+<ul>
+<li>① Dans la barre de recherche, tapez <code>niveau : erreur</code>, puis <strong>Entrée</strong>.</li>
+<li>② Le nombre de journaux trouvés. Le graphique montre <strong>quand</strong> ils sont arrivés.</li>
+</ul>
+<p><strong>2. Trois colonnes lisibles</strong>, une par champ : <code>environnement</code>, puis <code>http.response.status_code</code>, puis <code>url.original</code>.</p>
+<p><img alt="Ajouter une colonne : repère 1, la recherche de champ ; repère 2, le bouton + du champ environnement" src="../img/atelier06-kibana-07-ajouter-une-colonne.png" /></p>
+<ul>
+<li>① Dans <strong>Rechercher les noms de champs</strong>, à gauche, tapez le nom du champ. La liste en compte plus de cinquante : chercher est plus rapide que faire défiler.</li>
+<li>② Passez la souris sur le champ, puis cliquez sur son <strong>+</strong> : il devient une colonne.</li>
+<li>Recommencez pour les deux autres champs.</li>
+</ul>
+<p><img alt="Les trois colonnes ajoutées : environnement, code de réponse et page demandée" src="../img/atelier06-kibana-08-trois-colonnes.png" /></p>
+<ul>
+<li>① ② ③ Les trois colonnes : <strong>où</strong>, <strong>quel code</strong>, <strong>quelle page</strong>.</li>
+</ul>
+<p><strong>3. Une couleur par environnement</strong></p>
+<p><img alt="Le bouton Pas de répartition au-dessus du graphique : repère 1" src="../img/atelier06-kibana-09-pas-de-repartition.png" /></p>
+<ul>
+<li>① Au-dessus du graphique, cliquez sur <strong>Pas de répartition</strong>.</li>
+</ul>
+<p><img alt="La liste Sélectionner le champ de répartition, filtrée sur environnement : repère 1 sur environnement.keyword" src="../img/atelier06-kibana-10-choisir-environnement.png" /></p>
+<ul>
+<li>① Tapez <code>environnement</code>, puis choisissez <code>environnement.keyword</code>.</li>
+</ul>
+<p><img alt="Les erreurs réparties par environnement : repère 1 sur Répartir par environnement.keyword, repère 2 sur la légende des environnements" src="../img/atelier06-kibana-11-erreurs-par-environnement.png" /></p>
+<ul>
+<li>① Le bouton affiche maintenant <strong>Répartir par environnement.keyword</strong>.</li>
+<li>② La légende : une couleur par environnement touché.</li>
+</ul>
 <div class="admonition question">
 <p class="admonition-title"><strong>À vous de répondre</strong></p>
 <ol>
@@ -1741,7 +1830,7 @@
 <summary><strong>Indice : répondre aux questions avec Kibana</strong></summary>
 <ul>
 <li><strong>Depuis quand :</strong> regardez où les barres du graphique montent, puis comparez avec l'heure de votre commande <code>ansible-playbook deployer.yml</code>.</li>
-<li><strong>Où :</strong> la répartition <code>environnement.keyword</code> colore le graphique, une couleur par environnement.</li>
+<li><strong>Où :</strong> la répartition <code>environnement.keyword</code> colore le graphique, une couleur par environnement. Ne comptez pas les <code>502</code> sur <code>/api/version</code> : ce sont les vérifications des déploiements (question 4).</li>
 <li><strong>Quoi :</strong> cliquez sur le champ <code>url.original</code> dans la liste à gauche : Kibana affiche ses valeurs les plus fréquentes.</li>
 <li><strong>Question 4 :</strong> diapositive « Remplacer l'ancienne version : quatre façons ». L'atelier utilise la première : on arrête, on remplace. Que voit le frontend pendant les quelques secondes où l'API redémarre ?</li>
 <li>La méthode : diapositive « Enquêter : quatre questions, dans l'ordre ». Les gestes : diapositive « Kibana : chercher et compter ».</li>
