@@ -1749,6 +1749,7 @@
 </span><span id="__span-6-7"><a id="__codelineno-6-7" name="__codelineno-6-7" href="#__codelineno-6-7"></a>trafic<span class="w"> </span>production<span class="w"> </span><span class="m">40</span>
 </span></code></pre></div>
 <p>Le quatrième conteneur, <code>acces</code>, est la porte qui demande un mot de passe avant Kibana.</p>
+<p>Logstash écarte les journaux écrits avant son démarrage (fichier <code>elk/logstash/historique.conf</code>) : Kibana ne montre que ce qui se passe pendant l'atelier, pas les déploiements préparés par <code>atelier 06</code>.</p>
 <details class="tip">
 <summary><strong>Indice : un conteneur ne démarre pas</strong></summary>
 <ul>
