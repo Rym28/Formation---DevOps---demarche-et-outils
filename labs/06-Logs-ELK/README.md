@@ -195,10 +195,11 @@ Le quatrième conteneur, `acces`, est la porte qui demande un mot de passe avant
 
 **Kibana s'ouvre sur Discover**, la page qui montre les journaux :
 
-![Kibana ouvert sur Discover : repère 1, le nom de la page ; repère 2, la croix qui ferme l'avertissement de sécurité](img/atelier06-kibana-01-ouverture.png)
+![Kibana ouvert sur Discover : repère 1, le nom de la page ; repère 2, la case Ne plus afficher ; repère 3, le bouton Rejeter de l'avertissement de sécurité](img/atelier06-kibana-01-ouverture.png)
 
 * ① Le nom de la page : **Discover**. Vous êtes ailleurs ? Menu **☰** → **Discover**.
-* ② Kibana prévient que « vos données ne sont pas sécurisées » : il a raison. Pour la formation, Elasticsearch est isolé sur un réseau interne et Kibana est derrière un mot de passe ; en production, on active la sécurité d'Elasticsearch et le chiffrement. Cochez **Ne plus afficher**, puis fermez l'avertissement avec sa croix : sans la case, il revient à chaque ouverture de Kibana.
+* Kibana prévient que « vos données ne sont pas sécurisées » : il a raison. Pour la formation, Elasticsearch est isolé sur un réseau interne et Kibana est derrière un mot de passe ; en production, on active la sécurité d'Elasticsearch et le chiffrement.
+* ② Cochez **Ne plus afficher**, puis ③ cliquez sur **Rejeter**. Avec la croix, l'avertissement revient à chaque ouverture de Kibana.
 
 **Créer la vue de données** : la vue dit à Kibana quels journaux lire.
 

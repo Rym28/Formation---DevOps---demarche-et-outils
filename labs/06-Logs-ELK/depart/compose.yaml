@@ -38,7 +38,8 @@ services:
       SERVER_DEFAULTROUTE: /app/discover  # s'ouvre sur Discover, sans l'écran « Bienvenue dans Elastic »
       XPACK_ENCRYPTEDSAVEDOBJECTS_ENCRYPTIONKEY: formation-mg708-formation-mg708-cle
     healthcheck:
-      test: ["CMD-SHELL", "curl -s localhost:5601/api/status | grep -q 'available'"]
+      # L'état global exact : au démarrage, la réponse contient « unavailable », qui contient aussi « available »
+      test: ["CMD-SHELL", "curl -s localhost:5601/api/status | grep -q '\"overall\":{\"level\":\"available\"'"]
       interval: 5s
       retries: 60
 
