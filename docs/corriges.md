@@ -11,4 +11,4 @@ Faites d'abord l'atelier, puis comparez avec le corrigé. Chercher soi-même, m�
 
 </div>
 
-Le support de cours est aussi téléchargeable en PDF, page [Support de cours](cours.md).
+Le support de cours et les énoncés des ateliers sont aussi téléchargeables en PDF : pages [Support de cours](cours.md) et [Vue d'ensemble des ateliers](labs/index.md).

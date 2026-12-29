@@ -1,5 +1,7 @@
 # Vue d'Ensemble des Travaux Pratiques
 
+[:material-file-pdf-box: Télécharger tous les ateliers en PDF](../assets/MG708_DevOps_demarche_et_outils_ateliers.pdf){ .md-button download }
+
 <div class="admonition note" markdown>
 <p class="admonition-title"><strong>Un parcours construit sur le programme officiel</strong></p>
 
